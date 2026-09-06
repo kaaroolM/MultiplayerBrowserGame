@@ -1,6 +1,7 @@
 package karol.multiplayertest;
 
 import java.util.Stack;
+import java.util.Vector;
 
 public class BulletPool {
 
@@ -12,4 +13,29 @@ public class BulletPool {
         activeBullets = new Stack<>();
     }
 
+    public Bullet requestBullet(Vector2 position, Vector2 direction, String playerID){
+        if (!availableBullets.isEmpty()){
+            Bullet bullet = availableBullets.pop();
+            activeBullets.push(bullet);
+
+            bullet.setPosition(position);
+            bullet.setDirection(direction);
+            bullet.setOwner(playerID);
+
+            return bullet;
+        }
+
+        Bullet bullet = new Bullet(position,direction, 550, playerID);
+        activeBullets.push(bullet);
+        return bullet;
+    }
+
+    public void deactivateBullet(Bullet bullet){
+        activeBullets.remove(bullet);
+        availableBullets.push(bullet);
+    }
+
+    public Stack<Bullet> getActiveBullets(){
+        return activeBullets;
+    }
 }

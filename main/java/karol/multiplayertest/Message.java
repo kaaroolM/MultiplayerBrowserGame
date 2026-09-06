@@ -1,20 +1,20 @@
 package karol.multiplayertest;
 
-public class Message {
+public class Message<T> {
 
-    private String type;
-    private String data;
+    private String messageType;
+    private T messageData;
 
-    public Message(String type, String data){
-        this.type = type;
-        this.data = data;
+    public Message(String type, T data){
+        this.messageType = type;
+        this.messageData = data;
     }
 
     public String getMessageType(){
-        return type;
+        return messageType;
     }
 
-    public String getMessageData(){
-        return data;
+    public T getMessageData(){
+        return messageData;
     }
 }

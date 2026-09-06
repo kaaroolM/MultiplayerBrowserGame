@@ -12,11 +12,6 @@ export class Bullet {
         this.owner = playerID;
     }
 
-    move(deltaTime) {
-        this.position.x += this.direction.normalise().x * this.speed * deltaTime;
-        this.position.y += this.direction.normalise().y * this.speed * deltaTime;
-    }
-
     isWithinBounds(rect){
         if (this.position.x >= rect.right || this.position.x <= 0
             || this.position.y <= 0 || this.position.y >= rect.bottom){

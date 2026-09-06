@@ -1,5 +1,6 @@
 package karol.multiplayertest;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,7 +25,7 @@ public class PlayerHandler {
         return players.get(playerID);
     }
 
-    public List<Player> getPlayers(){
-        return (List<Player>) players.values();
+    public List<Player> getPlayers() {
+        return new ArrayList<>(players.values());
     }
 }

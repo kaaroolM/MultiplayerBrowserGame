@@ -14,15 +14,6 @@ export class Player {
 
     }
 
-    collisionCheck(x,y,size){
-        return (
-                x < this.position.x + this.size &&
-                x + size > this.position.x &&
-                y < this.position.y + this.size &&
-                y + size > this.position.y
-        );
-    }
-
     getColour(){
         return this.colour;
     }
@@ -32,24 +23,9 @@ export class Player {
         this.colourDefault = colour;
     }
 
-    damage(dmg,deltaTime){
-        if (!this.#canDamage){
-            this.#dmgTimer -= deltaTime;
-            if (this.#dmgTimer <= 0){
-                this.#canDamage = true;
-                this.#dmgTimer = this.#dmgCooldown;
-            }
-            return;
-        }
-        this.health -= dmg;
-        if (this.health <= 0) this.size = 1;
-        this.#damageFlash();
-        console.log("player " + this.playerID + " health: " + this.health);
-        this.#canDamage = false;
-    }
 
     #damageFlash(){
-        this.colour = "red";
+        this.colour = "orange";
         setTimeout(() => {this.colour = this.colourDefault}, 60);
     }
 

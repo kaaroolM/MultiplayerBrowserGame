@@ -7,7 +7,7 @@ public class Bullet {
     private Vector2 position;
     private Vector2 direction;
     private int speed;
-    private int size;
+    private int size = 10;
     private String owner;
 
     public Bullet(Vector2 position, Vector2 direction, int speed, String playerID){
@@ -34,4 +34,13 @@ public class Bullet {
         this.owner = playerID;
     }
 
+    public Vector2 getPosition(){
+        return position;
+    }
+
+    public int getSize() {return size; }
+
+    public String getOwner(){
+        return owner;
+    }
 }

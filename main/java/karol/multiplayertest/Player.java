@@ -1,5 +1,7 @@
 package karol.multiplayertest;
 
+import java.util.ArrayList;
+
 public class Player {
 
     private String playerID;
@@ -10,10 +12,15 @@ public class Player {
 
     private boolean canDamage = true;
     private double dmgCooldown = 0.05;
-    private double dmgTimer = 0.05;
+    private double dmgTimer = dmgCooldown;
+
+    private boolean canShoot = true;
+    private double shootCooldown = 0.2;
+    private double shootTimer = shootCooldown;
+    private Vector2 lookDirection;
 
     //wasd;
-    private boolean[] inputsHeld = new boolean[4];
+    private boolean[] inputsHeld = new boolean[5];
 
     public Player(String playerID){
         this.playerID = playerID;
@@ -34,6 +41,18 @@ public class Player {
         canDamage = false;
     }
 
+    public void shoot(double deltaTime, BulletPool bulletPool){
+        if (!canShoot) {
+            shootTimer -= deltaTime;
+            if (shootTimer <= 0){
+                shootTimer = shootCooldown;
+                canShoot = true;
+            }
+            return;
+        };
+        bulletPool.requestBullet(new Vector2(position), lookDirection, playerID );
+        canShoot = false;
+    }
     public boolean[] getInputsHeld(){
         return inputsHeld;
     }
@@ -53,6 +72,9 @@ public class Player {
                 break;
             case 'd':
                 inputsHeld[3] = true;
+                break;
+            case ' ':
+                inputsHeld[4] = true;
                 break;
             default:
                 break;
@@ -75,6 +97,9 @@ public class Player {
             case 'd':
                 inputsHeld[3] = false;
                 break;
+            case ' ':
+                inputsHeld[4] = false;
+                break;
             default:
                 break;
         }
@@ -90,5 +115,18 @@ public class Player {
 
     public int getSpeed(){
         return speed;
+    }
+
+    public int getSize() { return size; }
+
+    public void setInputsHeld(ArrayList<Boolean> inputsHeld){
+        for (int i = 0; i < this.inputsHeld.length; i++){
+            if (inputsHeld.get(i) == null) return;
+            this.inputsHeld[i] = inputsHeld.get(i);
+        }
+    }
+
+    public void setLookDirection(Vector2 direction){
+        lookDirection = direction;
     }
 }

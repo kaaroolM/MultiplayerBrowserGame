@@ -9,23 +9,36 @@ socket.addEventListener("message", (event) => {
     const message = JSON.parse(event.data);
 
     processServerMessage(message);
-    console.log(message.messageType + ": " + message.messageData);
+
 });
 
-let ownPlayer = null;
+
+
+let gameState = " ";
+let playerID = " ";
 
 function processServerMessage(message){
     const data = message.messageData;
     const type = message.messageType;
     if (type === "CONNECTED"){
-        const player = new Player(data, new Vector2(777,777));
-        player.setColour("purple");
-        players.push(player)
-        ownPlayer = player;
+        console.log(type + ": " + data);
+        playerID = data;
+    }
+    else if (type === "GAMESTATE"){
+
+        /*
+        for (const player of data.players){
+
+            console.log(player.playerID + ": (" + player.position.x + ", " + player.position.y + ") speed: " +
+            player.speed);
+        }
+        */
+        gameState = data;
     }
 }
 
 function onServerConnect(){
+    connected = true;
     console.log("Connected to server!");
     //socket.send("MOVE");
 }
@@ -33,8 +46,8 @@ function onServerConnect(){
 
 import { Bullet } from "./bullet.js";
 import { Vector2 } from "./vector2.js";
-import { BulletPool } from "./bulletPool.js";
 import { Player } from "./player.js";
+import { Message } from "./message.js";
 
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
@@ -44,16 +57,15 @@ let mouseY = 0;
 
 canvas.addEventListener("mousemove", (event) => {coordinate(event)});
 
-let player1 = new Player(1, new Vector2(500,250));
-player1.setColour("green");
-let player2 = new Player(2, new Vector2(400,250));
-player2.setColour("blue");
-
-const players = [];
-players.push(player2);
-players.push(player1);
 let keys = {};
-const bulletPool = new BulletPool();
+keys["w"] = false;
+keys["a"] = false;
+keys["s"] = false;
+keys["d"] = false;
+keys[" "] = false;
+
+const wasdKeys = [false, false, false, false, false];
+let direction = new Vector2(1,3);
 
 document.addEventListener("keydown", function(event) {
     keys[event.key.toLowerCase()] = true;
@@ -63,66 +75,35 @@ document.addEventListener("keyup", function(event) {
     keys[event.key.toLowerCase()] = false;
 });
 
-let cooldown = 0.15;
-let canShoot = true;
+
+let connected = false;
 function update(deltaTime) {
-    if (ownPlayer == null) return;
-    cooldown -= deltaTime;
-    if (cooldown <= 0){
-        canShoot = true;
-        cooldown = 0.15;
-    }
+    if(!connected || gameState === " ") return;
+
     //console.log("active bullets: " + bulletPool.activeBullets.length + ",  deactivated Bullets: " + bulletPool.availableBullets.length );
-    for (let i = 0; i < bulletPool.activeBullets.length; i++){
-        const b = bulletPool.activeBullets[i];
 
-        b.move(deltaTime)
-        if (!b.isWithinBounds(canvas.getBoundingClientRect())) {
-            bulletPool.deactivateBullet(b);
-            continue;
-        }
+    wasdKeys[0] = keys["w"];
+    wasdKeys[1] = keys["a"];
+    wasdKeys[2] = keys["s"];
+    wasdKeys[3] = keys["d"];
+    wasdKeys[4] = keys[" "];
 
-        for (let j = 0; j < players.length; j++){
+    //console.log("--------------------------------");
+    console.log(gameState);
 
-            const p = players[j];
-            if ( b.owner != p.playerID && p.collisionCheck(b.position.x, b.position.y, b.size) ) p.damage(10,deltaTime);
-        }
-    }
+    let player = gameState.players.find(p => p.playerID === playerID);
+    if (player == null) return;
+    let position = player.position;
 
-    if (keys["w"]) {
-        ownPlayer.position.y -= ownPlayer.speed * deltaTime;
-    }
-    if (keys["s"]) {
-        ownPlayer.position.y += ownPlayer.speed * deltaTime;
-    }
-    if (keys["a"]) {
-        ownPlayer.position.x -= ownPlayer.speed * deltaTime;
-    }
-    if (keys["d"]) {
-        ownPlayer.position.x += ownPlayer.speed * deltaTime;
-    }
-
-    if (keys["i"]) {
-        player2.position.y -= player2.speed * deltaTime;
-    }
-    if (keys["k"]) {
-        player2.position.y += player2.speed * deltaTime;
-    }
-    if (keys["j"]) {
-         player2.position.x -= player2.speed * deltaTime;
-    }
-    if (keys["l"]) {
-        player2.position.x += player2.speed * deltaTime;
-    }
-
-    if (canShoot && keys[" "]){
-        canShoot = false;
-        bulletPool.requestBullet(new Vector2(ownPlayer.position.x ,ownPlayer.position.y ), new Vector2(mouseX - ownPlayer.position.x,mouseY - ownPlayer.position.y),
-                                    ownPlayer.playerID );
-
-    }
-    ownPlayer.x = Math.max(0, Math.min(canvas.width - ownPlayer.size, ownPlayer.x));
-    ownPlayer.y = Math.max(0, Math.min(canvas.height - ownPlayer.size, ownPlayer.y));
+    socket.send(JSON.stringify(
+        new Message(
+            "INPUT",
+            {
+                wasdKeys,
+                mouseDirection: new Vector2(mouseX - position.x, mouseY - position.y).normalise()
+            }
+        )
+    ));
 
 }
 
@@ -135,10 +116,12 @@ function coordinate(event) {
 
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (gameState === " ") return;
+    if (!connected) return;
 
     ctx.fillStyle = "red";
-    for (let i = 0; i < bulletPool.activeBullets.length; i++){
-        const b = bulletPool.activeBullets[i];
+
+    for (const b of gameState.bullets){
         ctx.fillRect(
              b.position.x,
              b.position.y,
@@ -147,9 +130,8 @@ function draw() {
              );
     }
 
-    for (let i = 0; i < players.length; i++){
-        const p = players[i];
-        ctx.fillStyle = p.getColour();
+   ctx.fillStyle = "green";
+   for (const p of gameState.players){
         ctx.fillRect(
             p.position.x,
             p.position.y,
