@@ -18,15 +18,16 @@ public class GameManager {
     private BulletPool bulletPool;
     private List<WebSocketSession> sessions = new ArrayList<>();
 
+    //Object mapper used for JSON.
     private ObjectMapper objectMapper = new ObjectMapper();
     private GameState gameState = new GameState(new ArrayList<>(), new ArrayList<>());
 
     private final ScheduledExecutorService scheduler =
             Executors.newScheduledThreadPool(1);
 
-    public GameManager(){
+    public GameManager(PlayerHandler playerHandler){
 
-        playerHandler = new PlayerHandler();
+        this.playerHandler = playerHandler;
         bulletPool = new BulletPool();
 
     }
@@ -44,9 +45,10 @@ public class GameManager {
             if (inputs[1]) player.getPosition().x -= player.getSpeed() * deltaTime;
             if (inputs[2]) player.getPosition().y += player.getSpeed() * deltaTime;
             if (inputs[3]) player.getPosition().x += player.getSpeed() * deltaTime;
-
+            player.getPosition().x  = Math.clamp(player.getPosition().x,0,1750 - player.getSize());
+            player.getPosition().y  = Math.clamp(player.getPosition().y,0,1050 - player.getSize());
             if (inputs[4]){
-                System.out.println("////////////////////////// SHOOTING!!!");
+
                 player.shoot(deltaTime,bulletPool);
             }
         }
@@ -75,7 +77,7 @@ public class GameManager {
             String json = objectMapper.writeValueAsString(
                     new Message<GameState>("GAMESTATE", gameState)
             );
-            System.out.println(json);
+            //System.out.println(json);
             session.sendMessage(new TextMessage(json));
         }
 

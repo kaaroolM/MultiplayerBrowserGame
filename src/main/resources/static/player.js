@@ -8,7 +8,6 @@ export class Player {
     constructor(playerID, position) {
         this.playerID = playerID;
         this.position = position;
-        this.speed = 450;
         this.size = 25;
         this.health = 100;
 
@@ -23,9 +22,21 @@ export class Player {
         this.colourDefault = colour;
     }
 
+    getPlayerID(){
+        return this.playerID;
+    }
+
+    setPosition(x, y){
+        this.position.x = x;
+        this.position.y = y;
+    }
+
+    setHealth(health){
+        this.health = health;
+    }
 
     #damageFlash(){
-        this.colour = "orange";
+        this.colour = "red";
         setTimeout(() => {this.colour = this.colourDefault}, 60);
     }
 

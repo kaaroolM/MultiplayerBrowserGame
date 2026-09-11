@@ -42,6 +42,7 @@ public class Player {
     }
 
     public void shoot(double deltaTime, BulletPool bulletPool){
+        if (health <= 0) return;
         if (!canShoot) {
             shootTimer -= deltaTime;
             if (shootTimer <= 0){
@@ -118,6 +119,8 @@ public class Player {
     }
 
     public int getSize() { return size; }
+
+    public int getHealth(){ return  health; }
 
     public void setInputsHeld(ArrayList<Boolean> inputsHeld){
         for (int i = 0; i < this.inputsHeld.length; i++){

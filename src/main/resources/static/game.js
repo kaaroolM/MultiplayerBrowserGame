@@ -13,7 +13,7 @@ socket.addEventListener("message", (event) => {
 });
 
 
-
+const players = new Map();
 let gameState = " ";
 let playerID = " ";
 
@@ -25,15 +25,21 @@ function processServerMessage(message){
         playerID = data;
     }
     else if (type === "GAMESTATE"){
-
-        /*
-        for (const player of data.players){
-
-            console.log(player.playerID + ": (" + player.position.x + ", " + player.position.y + ") speed: " +
-            player.speed);
-        }
-        */
         gameState = data;
+        console.log("Players: " + gameState.players.length);
+        for (const p of gameState.players){
+            if (!players.has(p.playerID)){
+
+                    const player = new Player(p.playerID, new Vector2(p.position.x, p.position.y));
+                    players.set(player.getPlayerID(), player);
+                    player.setHealth(p.health);
+                    console.log("comparing ids: " + p.playerID + " ||||||||||||||||||| " + player.getPlayerID());
+                    continue;
+            }
+            const player = players.get(p.playerID);
+            player.setPosition(p.position.x, p.position.y);
+            player.setHealth(p.health);
+        }
     }
 }
 
@@ -89,7 +95,7 @@ function update(deltaTime) {
     wasdKeys[4] = keys[" "];
 
     //console.log("--------------------------------");
-    console.log(gameState);
+    //console.log(gameState);
 
     let player = gameState.players.find(p => p.playerID === playerID);
     if (player == null) return;
@@ -114,31 +120,62 @@ function coordinate(event) {
     mouseY = (event.clientY - rect.top) * (canvas.height / rect.height);
 }
 
+const healthBarWidth = 43;
+const healthBarLength = 6;
+let healthRatio = 1;
+
 function draw() {
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+
     if (gameState === " ") return;
     if (!connected) return;
 
     ctx.fillStyle = "red";
 
-    for (const b of gameState.bullets){
-        ctx.fillRect(
-             b.position.x,
-             b.position.y,
-             b.size,
-             b.size
-             );
+    for (const b of gameState.bullets) {
+        ctx.beginPath();
+        ctx.arc(
+            b.position.x + b.size / 2,
+            b.position.y + b.size / 2,
+            b.size / 2,
+            0,
+            Math.PI * 2
+        );
+        ctx.fill();
     }
 
-   ctx.fillStyle = "green";
-   for (const p of gameState.players){
+   for (const p of players.values()) {
+        if (p.health <= 0) continue;
+        ctx.fillStyle = "black";
         ctx.fillRect(
             p.position.x,
             p.position.y,
             p.size,
             p.size
         );
+
+        ctx.fillStyle = "green";
+
+        if (p.health <= 0) continue;
+        healthRatio = p.health / 100;
+        ctx.fillRect(
+            p.position.x + (p.size / 2) - (healthBarWidth / 2),
+            p.position.y + p.size + 20,
+            healthBarWidth * healthRatio,
+            healthBarLength
+        );
+        ctx.fillStyle = "red";
+        ctx.fillRect(
+                    p.position.x + (p.size / 2) - (healthBarWidth / 2) + healthBarWidth * healthRatio,
+                    p.position.y + p.size + 20,
+                    healthBarWidth * (1 - healthRatio),
+                    healthBarLength
+                );
     }
+
+
+
 
 
 }

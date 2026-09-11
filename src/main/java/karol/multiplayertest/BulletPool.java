@@ -8,6 +8,8 @@ public class BulletPool {
     private Stack<Bullet> activeBullets;
     private Stack<Bullet> availableBullets;
 
+    private int bulletSpeed = 1000;
+
     public BulletPool(){
         availableBullets = new Stack<>();
         activeBullets = new Stack<>();
@@ -25,7 +27,7 @@ public class BulletPool {
             return bullet;
         }
 
-        Bullet bullet = new Bullet(position,direction, 550, playerID);
+        Bullet bullet = new Bullet(position,direction, bulletSpeed, playerID);
         activeBullets.push(bullet);
         return bullet;
     }
