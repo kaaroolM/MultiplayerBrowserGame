@@ -171,7 +171,19 @@
     const createButton = document.getElementById("createButton");
 
     joinButton.addEventListener("click", () => {
-        const code = lobbyCode.value;
+        joinLobby(lobbyCode.value);
+    });
+
+    createButton.addEventListener("click", () => {
+        createLobby()
+    });
+
+    lobbyCode.addEventListener("input", () => {
+        // Only allow numbers
+        lobbyCode.value = lobbyCode.value.replace(/\D/g, "");
+    });
+
+    async function joinLobby(code){
 
         if (code.length !== 4) {
             return;
@@ -179,21 +191,30 @@
 
         console.log("Joining lobby:", code);
 
-        // Later:
-        // socket / HTTP request to join lobby
-    });
+        // HTTP request to join lobby
 
-    createButton.addEventListener("click", () => {
+        const response = await fetch('/join/' + code, {
+            method: 'POST'
+        });
+
+        const returnedCode = await response.text();
+
+        window.location.href = "/lobby.html?code=" + returnedCode;
+    }
+
+    async function createLobby(){
         console.log("Creating lobby");
-
-        // Later:
         // Ask server to create lobby
-    });
 
-    lobbyCode.addEventListener("input", () => {
-        // Only allow numbers
-        lobbyCode.value = lobbyCode.value.replace(/\D/g, "");
-    });
+        const response = await fetch('/create',{
+            method: 'POST'
+        });
+
+        const code = await response.text();
+
+        window.location.href = "/lobby.html?code=" + code;
+    }
+
 </script>
 
 </body>

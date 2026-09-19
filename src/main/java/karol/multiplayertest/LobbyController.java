@@ -1,20 +1,30 @@
 package karol.multiplayertest;
 
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller
+@RestController
 public class LobbyController {
 
-    @PostMapping("/create")
-    public void createLobby(){
+    LobbyManager lobbyManager;
 
+    public LobbyController(LobbyManager lobbyManager){
+        this.lobbyManager = lobbyManager;
+    }
+
+    @PostMapping("/create")
+    public String createLobby(){
+        System.out.println("lobby created!");
+        Lobby lobby = lobbyManager.createLobby();
+        lobbyManager.printInfo();
+        return lobby.getCode();
     }
 
     @PostMapping("/join/{code}")
-    public void joinLobby(@PathVariable String code){
+    public String joinLobby(@PathVariable String code){
+        System.out.println("joinLobby mapping!");
+        return code;
 
     }
 }

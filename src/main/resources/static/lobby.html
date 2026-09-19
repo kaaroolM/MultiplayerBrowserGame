@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Lobby</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #eef8fc;
+            color: #234052;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lobby {
+            width: min(90%, 600px);
+            min-height: 500px;
+            background: #f9fdff;
+            border: 1px solid #d5eaf3;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(70, 130, 160, 0.10);
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lobby-code {
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .code-label {
+            display: block;
+            font-size: 14px;
+            color: #7191a1;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .code {
+            font-size: 38px;
+            font-weight: bold;
+            letter-spacing: 8px;
+            color: #397b9c;
+            /* Replace this with the actual lobby code later */
+        }
+
+        .players {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 600;
+            color: #31596d;
+        }
+
+        .players span {
+            color: #4d91b2;
+            margin-left: 6px;
+        }
+
+        .start-button {
+            width: 100%;
+            max-width: 300px;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            background: #72b8d6;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+
+        .ownerOnly {
+            display:none;
+        }
+
+        .playerOnly {
+            display:none;
+        }
+
+        .start-button:hover {
+            background: #5fa8c8;
+            transform: translateY(-1px);
+        }
+
+        .start-button:active {
+            transform: translateY(0);
+        }
+
+        /* HTML: <div class="loader"></div> */
+        .loader {
+          height: 60px;
+          aspect-ratio: 2;
+          border-bottom: 3px solid #0000;
+          background:
+            linear-gradient(90deg,#31596d 50%,#0000 0)
+            -25% 100%/50% 3px repeat-x border-box;
+          position: relative;
+          animation: l3-0 .75s linear infinite;
+        }
+        .loader:before {
+          content: "";
+          position: absolute;
+          inset: auto 42.5% 0;
+          aspect-ratio: 1;
+          border-radius: 50%;
+          background: #31596d;
+          animation: l3-1 .75s cubic-bezier(0,900,1,900) infinite;
+        }
+        @keyframes l3-0 {
+          to {background-position: -125% 100%}
+        }
+        @keyframes l3-1 {
+          0%,2% {bottom: 0%}
+          98%,to {bottom:.1%}
+        }
+
+    </style>
+</head>
+
+<body>
+<main class="lobby">
+
+    <div class="lobby-code">
+        <span  class="code-label">Lobby Code</span>
+        <div id="lobbyCode" class="code">----</div>
+    </div>
+
+    <div class="players">
+        Players: <span id="playerCount">1</span>
+    </div>
+    <p class="playerOnly"> Waiting for the host to start... </p>
+
+    <button class="start-button ownerOnly" type="button">
+        Start Game
+    </button>
+
+    <div class="loader playerOnly"></div>
+</main>
+
+<script type="module" src="/lobby.js">
+
+    const params = new URLSearchParams(window.location.search);
+
+    const code = params.get("code");
+
+    console.log(code); // "1234"
+
+
+</script>
+
+</body>
+</html>

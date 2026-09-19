@@ -15,8 +15,8 @@ import java.util.concurrent.TimeUnit;
 public class GameManager {
 
     private PlayerHandler playerHandler;
+    private Lobby lobby;
     private BulletPool bulletPool;
-    private List<WebSocketSession> sessions = new ArrayList<>();
 
     //Object mapper used for JSON.
     private ObjectMapper objectMapper = new ObjectMapper();
@@ -25,9 +25,10 @@ public class GameManager {
     private final ScheduledExecutorService scheduler =
             Executors.newScheduledThreadPool(1);
 
-    public GameManager(PlayerHandler playerHandler){
+    public GameManager(PlayerHandler playerHandler, Lobby lobby){
 
         this.playerHandler = playerHandler;
+        this.lobby = lobby;
         bulletPool = new BulletPool();
 
     }
@@ -72,7 +73,7 @@ public class GameManager {
         //update GameState
         gameState.setGameState(bulletPool.getActiveBullets(), players);
 
-        for (WebSocketSession session : sessions){
+        for (WebSocketSession session : lobby.getSessions()){
             if (!session.isOpen()) continue;
             String json = objectMapper.writeValueAsString(
                     new Message<GameState>("GAMESTATE", gameState)
@@ -106,9 +107,6 @@ public class GameManager {
 
     }
 
-    public void addSession(WebSocketSession session){
-        sessions.add(session);
-    }
 
     public void startGame(){
         scheduler.scheduleAtFixedRate(() -> {

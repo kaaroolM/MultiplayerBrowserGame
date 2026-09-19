@@ -9,13 +9,24 @@ import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry
 @EnableWebSocket
 public class WebSocketConfig implements WebSocketConfigurer{
 
+    private final GameWebSocketHandler gameWebSocketHandler;
+
+    public WebSocketConfig(GameWebSocketHandler gameWebSocketHandler) {
+        this.gameWebSocketHandler = gameWebSocketHandler;
+    }
+
     @Override
     public void registerWebSocketHandlers(
             WebSocketHandlerRegistry registry) {
 
         registry.addHandler(
-                new GameWebSocketHandler(),
+                gameWebSocketHandler,
                 "/game"
+        ).setAllowedOrigins("*");
+
+        registry.addHandler(
+                gameWebSocketHandler,
+                "/lobby"
         ).setAllowedOrigins("*");
 
         //When someone connects to "/game" the connection is given to the GameWebSocketHandler class
