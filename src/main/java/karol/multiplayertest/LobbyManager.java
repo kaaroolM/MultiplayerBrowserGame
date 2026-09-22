@@ -12,7 +12,10 @@ import java.util.Map;
 public class LobbyManager {
 
     private int nextCode = 0;
+    //Maps the 4 digit lobby code to the lobby
     private Map<String,Lobby> lobbyCodeMap = new HashMap<>();
+
+    //Maps sessions to the lobby
     private Map<String,Lobby> lobbySessionMap = new HashMap<>();
 
     private String generateCode(){

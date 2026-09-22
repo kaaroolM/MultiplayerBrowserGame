@@ -16,6 +16,7 @@ socket.addEventListener("message", (event) => {
 
 });
 
+let playerID = "";
 let playerCount = 1;
 let isOwner = false;
 function processServerMessage(message){
@@ -23,10 +24,12 @@ function processServerMessage(message){
     const type = message.messageType;
     console.log("GOT MESSAGE :D ");
     if (type === "CONNECTED"){
-        console.log(type + ": " + data.playerCount + " , isOwner? " + data.owner);
-        isOwner = data.owner;
+        console.log(type + ": " + data.playerCount + " , isOwner? " + data.owner + "  |||  PlayerID: " + playerID);
         document.getElementById("playerCount").textContent = data.playerCount;  //this wont work for disconnects
-
+        document.getElementById("playerID").textContent = data.playerID;  //this wont work for disconnects
+        isOwner = data.owner;
+        playerCount = data.playerCount;
+        playerID = data.playerID;
         if (isOwner){
             document.querySelectorAll(".ownerOnly").forEach(e => e.style.display = "block");
             document.querySelectorAll(".playerOnly").forEach(e => e.style.display = "none");

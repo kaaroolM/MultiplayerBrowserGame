@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 public class Player {
 
+    //PlayerID is uniquely created by playerHandler
     private String playerID;
     private Vector2 position;
     private int speed = 450;

@@ -25,13 +25,17 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
         String sessionId = session.getId();
 
         // get lobby code from the WebSocket URI
+
+        int lobbyCodeLength = 4;
         String URI =  String.valueOf(session.getUri());
-        String lobbyCode = URI.substring(URI.length() - 4);
+        String lobbyCode = URI.substring(URI.length() - lobbyCodeLength);
 
         System.out.println(
                 "finding lobby... " + lobbyCode
         );
         lobbyManager.printInfo();
+
+        //Join lobby if it exists.
         if (lobbyManager.lobbyExists(lobbyCode)) {
             Lobby lobby = lobbyManager.getLobbyFromCode(lobbyCode);
 
@@ -41,10 +45,20 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
                     sessionId + " joined lobby " + lobbyCode + " /// Current lobby size: " + lobby.getLobbySize()
             );
 
-            if (lobby.getLobbySize() == 1) lobby.setLobbyOwner(session);
+            if (lobby.getLobbySize() == 1) lobby.setLobbyOwner(session); //First one in lobby is always the owner
 
             for (WebSocketSession lobbySession : lobby.getSessions()){
-                Message<ConnectionData> message = new Message<>("CONNECTED", new ConnectionData(lobby.getLobbySize(),
+                //Remember to use lobbySession here, not session
+
+                String playerID = "XXXX";
+                if ( !lobby.getPlayerHandler().sessionExists(lobbySession.getId())){
+                    playerID = PlayerHandler.generatePlayerID();
+                    lobby.getPlayerHandler().linkSessionToPlayerID(lobbySession.getId(), playerID);
+                }
+                else{
+                    playerID = lobby.getPlayerHandler().getPlayerID(lobbySession.getId());
+                }
+                Message<ConnectionData> message = new Message<>("CONNECTED", new ConnectionData(playerID, lobby.getLobbySize(),
                         lobbySession == lobby.getLobbyOwner()));
 
                 String json = objectMapper.writeValueAsString(message);
@@ -53,17 +67,7 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
             }
         }
         /*
-        System.out.println("Player connected!  id: " + session.getId());
 
-        //Convert message object to json
-        Message message = new Message<String>("CONNECTED", session.getId());
-        String json = objectMapper.writeValueAsString(message);
-
-        session.sendMessage(new TextMessage(json));
-
-        Lobby lobby = lobbyManager.getLobbyFromSession(session.getId());
-
-        lobbyManager.joinLobby(session.getId(), lobby.getCode());
         //gameManager.addSession(session);
         //gameManager.startGame();
          */
