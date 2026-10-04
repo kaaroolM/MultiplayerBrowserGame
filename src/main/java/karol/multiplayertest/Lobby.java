@@ -2,7 +2,7 @@ package karol.multiplayertest;
 
 import org.springframework.web.socket.WebSocketSession;
 
-import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 public class Lobby {
@@ -10,13 +10,25 @@ public class Lobby {
     private String code;
     private PlayerHandler playerHandler;
     private GameManager gameManager;
-    private Set<WebSocketSession> sessions = new HashSet<>();
-    private WebSocketSession lobbyOwner;
+
+    //PlayerID
+    private String lobbyOwner;
 
     public Lobby(String code){
         this.code = code;
         playerHandler = new PlayerHandler();
         gameManager = new GameManager(playerHandler, this);
+    }
+
+    /*
+    Creates player instances for the game
+    Starts the game loop
+     */
+    public void startGame(){
+        for (String playerID : playerHandler.getPlayerIDs()){
+            playerHandler.createGamePlayer(playerID);
+        }
+        gameManager.startGame();
     }
 
     public PlayerHandler getPlayerHandler(){
@@ -31,23 +43,34 @@ public class Lobby {
         return code;
     }
 
-    public int getLobbySize(){ return playerHandler.getPlayers().size(); }
+    public int getLobbySize(){ return playerHandler.getLobbySize(); }
 
-    public Set<WebSocketSession> getSessions() { return sessions;}
+    public Set<String> getPlayerIDs() { return playerHandler.getPlayerIDs();}
 
-    public void joinLobby(WebSocketSession session){
-        sessions.add(session);
+    public void joinLobby(String playerID , WebSocketSession session){
+        playerHandler.connectSession(playerID, session);
     }
 
-    public void disconnectLobby(WebSocketSession session){
-        sessions.remove(session);
+    public boolean sessionExists(WebSocketSession session){
+        return playerHandler.sessionExists(session);
+    }
+    public void disconnectLobby(String playerID){
+        playerHandler.removePlayer(playerID);
     }
 
-    public void setLobbyOwner(WebSocketSession session){
-        lobbyOwner = session;
+    public void disconnectSession(WebSocketSession session){
+        //playerHandler.removeSession(session);
     }
 
-    public WebSocketSession getLobbyOwner() {
+    public void setLobbyOwner(String playerID){
+        lobbyOwner = playerID;
+    }
+
+    public boolean playerExists(String playerID){
+        return playerHandler.playerIDExists(playerID);
+    }
+
+    public String getLobbyOwner() {
         return lobbyOwner;
     }
 }

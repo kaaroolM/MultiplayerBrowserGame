@@ -9,9 +9,11 @@ import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry
 @EnableWebSocket
 public class WebSocketConfig implements WebSocketConfigurer{
 
+    private final LobbyWebSocketHandler lobbyWebSocketHandler;
     private final GameWebSocketHandler gameWebSocketHandler;
 
-    public WebSocketConfig(GameWebSocketHandler gameWebSocketHandler) {
+    public WebSocketConfig(LobbyWebSocketHandler lobbyWebSocketHandler, GameWebSocketHandler gameWebSocketHandler) {
+        this.lobbyWebSocketHandler = lobbyWebSocketHandler;
         this.gameWebSocketHandler = gameWebSocketHandler;
     }
 
@@ -25,7 +27,7 @@ public class WebSocketConfig implements WebSocketConfigurer{
         ).setAllowedOrigins("*");
 
         registry.addHandler(
-                gameWebSocketHandler,
+                lobbyWebSocketHandler,
                 "/lobby"
         ).setAllowedOrigins("*");
 

@@ -3,9 +3,7 @@ package karol.multiplayertest;
 import org.springframework.stereotype.Service;
 import org.springframework.web.socket.WebSocketSession;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 @Service
@@ -15,8 +13,8 @@ public class LobbyManager {
     //Maps the 4 digit lobby code to the lobby
     private Map<String,Lobby> lobbyCodeMap = new HashMap<>();
 
-    //Maps sessions to the lobby
-    private Map<String,Lobby> lobbySessionMap = new HashMap<>();
+    //Maps playerID to the lobby
+    private Map<String,Lobby> lobbyPlayerMap = new HashMap<>();
 
     private String generateCode(){
         String code;
@@ -39,13 +37,15 @@ public class LobbyManager {
         return lobby;
     }
 
-    public void joinLobby(WebSocketSession session, String lobbyCode){
+    public void joinLobby(String playerID,WebSocketSession session,  String lobbyCode){
         Lobby lobby = getLobbyFromCode(lobbyCode);
         String sessionID = session.getId();
-        lobbySessionMap.put(sessionID, lobby);
-        lobby.getPlayerHandler().addPlayer(new Player(sessionID));
+        lobbyPlayerMap.put(sessionID, lobby);
+        //lobby.getPlayerHandler().addPlayer(new Player(sessionID)); <-- this is wrong and stupid. Don't do this shit again
+        lobby.getPlayerHandler().connectSession(playerID,session);
 
-        lobby.joinLobby(session);
+        if (lobby.getLobbySize() == 1) lobby.setLobbyOwner(playerID);
+        lobby.joinLobby(playerID, session);
     }
 
     public boolean lobbyExists(String code){
@@ -57,7 +57,7 @@ public class LobbyManager {
     }
 
     public Lobby getLobbyFromSession(String ID){
-        return lobbySessionMap.get(ID);
+        return lobbyPlayerMap.get(ID);
     }
 
     public void printInfo(){

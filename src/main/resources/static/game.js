@@ -1,4 +1,11 @@
-const socket = new WebSocket("ws://localhost:8080/game");
+
+
+const lobbyCode = new URLSearchParams(window.location.search).get("code");
+const playerID = new URLSearchParams(window.location.search).get("playerID");
+
+const socket = new WebSocket(
+    "ws://localhost:8080/game?code=" + lobbyCode +"&playerID=" + playerID
+);
 
 socket.addEventListener("open", () => {
     onServerConnect();
@@ -12,28 +19,33 @@ socket.addEventListener("message", (event) => {
 
 });
 
-
-const players = new Map();
+let players = new Map();
 let gameState = " ";
-let playerID = " ";
 
 function processServerMessage(message){
     const data = message.messageData;
     const type = message.messageType;
     if (type === "CONNECTED"){
         console.log(type + ": " + data);
-        playerID = data;
+        //nServerConnect();
     }
     else if (type === "GAMESTATE"){
         gameState = data;
+        connected = true; // for now
         console.log("Players: " + gameState.players.length);
         for (const p of gameState.players){
             if (!players.has(p.playerID)){
+                    //If its a new player, make a new player instance
 
+                    //BUG: PAST SYSTEM USES SESSION ID MAP TO PLAYER, BUT NOW ITS PLAYERID TO PLAYER
                     const player = new Player(p.playerID, new Vector2(p.position.x, p.position.y));
                     players.set(player.getPlayerID(), player);
                     player.setHealth(p.health);
-                    console.log("comparing ids: " + p.playerID + " ||||||||||||||||||| " + player.getPlayerID());
+                    console.log("comparing ids: " + p.playerID + " ||||||||||||||||||| " + playerID);
+                    console.log("ID:", player.getPlayerID());
+                    console.log("Has ID:", players.has(player.getPlayerID()));
+                    console.log("Map size:", players.size);
+                    console.log("Map entries:", [...players.entries()]);
                     continue;
             }
             const player = players.get(p.playerID);
@@ -97,10 +109,23 @@ function update(deltaTime) {
     //console.log("--------------------------------");
     //console.log(gameState);
 
-    let player = gameState.players.find(p => p.playerID === playerID);
+    //gameState.players.find(p => p.playerID === playerID);
+    let player = players.get(playerID);
+    //console.log(JSON.stringify(players) + " player map. ");
+    //console.log("ID:", player.getPlayerID());
+    //console.log("Has ID:", players.has(player.getPlayerID()));
+    console.log("Map size:", players.size);
+    console.log("Map entries:", [...players.entries()]);
+    if (player == null) {
+           // console.log("Player is null??? wtf");
+        }
+
+
     if (player == null) return;
+
     let position = player.position;
 
+    console.log("Sending JSON message ")
     socket.send(JSON.stringify(
         new Message(
             "INPUT",

@@ -8,6 +8,7 @@ import tools.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -35,7 +36,6 @@ public class GameManager {
     public void update(double deltaTime) throws IOException {
 
         //Move players
-
         List<Player> players = playerHandler.getPlayers();
         for (int i = 0; i < players.size(); i++){
             Player player = players.get(i);
@@ -64,7 +64,7 @@ public class GameManager {
             //check collisions between bullets and players
             for (int k = 0; k < players.size(); k++){
                 Player player = players.get(k);
-                if (player.getPlayerID() != bullet.getOwner() && collisionCheck(player.getPosition(), player.getSize(), bullet.getPosition(), bullet.getSize())){
+                if (!Objects.equals(player.getPlayerID(), bullet.getOwner()) && collisionCheck(player.getPosition(), player.getSize(), bullet.getPosition(), bullet.getSize())){
                     player.damage(10,deltaTime);
                 }
             }
@@ -73,12 +73,14 @@ public class GameManager {
         //update GameState
         gameState.setGameState(bulletPool.getActiveBullets(), players);
 
-        for (WebSocketSession session : lobby.getSessions()){
+        //Send messages
+        for (String playerID : lobby.getPlayerIDs()){
+            WebSocketSession session = lobby.getPlayerHandler().getSession(playerID);
             if (!session.isOpen()) continue;
             String json = objectMapper.writeValueAsString(
-                    new Message<GameState>("GAMESTATE", gameState)
+                    new Message<GameState>(MessageType.GAMESTATE, gameState)
             );
-            //System.out.println(json);
+            //System.out.println("SENDING GAMESTATE MESSAGE: " + json);
             session.sendMessage(new TextMessage(json));
         }
 

@@ -20,57 +20,22 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
     }
     @Override
     public void afterConnectionEstablished(WebSocketSession session) throws IOException {
+        // uri:    "ws://localhost:8080/game?code=" + lobbyCode +"&playerID=" + playerID
 
-
-        String sessionId = session.getId();
-
-        // get lobby code from the WebSocket URI
-
-        int lobbyCodeLength = 4;
         String URI =  String.valueOf(session.getUri());
-        String lobbyCode = URI.substring(URI.length() - lobbyCodeLength);
 
-        System.out.println(
-                "finding lobby... " + lobbyCode
+        String lobbyCode = URI.substring(
+                URI.indexOf("code=") + 5,
+                URI.indexOf("&playerID=")
         );
-        lobbyManager.printInfo();
+        String playerID = URI.substring(
+                URI.indexOf("ID=") + 3
+        );
 
-        //Join lobby if it exists.
-        if (lobbyManager.lobbyExists(lobbyCode)) {
-            Lobby lobby = lobbyManager.getLobbyFromCode(lobbyCode);
-
-            lobbyManager.joinLobby(session, lobbyCode);
-
-            System.out.println(
-                    sessionId + " joined lobby " + lobbyCode + " /// Current lobby size: " + lobby.getLobbySize()
-            );
-
-            if (lobby.getLobbySize() == 1) lobby.setLobbyOwner(session); //First one in lobby is always the owner
-
-            for (WebSocketSession lobbySession : lobby.getSessions()){
-                //Remember to use lobbySession here, not session
-
-                String playerID = "XXXX";
-                if ( !lobby.getPlayerHandler().sessionExists(lobbySession.getId())){
-                    playerID = PlayerHandler.generatePlayerID();
-                    lobby.getPlayerHandler().linkSessionToPlayerID(lobbySession.getId(), playerID);
-                }
-                else{
-                    playerID = lobby.getPlayerHandler().getPlayerID(lobbySession.getId());
-                }
-                Message<ConnectionData> message = new Message<>("CONNECTED", new ConnectionData(playerID, lobby.getLobbySize(),
-                        lobbySession == lobby.getLobbyOwner()));
-
-                String json = objectMapper.writeValueAsString(message);
-                lobbySession.sendMessage(new TextMessage(json));
-                System.out.println("SENDING MESSAGE : " + json + " to " + lobbySession.getId());
-            }
-        }
-        /*
-
-        //gameManager.addSession(session);
-        //gameManager.startGame();
-         */
+        System.out.println("Attempting to start lobby: " + lobbyCode + ", playerID: " + playerID);
+        Lobby lobby = lobbyManager.getLobbyFromCode(lobbyCode);
+        lobby.joinLobby(playerID, session);
+        lobby.startGame();
     }
 
 
@@ -80,10 +45,23 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
             WebSocketSession session,
             TextMessage message) throws IOException {
 
+
+        String URI =  String.valueOf(session.getUri());
+
+        String lobbyCode = URI.substring(
+                URI.indexOf("code=") + 5,
+                URI.indexOf("&playerID=")
+        );
+        String playerID = URI.substring(
+                URI.indexOf("ID=") + 3
+        );
+        Lobby lobby = lobbyManager.getLobbyFromCode(lobbyCode);
+
+
         String json = message.getPayload();
         Message<?> recievedMessage = objectMapper.readValue(json, Message.class);
-
-        if (recievedMessage.getMessageType().equals("INPUT")){
+        System.out.println("RECIEVED MESSAGE ------------ " + json);
+        if (recievedMessage.getMessageType().equals(MessageType.INPUT)){
 
             Message<InputData> inputMessage =
                     objectMapper.readValue(
@@ -91,10 +69,12 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
                             new TypeReference<Message<InputData>>() {}
                     );
 
-            //Player player =  gameManager.getPlayerHandler().getPlayer(session.getId());
 
-            //player.setInputsHeld(inputMessage.getMessageData().getWasdKeys());
-            //player.setLookDirection(inputMessage.getMessageData().getMouseDirection());
+            lobby.joinLobby(playerID, session);
+            Player player =  lobby.getPlayerHandler().getPlayer(playerID);
+
+            player.setInputsHeld(inputMessage.getMessageData().getWasdKeys());
+            player.setLookDirection(inputMessage.getMessageData().getMouseDirection());
         }
 
 

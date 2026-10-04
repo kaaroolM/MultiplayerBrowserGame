@@ -58,8 +58,34 @@ function processServerMessage(message){
             player.setHealth(p.health);
         }
     }
+    else if (type == "GAMESTART"){
+        startGame();
+    }
 }
 
+document.getElementById("start").addEventListener("click", () => {
+        requestStartGame();
+});
+
+async function requestStartGame(){
+
+    console.log("Starting lobby:", code);
+
+    //NOT DONE YET brotato chip
+
+    const response = await fetch('/start/' + code, {
+        method: 'POST'
+    });
+
+    const returnedCode = await response.text();
+
+    //window.location.href = "/game.html?code=" + returnedCode;
+}
+
+function startGame(){
+    window.location.href = "/game.html?code=" + code +"&playerID=" + playerID;
+
+}
 function onServerConnect(){
     document.getElementById("lobbyCode").textContent = code;
 
