@@ -41,9 +41,8 @@ public class LobbyManager {
         Lobby lobby = getLobbyFromCode(lobbyCode);
         String sessionID = session.getId();
         lobbyPlayerMap.put(sessionID, lobby);
-        //lobby.getPlayerHandler().addPlayer(new Player(sessionID)); <-- this is wrong and stupid. Don't do this shit again
-        lobby.getPlayerHandler().connectSession(playerID,session);
 
+        System.out.println("playerID: " + playerID + " has joined lobby: " + lobbyCode);
         if (lobby.getLobbySize() == 1) lobby.setLobbyOwner(playerID);
         lobby.joinLobby(playerID, session);
     }

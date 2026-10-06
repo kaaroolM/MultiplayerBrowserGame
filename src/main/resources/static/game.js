@@ -174,8 +174,8 @@ function draw() {
         if (p.health <= 0) continue;
         ctx.fillStyle = "black";
         ctx.fillRect(
-            p.position.x,
-            p.position.y,
+            p.position.x - p.size/2,
+            p.position.y - p.size/2,
             p.size,
             p.size
         );
@@ -185,14 +185,14 @@ function draw() {
         if (p.health <= 0) continue;
         healthRatio = p.health / 100;
         ctx.fillRect(
-            p.position.x + (p.size / 2) - (healthBarWidth / 2),
+            p.position.x - (healthBarWidth / 2),
             p.position.y + p.size + 20,
             healthBarWidth * healthRatio,
             healthBarLength
         );
         ctx.fillStyle = "red";
         ctx.fillRect(
-                    p.position.x + (p.size / 2) - (healthBarWidth / 2) + healthBarWidth * healthRatio,
+                    p.position.x - (healthBarWidth / 2) + healthBarWidth * healthRatio,
                     p.position.y + p.size + 20,
                     healthBarWidth * (1 - healthRatio),
                     healthBarLength

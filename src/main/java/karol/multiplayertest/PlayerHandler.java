@@ -14,12 +14,6 @@ public class PlayerHandler {
 
     private Map<String, WebSocketSession> playerIDSessionMap = new HashMap<>();
 
-    public void addPlayer(Player player){
-        players.put(player.getPlayerID(),player);
-        throw new UnsupportedOperationException("UNFINISHED FUNCTION");
-        //UNFINSHED FUNCTION
-    }
-
     public void removePlayer(String playerID){
         players.remove(playerID);
         playerIDSessionMap.remove(playerID);
