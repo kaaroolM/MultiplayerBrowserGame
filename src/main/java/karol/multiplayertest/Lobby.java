@@ -11,6 +11,7 @@ public class Lobby {
     private PlayerHandler playerHandler;
     private GameManager gameManager;
 
+    private boolean gameStarted = false;
     //PlayerID
     private String lobbyOwner;
 
@@ -25,10 +26,12 @@ public class Lobby {
     Starts the game loop
      */
     public void startGame(){
+        if (gameStarted) return;
         for (String playerID : playerHandler.getPlayerIDs()){
             playerHandler.createGamePlayer(playerID);
         }
         gameManager.startGame();
+        gameStarted = true;
     }
 
     public PlayerHandler getPlayerHandler(){

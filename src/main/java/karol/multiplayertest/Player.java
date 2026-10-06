@@ -6,26 +6,31 @@ public class Player {
 
     //PlayerID is uniquely created by playerHandler
     private String playerID;
+
     private Vector2 position;
-    private int speed = 450;
+    private Vector2 velocity;
+    private int max_speed = 10;
+    private double acceleration = 35;
+
     private int size = 25;
     private int health = 100;
 
     private boolean canDamage = true;
     private double dmgCooldown = 0.05;
     private double dmgTimer = dmgCooldown;
-
     private boolean canShoot = true;
     private double shootCooldown = 0.2;
     private double shootTimer = shootCooldown;
+
     private Vector2 lookDirection;
 
-    //wasd;
+    //wasd + space;
     private boolean[] inputsHeld = new boolean[5];
 
     public Player(String playerID){
         this.playerID = playerID;
         position = new Vector2(300,300);
+        velocity = new Vector2(0,0);
     }
 
     public void damage (int dmg, double deltaTime){
@@ -52,9 +57,71 @@ public class Player {
             }
             return;
         };
+
         bulletPool.requestBullet(new Vector2(position), lookDirection, playerID );
         canShoot = false;
     }
+
+    public void move(double deltaTime){
+        /*
+        if (inputsHeld[0]) position.y -= getSpeed() * deltaTime;
+        if (inputsHeld[1]) position.x -= getSpeed() * deltaTime;
+        if (inputsHeld[2]) position.y += getSpeed() * deltaTime;
+        if (inputsHeld[3]) position.x += getSpeed() * deltaTime;
+
+
+         */
+        int mapWidth = 1750;
+        int mapHeight = 1050;
+        position.x  = Math.clamp(position.x,0,mapWidth - size);
+        position.y  = Math.clamp(position.y,0,mapHeight - size);
+    }
+
+    public void move_Acceleration(double deltaTime){
+        if (!(inputsHeld[0] || inputsHeld[1] || inputsHeld[2] || inputsHeld[3])){
+            velocity.x = moveTowards(velocity.x, 0, acceleration * deltaTime * 2.4);
+            velocity.y = moveTowards(velocity.y, 0, acceleration * deltaTime * 2.4);
+
+            velocity.clampMagnitude(max_speed);
+
+            position.y += velocity.y;
+            position.x += velocity.x;
+
+            int mapWidth = 1750;
+            int mapHeight = 1050;
+            position.x  = Math.clamp(position.x,0,mapWidth - size);
+            position.y  = Math.clamp(position.y,0,mapHeight - size);
+            return;
+        }
+
+        if (inputsHeld[0]) velocity.y -= acceleration * deltaTime;
+        if (inputsHeld[1]) velocity.x -= acceleration * deltaTime;
+        if (inputsHeld[2]) velocity.y += acceleration * deltaTime;
+        if (inputsHeld[3]) velocity.x += acceleration * deltaTime;
+
+        velocity.clampMagnitude(max_speed);
+
+        position.y += velocity.y;
+        position.x += velocity.x;
+
+        int mapWidth = 1750;
+        int mapHeight = 1050;
+        position.x  = Math.clamp(position.x,0,mapWidth - size);
+        position.y  = Math.clamp(position.y,0,mapHeight - size);
+    }
+
+    private double moveTowards(double value, double target, double step) {
+        if (Math.abs(target - value) <= step) {
+            return target;
+        }
+
+        if (value < target) {
+            return value + step;
+        }
+
+        return value - step;
+    }
+
     public boolean[] getInputsHeld(){
         return inputsHeld;
     }
@@ -115,8 +182,8 @@ public class Player {
         return position;
     }
 
-    public int getSpeed(){
-        return speed;
+    public Vector2 getVelocity(){
+        return velocity;
     }
 
     public int getSize() { return size; }

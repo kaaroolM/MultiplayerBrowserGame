@@ -60,7 +60,6 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
 
         String json = message.getPayload();
         Message<?> recievedMessage = objectMapper.readValue(json, Message.class);
-        System.out.println("RECIEVED MESSAGE ------------ " + json);
         if (recievedMessage.getMessageType().equals(MessageType.INPUT)){
 
             Message<InputData> inputMessage =
@@ -70,7 +69,6 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
                     );
 
 
-            lobby.joinLobby(playerID, session);
             Player player =  lobby.getPlayerHandler().getPlayer(playerID);
 
             player.setInputsHeld(inputMessage.getMessageData().getWasdKeys());

@@ -51,14 +51,13 @@ public class LobbyWebSocketHandler extends TextWebSocketHandler {
 
 
         System.out.println(
-                session.getId() + " joined lobby " + lobbyCode + " /// Current lobby size: " + lobby.getLobbySize()
+                session.getId() + " joined lobby " + lobbyCode + "|  Current lobby size: " + lobby.getLobbySize()
         );
         //
         String id = "XXXX";
         if ( !lobby.getPlayerHandler().sessionExists(session)){
 
             id = PlayerHandler.generatePlayerID();
-            System.out.println("///// PlayerID created! connecting " + id + " to " + session.getId());
 
             lobbyManager.joinLobby(id, session , lobbyCode);
         }
@@ -67,7 +66,6 @@ public class LobbyWebSocketHandler extends TextWebSocketHandler {
             //Remember to use lobbySession here, not session
             WebSocketSession lobbySession = lobby.getPlayerHandler().getSession(playerID);
 
-            System.out.println("Trying to get lobby session for playerID: " + playerID);
             //lobby.getPlayerHandler().debug();
             if (lobby.getLobbySize() == 1) lobby.setLobbyOwner(playerID); //First one in lobby is always the owner
 
@@ -77,8 +75,6 @@ public class LobbyWebSocketHandler extends TextWebSocketHandler {
 
             String json = objectMapper.writeValueAsString(message);
             lobbySession.sendMessage(MessageHelper.convertToTextMessage(message));
-
-            System.out.println("SENDING MESSAGE : " + json + " to " + lobbySession.getId());
         }
     }
 

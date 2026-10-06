@@ -39,17 +39,11 @@ public class GameManager {
         List<Player> players = playerHandler.getPlayers();
         for (int i = 0; i < players.size(); i++){
             Player player = players.get(i);
-            // w, a, s, d
-            boolean[] inputs = player.getInputsHeld();
-            //converting microseconds to seconds.
-            if (inputs[0]) player.getPosition().y -= player.getSpeed() * deltaTime;
-            if (inputs[1]) player.getPosition().x -= player.getSpeed() * deltaTime;
-            if (inputs[2]) player.getPosition().y += player.getSpeed() * deltaTime;
-            if (inputs[3]) player.getPosition().x += player.getSpeed() * deltaTime;
-            player.getPosition().x  = Math.clamp(player.getPosition().x,0,1750 - player.getSize());
-            player.getPosition().y  = Math.clamp(player.getPosition().y,0,1050 - player.getSize());
-            if (inputs[4]){
 
+            //Inputs[] = [w,a,s,d,space]
+            boolean[] inputs = player.getInputsHeld();
+            player.move_Acceleration(deltaTime);
+            if (inputs[4]){
                 player.shoot(deltaTime,bulletPool);
             }
         }
@@ -58,13 +52,16 @@ public class GameManager {
         for (int i = 0; i < bulletPool.getActiveBullets().size(); i++){
             Bullet bullet = bulletPool.getActiveBullets().get(i);
             bullet.move(deltaTime);
-            //System.out.println(" moving bullets!     -- active bullets:  " + bulletPool.getActiveBullets().size());
             if (bullet.getPosition().x > 1750 || bullet.getPosition().y > 1050) bulletPool.deactivateBullet(bullet);
 
             //check collisions between bullets and players
             for (int k = 0; k < players.size(); k++){
                 Player player = players.get(k);
-                if (!Objects.equals(player.getPlayerID(), bullet.getOwner()) && collisionCheck(player.getPosition(), player.getSize(), bullet.getPosition(), bullet.getSize())){
+
+                //if enemy bullet and collides
+                if (!Objects.equals(player.getPlayerID(), bullet.getOwner()) &&
+                        CollisionChecker.collisionCheck_Center(player.getPosition(), player.getSize(), bullet.getPosition(), bullet.getSize())){
+
                     player.damage(10,deltaTime);
                 }
             }
@@ -80,7 +77,7 @@ public class GameManager {
             String json = objectMapper.writeValueAsString(
                     new Message<GameState>(MessageType.GAMESTATE, gameState)
             );
-            //System.out.println("SENDING GAMESTATE MESSAGE: " + json);
+
             session.sendMessage(new TextMessage(json));
         }
 
@@ -100,17 +97,9 @@ public class GameManager {
         return playerHandler;
     }
 
-    private boolean collisionCheck(Vector2 position1, int size1,
-                                    Vector2 position2, int size2){
-        return  position1.x < position2.x + size2 &&
-                position1.x + size1 > position2.x &&
-                position1.y < position2.y + size2 &&
-                position1.y + size1 > position2.y;
-
-    }
-
-
     public void startGame(){
+
+        System.out.println("/// GAME STARTED!!!!!!!! ");
         scheduler.scheduleAtFixedRate(() -> {
             try {
                 gameLoop(System.nanoTime());
