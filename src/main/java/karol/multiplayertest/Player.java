@@ -31,6 +31,7 @@ public class Player {
         this.playerID = playerID;
         position = new Vector2(300,300);
         velocity = new Vector2(0,0);
+        lookDirection = new Vector2(0,1);
     }
 
     public void damage (int dmg, double deltaTime){
@@ -62,20 +63,6 @@ public class Player {
         canShoot = false;
     }
 
-    public void move(double deltaTime){
-        /*
-        if (inputsHeld[0]) position.y -= getSpeed() * deltaTime;
-        if (inputsHeld[1]) position.x -= getSpeed() * deltaTime;
-        if (inputsHeld[2]) position.y += getSpeed() * deltaTime;
-        if (inputsHeld[3]) position.x += getSpeed() * deltaTime;
-
-
-         */
-        int mapWidth = 1750;
-        int mapHeight = 1050;
-        position.x  = Math.clamp(position.x,0,mapWidth - size);
-        position.y  = Math.clamp(position.y,0,mapHeight - size);
-    }
 
     public void move_Acceleration(double deltaTime){
         if (!(inputsHeld[0] || inputsHeld[1] || inputsHeld[2] || inputsHeld[3])){
@@ -189,6 +176,10 @@ public class Player {
     public int getSize() { return size; }
 
     public int getHealth(){ return  health; }
+
+    public Vector2 getLookDirection(){
+        return lookDirection;
+    }
 
     public void setInputsHeld(ArrayList<Boolean> inputsHeld){
         for (int i = 0; i < this.inputsHeld.length; i++){

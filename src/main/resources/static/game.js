@@ -27,7 +27,6 @@ function processServerMessage(message){
     const type = message.messageType;
     if (type === "CONNECTED"){
         console.log(type + ": " + data);
-        //nServerConnect();
     }
     else if (type === "GAMESTATE"){
         gameState = data;
@@ -42,15 +41,13 @@ function processServerMessage(message){
                     players.set(player.getPlayerID(), player);
                     player.setHealth(p.health);
                     console.log("comparing ids: " + p.playerID + " ||||||||||||||||||| " + playerID);
-                    console.log("ID:", player.getPlayerID());
-                    console.log("Has ID:", players.has(player.getPlayerID()));
-                    console.log("Map size:", players.size);
-                    console.log("Map entries:", [...players.entries()]);
                     continue;
             }
             const player = players.get(p.playerID);
+
             player.setPosition(p.position.x, p.position.y);
             player.setHealth(p.health);
+            player.setLookDirection(new Vector2(p.lookDirection.x, p.lookDirection.y));
         }
     }
 }
@@ -58,7 +55,6 @@ function processServerMessage(message){
 function onServerConnect(){
     connected = true;
     console.log("Connected to server!");
-    //socket.send("MOVE");
 }
 
 
@@ -98,34 +94,18 @@ let connected = false;
 function update(deltaTime) {
     if(!connected || gameState === " ") return;
 
-    //console.log("active bullets: " + bulletPool.activeBullets.length + ",  deactivated Bullets: " + bulletPool.availableBullets.length );
-
     wasdKeys[0] = keys["w"];
     wasdKeys[1] = keys["a"];
     wasdKeys[2] = keys["s"];
     wasdKeys[3] = keys["d"];
     wasdKeys[4] = keys[" "];
 
-    //console.log("--------------------------------");
-    //console.log(gameState);
-
-    //gameState.players.find(p => p.playerID === playerID);
     let player = players.get(playerID);
-    //console.log(JSON.stringify(players) + " player map. ");
-    //console.log("ID:", player.getPlayerID());
-    //console.log("Has ID:", players.has(player.getPlayerID()));
-    console.log("Map size:", players.size);
-    console.log("Map entries:", [...players.entries()]);
-    if (player == null) {
-           // console.log("Player is null??? wtf");
-        }
-
 
     if (player == null) return;
 
     let position = player.position;
 
-    console.log("Sending JSON message ")
     socket.send(JSON.stringify(
         new Message(
             "INPUT",
@@ -169,15 +149,45 @@ function draw() {
         );
         ctx.fill();
     }
+    drawPlayers();
 
-   for (const p of players.values()) {
+}
+
+function drawPlayers(){
+  for (const p of players.values()) {
+
         if (p.health <= 0) continue;
+
+        const center = p.position;
+
         ctx.fillStyle = "black";
         ctx.fillRect(
-            p.position.x - p.size/2,
-            p.position.y - p.size/2,
+            p.position.x - p.size / 2,
+            p.position.y - p.size / 2,
             p.size,
             p.size
+        );
+
+        const angle = Math.atan2(
+            p.lookDirection.y,
+            p.lookDirection.x
+        );
+         /*
+         mouseY - center.y,
+         mouseX - center.x
+         */
+        const barrelDimension = new Vector2(25, 10);
+        makeRotatedSquare(
+            center,
+            barrelDimension,
+            angle
+        );
+
+        ctx.fillRect(
+            p.position.x - (healthBarWidth / 2),
+            p.position.y + p.size + 20,
+            healthBarWidth * healthRatio,
+            healthBarLength
         );
 
         ctx.fillStyle = "green";
@@ -198,13 +208,26 @@ function draw() {
                     healthBarLength
                 );
     }
-
-
-
-
-
 }
 
+function makeRotatedSquare(position, dimension, bearing) {
+    ctx.save();
+
+    ctx.translate(position.x, position.y);
+    ctx.rotate(bearing);
+
+    ctx.fillStyle = "black";
+
+    // start slightly inside player
+    ctx.fillRect(
+        0,
+        -dimension.y / 2,
+        dimension.x,
+        dimension.y
+    );
+
+    ctx.restore();
+}
 let lastTime = 0;
 function gameLoop(currentTime) {
     const deltaTime = (currentTime - lastTime) / 1000;

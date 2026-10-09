@@ -15,4 +15,5 @@ export class Vector2 {
 
         return new Vector2(this.x/length,this.y/length);
     }
+
 }
