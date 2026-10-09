@@ -71,15 +71,11 @@ async function requestStartGame(){
 
     console.log("Starting lobby:", code);
 
-    //NOT DONE YET brotato chip
-
     const response = await fetch('/start/' + code, {
         method: 'POST'
     });
 
     const returnedCode = await response.text();
-
-    //window.location.href = "/game.html?code=" + returnedCode;
 }
 
 function startGame(){
@@ -90,5 +86,4 @@ function onServerConnect(){
     document.getElementById("lobbyCode").textContent = code;
 
     console.log("Connected to server lobby!");
-    //socket.send("MOVE");
 }

@@ -1,4 +1,8 @@
-
+import { Bullet } from "./bullet.js";
+import { Vector2 } from "./vector2.js";
+import { Player } from "./player.js";
+import { Message } from "./message.js";
+import { Renderer } from "./renderer.js";
 
 const lobbyCode = new URLSearchParams(window.location.search).get("code");
 const playerID = new URLSearchParams(window.location.search).get("playerID");
@@ -52,19 +56,16 @@ function processServerMessage(message){
     }
 }
 
+let connected = false;
 function onServerConnect(){
     connected = true;
     console.log("Connected to server!");
 }
 
 
-import { Bullet } from "./bullet.js";
-import { Vector2 } from "./vector2.js";
-import { Player } from "./player.js";
-import { Message } from "./message.js";
-
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
+const renderer = new Renderer(ctx, canvas);
 
 let mouseX = 0;
 let mouseY = 0;
@@ -89,11 +90,7 @@ document.addEventListener("keyup", function(event) {
     keys[event.key.toLowerCase()] = false;
 });
 
-
-let connected = false;
 function update(deltaTime) {
-    if(!connected || gameState === " ") return;
-
     wasdKeys[0] = keys["w"];
     wasdKeys[1] = keys["a"];
     wasdKeys[2] = keys["s"];
@@ -125,118 +122,17 @@ function coordinate(event) {
     mouseY = (event.clientY - rect.top) * (canvas.height / rect.height);
 }
 
-const healthBarWidth = 43;
-const healthBarLength = 6;
-let healthRatio = 1;
-
-function draw() {
-
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    if (gameState === " ") return;
-    if (!connected) return;
-
-    ctx.fillStyle = "red";
-
-    for (const b of gameState.bullets) {
-        ctx.beginPath();
-        ctx.arc(
-            b.position.x + b.size / 2,
-            b.position.y + b.size / 2,
-            b.size / 2,
-            0,
-            Math.PI * 2
-        );
-        ctx.fill();
-    }
-    drawPlayers();
-
-}
-
-function drawPlayers(){
-  for (const p of players.values()) {
-
-        if (p.health <= 0) continue;
-
-        const center = p.position;
-
-        ctx.fillStyle = "black";
-        ctx.fillRect(
-            p.position.x - p.size / 2,
-            p.position.y - p.size / 2,
-            p.size,
-            p.size
-        );
-
-        const angle = Math.atan2(
-            p.lookDirection.y,
-            p.lookDirection.x
-        );
-         /*
-         mouseY - center.y,
-         mouseX - center.x
-         */
-        const barrelDimension = new Vector2(25, 10);
-        makeRotatedSquare(
-            center,
-            barrelDimension,
-            angle
-        );
-
-        ctx.fillRect(
-            p.position.x - (healthBarWidth / 2),
-            p.position.y + p.size + 20,
-            healthBarWidth * healthRatio,
-            healthBarLength
-        );
-
-        ctx.fillStyle = "green";
-
-        if (p.health <= 0) continue;
-        healthRatio = p.health / 100;
-        ctx.fillRect(
-            p.position.x - (healthBarWidth / 2),
-            p.position.y + p.size + 20,
-            healthBarWidth * healthRatio,
-            healthBarLength
-        );
-        ctx.fillStyle = "red";
-        ctx.fillRect(
-                    p.position.x - (healthBarWidth / 2) + healthBarWidth * healthRatio,
-                    p.position.y + p.size + 20,
-                    healthBarWidth * (1 - healthRatio),
-                    healthBarLength
-                );
-    }
-}
-
-function makeRotatedSquare(position, dimension, bearing) {
-    ctx.save();
-
-    ctx.translate(position.x, position.y);
-    ctx.rotate(bearing);
-
-    ctx.fillStyle = "black";
-
-    // start slightly inside player
-    ctx.fillRect(
-        0,
-        -dimension.y / 2,
-        dimension.x,
-        dimension.y
-    );
-
-    ctx.restore();
-}
 let lastTime = 0;
 function gameLoop(currentTime) {
     const deltaTime = (currentTime - lastTime) / 1000;
     lastTime = currentTime;
-    update(deltaTime);
-    draw();
+
+    if (gameState !== " " && connected) {
+        update(deltaTime);
+        renderer.draw(gameState, players);
+    }
 
     requestAnimationFrame(gameLoop);
 }
-
 
 requestAnimationFrame(gameLoop);
