@@ -1,0 +1,22 @@
+{
+  "SINE_BULLETS": {
+    "name": "Sine Bullets",
+    "description": "Bullets weave from side to side as they travel.",
+    "modifiers": [
+      {
+        "type": "BULLET_STAT",
+        "stat": "Damage",
+        "value": 10
+      },
+      {
+        "type": "BULLET_EFFECT",
+        "effect": "Poison",
+        "duration": 5
+      },
+      {
+        "type": "BULLET_MOVEMENT",
+        "effect": "Sine"
+      }
+    ]
+  }
+}
