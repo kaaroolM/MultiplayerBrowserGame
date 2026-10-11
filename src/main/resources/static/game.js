@@ -40,7 +40,6 @@ function processServerMessage(message){
             if (!players.has(p.playerID)){
                     //If its a new player, make a new player instance
 
-                    //BUG: PAST SYSTEM USES SESSION ID MAP TO PLAYER, BUT NOW ITS PLAYERID TO PLAYER
                     const player = new Player(p.playerID, new Vector2(p.position.x, p.position.y));
                     players.set(player.getPlayerID(), player);
                     player.setHealth(p.health);
@@ -65,7 +64,7 @@ function onServerConnect(){
 
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
-const renderer = new Renderer(ctx, canvas);
+const renderer = new Renderer(ctx, canvas, playerID);
 
 let mouseX = 0;
 let mouseY = 0;

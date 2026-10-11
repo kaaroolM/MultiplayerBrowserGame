@@ -15,7 +15,7 @@ public class BulletPool {
         activeBullets = new Stack<>();
     }
 
-    public Bullet requestBullet(Vector2 position, Vector2 direction, String playerID){
+    public Bullet requestBullet(Vector2 position, Vector2 direction, BulletStats bulletStats, String playerID){
         if (!availableBullets.isEmpty()){
             Bullet bullet = availableBullets.pop();
             activeBullets.push(bullet);
@@ -27,7 +27,7 @@ public class BulletPool {
             return bullet;
         }
 
-        Bullet bullet = new Bullet(position,direction, bulletSpeed, playerID);
+        Bullet bullet = new Bullet(position,direction, bulletStats, playerID);
         activeBullets.push(bullet);
         return bullet;
     }

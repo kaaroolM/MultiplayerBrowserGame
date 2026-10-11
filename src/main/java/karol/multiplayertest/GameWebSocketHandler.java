@@ -61,7 +61,7 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
         String json = message.getPayload();
         Message<?> recievedMessage = objectMapper.readValue(json, Message.class);
         if (recievedMessage.getMessageType().equals(MessageType.INPUT)){
-
+            System.out.println("READ THIS: " + json);
             Message<InputData> inputMessage =
                     objectMapper.readValue(
                             json,

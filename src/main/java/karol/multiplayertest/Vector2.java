@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public class Vector2 {
 
+    //Currently inconsistent functions that are either mutable or immutable and return new instance
+
     public double x;
     public double y;
 
@@ -30,34 +32,28 @@ public class Vector2 {
         return new Vector2(x/length, y/length);
 
     }
-
-    public Vector2 subtract(Vector2 toSubtract){
-        return new Vector2(
-                    x- toSubtract.x,
-                    y- toSubtract.y
-        );
-    }
-
-    public Vector2 add(Vector2 toAdd){
+    public Vector2 translated(Vector2 toAdd){
         return new Vector2(
                 x + toAdd.x,
                 y + toAdd.y
         );
     }
 
-    public void multiply(double multiplier){
+    public Vector2 multiplyInPlace(double multiplier){
         x *= multiplier;
         y *= multiplier;
+        return this;
     }
+
     @JsonIgnore
     public double getXAngle(){
         return Math.atan(y/x);
     }
 
-    public Vector2 rotateClockwise90(){
+    public Vector2 rotatedClockwise90(){
         return new Vector2(y,-x);
     }
-    public Vector2 rotateAntiClockwise90(){
+    public Vector2 rotatedAntiClockwise90(){
         return new Vector2(-y,x);
     }
 
@@ -72,18 +68,18 @@ public class Vector2 {
         return new Vector2(this);
     }
 
-    public void clampMagnitude(double maxMagnitude) {
+    public void clampMagnitudeInPlace(double maxMagnitude) {
         double currentMagnitude = getLength();
 
         if (currentMagnitude > maxMagnitude) {
-            multiply(maxMagnitude / currentMagnitude);
+            multiplyInPlace(maxMagnitude / currentMagnitude);
         }
     }
 
-    public void setMagnitude(double magnitude){
+    public void setMagnitudeInPlace(double magnitude){
         if (getLength() == 0) return;
 
-        multiply(magnitude / getLength());
+        multiplyInPlace(magnitude / getLength());
     }
 
 }

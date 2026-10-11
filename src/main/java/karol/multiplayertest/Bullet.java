@@ -1,39 +1,37 @@
 package karol.multiplayertest;
 
-import java.util.Vector;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public class Bullet {
 
-    private Vector2 position;
-    private Vector2 direction;
-    private int speed;
-    private int size = 16;
     private String owner;
 
-    public Bullet(Vector2 position, Vector2 direction, int speed, String playerID){
+    private Vector2 position;
+    private Vector2 direction;
+    private BulletStats bulletStats;
+
+    public Bullet(Vector2 position, Vector2 direction, BulletStats bulletStats, String playerID){
         this.position = position;
         this.direction = direction;
-        this.speed = speed;
+        this.bulletStats = bulletStats;
         this.owner = playerID;
     }
 
 
-    private double counter = 0;
-    private double frequency = 20;
-    private double magnitude = 7;
     public void move(double deltaTime){
-        counter += deltaTime;
-        double angle = direction.getXAngle();
-        Vector2 perpendicular = direction.rotateClockwise90();
-        perpendicular.multiply(Math.sin(counter * frequency) * magnitude);
 
-        position.x += direction.normalise().x * speed * deltaTime;
-        position.y += direction.normalise().y * speed * deltaTime;
-
-        position.x += perpendicular.x;
-        position.y += perpendicular.y;
+        for (BulletModifier modifier : bulletStats.getModifiers()){
+            modifier.onUpdate(this, deltaTime);
+        }
+        position.x += direction.normalise().x * bulletStats.getSpeed() * deltaTime;
+        position.y += direction.normalise().y * bulletStats.getSpeed() * deltaTime;
     }
 
+    public void onHit(Player player){
+        for (BulletModifier modifier : bulletStats.getModifiers()){
+            modifier.onHit(this, player);
+        }
+    }
     public void setPosition(Vector2 position){
         this.position = position;
     }
@@ -50,9 +48,12 @@ public class Bullet {
         return position;
     }
 
-    public int getSize() {return size; }
+    public int getSize() {return bulletStats.getSize(); }
 
     public String getOwner(){
         return owner;
     }
+
+    @JsonIgnore
+    public Vector2 getDirection() {return direction; }
 }

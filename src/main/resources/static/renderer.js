@@ -2,9 +2,10 @@ import { Vector2 } from "./vector2.js";
 
 export class Renderer{
 
-    constructor(ctx, canvas) {
+    constructor(ctx, canvas, playerID) {
             this.ctx = ctx;
             this.canvas = canvas;
+            this.playerID = playerID;
 
             this.healthBarWidth = 43;
             this.healthBarLength = 6;
@@ -15,8 +16,13 @@ export class Renderer{
 
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-        this.ctx.fillStyle = "red";
         for (const b of gameState.bullets) {
+            if (b.owner === this.playerID){
+                this.ctx.fillStyle = "blue";
+            }
+            else{
+                this.ctx.fillStyle = "red";
+            }
             this.ctx.beginPath();
             this.ctx.arc(
                 b.position.x + b.size / 2,
