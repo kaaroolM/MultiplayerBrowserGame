@@ -2,7 +2,7 @@ package karol.multiplayertest;
 
 public class PlayerStats {
 
-    private int maxSpeed;
+    private double maxSpeed;
     private double acceleration;
     private double frictionMultiplier;
 
@@ -18,7 +18,7 @@ public class PlayerStats {
     }
 
     public PlayerStats(
-            int maxSpeed,
+            double maxSpeed,
             double acceleration,
             double frictionMultiplier,
             int size,
@@ -50,7 +50,7 @@ public class PlayerStats {
         );
     }
 
-    public int getMaxSpeed() {
+    public double getMaxSpeed() {
         return maxSpeed;
     }
 
@@ -86,10 +86,10 @@ public class PlayerStats {
         return maxHealth;
     }
 
-    public void setMaxHealth(int maxHealth) {
-        this.maxHealth = maxHealth;
+    public void setMaxHealth(double maxHealth) {
+        this.maxHealth = (int) maxHealth;
         if (health > maxHealth) {
-            health = maxHealth;
+            health = (int) maxHealth;
         }
     }
 
@@ -117,4 +117,7 @@ public class PlayerStats {
         this.damageCooldown = damageCooldown;
     }
 
+    public void setMaxSpeed(Double maxSpeed) {
+        this.maxSpeed = maxSpeed;
+    }
 }
