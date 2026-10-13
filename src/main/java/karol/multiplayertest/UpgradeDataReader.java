@@ -1,6 +1,7 @@
 package karol.multiplayertest;
 
-import tools.jackson.core.type.TypeReference;
+import karol.multiplayertest.StatRegistry.PlayerStatRegistry;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
@@ -13,11 +14,8 @@ public class UpgradeDataReader {
 
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    public Map<String, UpgradeData> readDefaultUpgradeData() throws IOException {
-        return readUpgradeData(DEFAULT_UPGRADE_DATA_PATH);
-    }
 
-    public Map<String, UpgradeData> readUpgradeData(String resourcePath) throws IOException {
+    public void readUpgradeData(String resourcePath) throws IOException {
         ClassLoader classLoader = UpgradeDataReader.class.getClassLoader();
 
         // Upgrade data is stored as a classpath resource so it works both in the IDE
@@ -29,11 +27,51 @@ public class UpgradeDataReader {
 
             // The JSON root is an object keyed by upgrade ID, for example:
             // "SINE_BULLETS": { "name": "...", "modifiers": [...] }
-            // Keeping the key as a String lets this reader work before UpgradeType exists.
-            return objectMapper.readValue(
-                    inputStream,
-                    new TypeReference<Map<String, UpgradeData>>() {}
+
+            PlayerStats playerStats = new PlayerStats();
+            BulletStats bulletStats = new BulletStats();
+
+            JsonNode jsonNode = objectMapper.readTree(inputStream);
+
+
+            //For each upgrade
+            for (Map.Entry<String, JsonNode> upgradeEntry : jsonNode.properties()) {
+                String upgradeId = upgradeEntry.getKey();
+                JsonNode upgradeJsonNode = upgradeEntry.getValue();
+
+                String name = upgradeJsonNode.get("name").asString();
+                String description = upgradeJsonNode.get("description").asString();
+                JsonNode modifiersJsonNode = upgradeJsonNode.get("modifiers");
+
+                //For each modifier
+                for (JsonNode modifierJsonNode : modifiersJsonNode) {
+                    handleModifier(modifierJsonNode, playerStats, bulletStats);
+                }
+
+            }
+
+            return;
+        }
+    }
+
+    public void handleModifier(JsonNode modifierNode, Upgrade upgrade){
+        String type = modifierNode.get("type").asString();
+
+        switch (type) {
+            case "PLAYER_STAT" -> PlayerStatRegistry.modifyPlayerStat(
+                    upgrade,
+                    modifierNode.get("stat").asString(),
+                    modifierNode.get("value").asDouble()
             );
+            case "BULLET_STAT" -> BulletStatRegistry.modifyBulletStat(
+                    ,
+                    modifierNode.get("stat").asString(),
+                    modifierNode.get("value").asDouble()
+            );
+            case "BULLET_EFFECT" -> {
+            }
+            case "BULLET_MOVEMENT" -> {
+            }
         }
     }
 }

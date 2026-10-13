@@ -1,10 +1,10 @@
-package karol.multiplayertest;
+package karol.multiplayertest.LobbyNetworks;
 
+import karol.multiplayertest.*;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
-import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;

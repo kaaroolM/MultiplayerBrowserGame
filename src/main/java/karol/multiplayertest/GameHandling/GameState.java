@@ -1,4 +1,6 @@
-package karol.multiplayertest;
+package karol.multiplayertest.GameHandling;
+
+import karol.multiplayertest.Player;
 
 import java.util.List;
 

@@ -1,6 +1,10 @@
-package karol.multiplayertest;
+package karol.multiplayertest.GameHandling;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import karol.multiplayertest.BulletStats;
+import karol.multiplayertest.Modifiers.BulletModifier;
+import karol.multiplayertest.Player;
+import karol.multiplayertest.Vector2;
 
 public class Bullet {
 
@@ -18,6 +22,11 @@ public class Bullet {
     }
 
 
+    public void onSpawn(){
+        for (BulletModifier modifier : bulletStats.getModifiers()){
+            modifier.onSpawn(this);
+        }
+    }
     public void move(double deltaTime){
 
         for (BulletModifier modifier : bulletStats.getModifiers()){
@@ -56,4 +65,9 @@ public class Bullet {
 
     @JsonIgnore
     public Vector2 getDirection() {return direction; }
+
+    @JsonIgnore
+    public BulletStats getBulletStats(){
+        return bulletStats;
+    }
 }

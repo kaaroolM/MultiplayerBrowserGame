@@ -1,4 +1,4 @@
-package karol.multiplayertest;
+package karol.multiplayertest.LobbyNetworks;
 
 public class ConnectionData {
 

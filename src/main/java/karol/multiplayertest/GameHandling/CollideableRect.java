@@ -1,4 +1,6 @@
-package karol.multiplayertest;
+package karol.multiplayertest.GameHandling;
+
+import karol.multiplayertest.Vector2;
 
 public class CollideableRect {
 

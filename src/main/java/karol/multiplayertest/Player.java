@@ -1,6 +1,7 @@
 package karol.multiplayertest;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import karol.multiplayertest.GameHandling.BulletPool;
 
 import java.util.ArrayList;
 

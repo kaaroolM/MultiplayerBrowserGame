@@ -1,5 +1,8 @@
 package karol.multiplayertest;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class PlayerStats {
 
     private double maxSpeed;
@@ -13,6 +16,7 @@ public class PlayerStats {
     private double shootCooldown;
     private double damageCooldown;
 
+    private List<Upgrade> upgrades = new ArrayList<>();
     public PlayerStats() {
         this(10, 35, 2.4, 25, 100, 100, 0.2, 0.05);
     }

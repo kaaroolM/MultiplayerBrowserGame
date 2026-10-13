@@ -1,4 +1,4 @@
-package karol.multiplayertest;
+package karol.multiplayertest.LobbyNetworks;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.socket.WebSocketSession;

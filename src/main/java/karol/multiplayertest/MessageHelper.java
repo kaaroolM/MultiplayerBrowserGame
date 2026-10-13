@@ -1,5 +1,6 @@
 package karol.multiplayertest;
 
+import karol.multiplayertest.LobbyNetworks.Message;
 import org.springframework.web.socket.TextMessage;
 import tools.jackson.databind.ObjectMapper;
 

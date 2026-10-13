@@ -1,5 +1,6 @@
-package karol.multiplayertest;
+package karol.multiplayertest.LobbyNetworks;
 
+import karol.multiplayertest.MessageHelper;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;

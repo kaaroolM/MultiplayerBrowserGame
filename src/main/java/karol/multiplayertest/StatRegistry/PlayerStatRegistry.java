@@ -1,4 +1,6 @@
-package karol.multiplayertest;
+package karol.multiplayertest.StatRegistry;
+
+import karol.multiplayertest.PlayerStats;
 
 import java.util.HashMap;
 import java.util.Map;

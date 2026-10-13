@@ -1,4 +1,8 @@
-package karol.multiplayertest;
+package karol.multiplayertest.Modifiers;
+
+import karol.multiplayertest.GameHandling.Bullet;
+import karol.multiplayertest.Player;
+import karol.multiplayertest.Vector2;
 
 public class SineWaveModifier implements BulletModifier {
     private double age;

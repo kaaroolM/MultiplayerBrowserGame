@@ -1,7 +1,9 @@
-package karol.multiplayertest;
+package karol.multiplayertest.GameHandling;
+
+import karol.multiplayertest.BulletStats;
+import karol.multiplayertest.Vector2;
 
 import java.util.Stack;
-import java.util.Vector;
 
 public class BulletPool {
 

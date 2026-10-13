@@ -1,5 +1,7 @@
 package karol.multiplayertest;
 
+import karol.multiplayertest.Modifiers.BulletModifier;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
