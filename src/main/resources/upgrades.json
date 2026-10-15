@@ -14,8 +14,8 @@
         "duration": 5
       },
       {
-        "type": "PlAYER_STAT",
-        "effect": "Health",
+        "type": "PLAYER_STAT",
+        "stat": "Health",
         "value": 5
       },
       {

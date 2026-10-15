@@ -1,6 +1,8 @@
 package karol.multiplayertest;
 
-import karol.multiplayertest.StatRegistry.PlayerStatRegistry;
+import karol.multiplayertest.Modifiers.BulletStatModifier;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
@@ -8,11 +10,17 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Map;
 
-public class UpgradeDataReader {
+@Component
+public class UpgradeDataReader implements CommandLineRunner {
 
     private static final String DEFAULT_UPGRADE_DATA_PATH = "upgrades.json";
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private static final ObjectMapper objectMapper = new ObjectMapper();
+
+    @Override
+    public void run(String... args) throws Exception {
+        readUpgradeData(DEFAULT_UPGRADE_DATA_PATH);
+    }
 
 
     public void readUpgradeData(String resourcePath) throws IOException {
@@ -28,11 +36,9 @@ public class UpgradeDataReader {
             // The JSON root is an object keyed by upgrade ID, for example:
             // "SINE_BULLETS": { "name": "...", "modifiers": [...] }
 
-            PlayerStats playerStats = new PlayerStats();
-            BulletStats bulletStats = new BulletStats();
 
             JsonNode jsonNode = objectMapper.readTree(inputStream);
-
+            Upgrade upgrade = new Upgrade();
 
             //For each upgrade
             for (Map.Entry<String, JsonNode> upgradeEntry : jsonNode.properties()) {
@@ -45,29 +51,29 @@ public class UpgradeDataReader {
 
                 //For each modifier
                 for (JsonNode modifierJsonNode : modifiersJsonNode) {
-                    handleModifier(modifierJsonNode, playerStats, bulletStats);
+                    handleModifier(modifierJsonNode, upgrade);
                 }
-
+                UpgradeRegistry.registerUpgrade(upgradeId, upgrade);
             }
 
             return;
         }
     }
 
-    public void handleModifier(JsonNode modifierNode, Upgrade upgrade){
+    private void handleModifier(JsonNode modifierNode, Upgrade upgrade){
         String type = modifierNode.get("type").asString();
 
+        //Switch case for now
         switch (type) {
-            case "PLAYER_STAT" -> PlayerStatRegistry.modifyPlayerStat(
-                    upgrade,
+//            case "PLAYER_STAT" -> PlayerStatRegistry.modifyPlayerStat(
+//                    upgrade,
+//                    modifierNode.get("stat").asString(),
+//                    modifierNode.get("value").asDouble()
+//            );
+            case "BULLET_STAT" -> upgrade.addBulletModifier(BulletStatRegistry.createBulletStatModifier(
                     modifierNode.get("stat").asString(),
                     modifierNode.get("value").asDouble()
-            );
-            case "BULLET_STAT" -> BulletStatRegistry.modifyBulletStat(
-                    ,
-                    modifierNode.get("stat").asString(),
-                    modifierNode.get("value").asDouble()
-            );
+            ));
             case "BULLET_EFFECT" -> {
             }
             case "BULLET_MOVEMENT" -> {
