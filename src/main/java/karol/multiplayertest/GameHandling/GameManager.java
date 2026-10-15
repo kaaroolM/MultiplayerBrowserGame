@@ -19,13 +19,13 @@ import java.util.concurrent.TimeUnit;
 
 public class GameManager {
 
-    private PlayerHandler playerHandler;
-    private Lobby lobby;
-    private BulletPool bulletPool;
+    private final PlayerHandler playerHandler;
+    private final Lobby lobby;
+    private final BulletPool bulletPool;
 
     //Object mapper used for JSON.
-    private ObjectMapper objectMapper = new ObjectMapper();
-    private GameState gameState = new GameState(new ArrayList<>(), new ArrayList<>());
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final GameState gameState = new GameState(new ArrayList<>(), new ArrayList<>());
 
     private final ScheduledExecutorService scheduler =
             Executors.newScheduledThreadPool(1);
@@ -103,6 +103,7 @@ public class GameManager {
 
     public void startGame(){
 
+        //run the game at 60fps in server
         System.out.println("/// GAME STARTED!!!!!!!! ");
         scheduler.scheduleAtFixedRate(() -> {
             try {

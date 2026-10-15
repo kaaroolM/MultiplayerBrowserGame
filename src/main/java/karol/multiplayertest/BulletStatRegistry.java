@@ -18,7 +18,7 @@ public class BulletStatRegistry {
         statMap.put("Size", (BulletStatModifier, value) -> BulletStatModifier.addSize(value.intValue()));
     }
 
-    public static BulletStatModifier modifyBulletStat(String statName, Double value) {
+    public static BulletStatModifier createBulletStatModifier(String statName, Double value) {
         BulletStatModifier modifier = new BulletStatModifier();
         statMap.get(statName).accept(modifier, value);
         return modifier;

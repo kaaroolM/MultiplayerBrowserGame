@@ -2,6 +2,6 @@ package karol.multiplayertest;
 
 import tools.jackson.databind.JsonNode;
 
-public interface ModifierReader {
-    void read(JsonNode json);
+public interface ModifierReader<T> {
+    T read(JsonNode jsonNode, T target);
 }

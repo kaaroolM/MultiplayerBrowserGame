@@ -4,5 +4,6 @@ public enum MessageType {
     CONNECTED,
     GAMESTATE,
     GAMESTART,
-    INPUT;
+    INPUT,
+    UPGRADE_SELECTION;
 }
