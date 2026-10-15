@@ -66,7 +66,7 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
         //Read recieved messages
         switch (recievedMessage.getMessageType()){
             case MessageType.INPUT:
-                readInput(lobby, json, playerID, recievedMessage);
+                readInput(lobby, json, playerID);
             case MessageType.UPGRADE_SELECTION:
 
         }
@@ -75,10 +75,17 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
     }
 
     private void readUpgradeSelection(Lobby lobby, String json, String playerID, Message<?> recievedMessage) {
+        Message<Integer> inputMessage =
+                objectMapper.readValue(
+                        json,
+                        new TypeReference<Message<Integer>>() {}
+                );
 
+        Player player =  lobby.getPlayerHandler().getPlayer(playerID);
+        //The integer will represent the index of the card, in the card selection choice.
     }
-    private void readInput(Lobby lobby, String json, String playerID, Message<?> recievedMessage){
-        System.out.println("READ THIS: " + json);
+    private void readInput(Lobby lobby, String json, String playerID){
+        System.out.println("INPUT JSON: " + json);
         Message<InputData> inputMessage =
                 objectMapper.readValue(
                         json,
