@@ -20,6 +20,8 @@ import java.util.concurrent.TimeUnit;
 public class GameManager {
 
     private final PlayerHandler playerHandler;
+    private GameRoundManager roundManager;
+
     private final Lobby lobby;
     private final BulletPool bulletPool;
 
@@ -84,7 +86,7 @@ public class GameManager {
 
             session.sendMessage(new TextMessage(json));
         }
-
+        if (!roundManager.roundEnded()) return;
     }
 
     private double lastTime = 0;
@@ -112,5 +114,13 @@ public class GameManager {
                 e.printStackTrace();
             }
         },0,1_000_000_000 / 60, TimeUnit.NANOSECONDS);
+
+        roundManager = new GameRoundManager(playerHandler.getPlayers());
+    }
+
+    public void selectUpgrade(String playerID, int index){
+        Upgrade upgrade = roundManager.getPlayerUpgrade(playerID, index);
+        Player player = lobby.getPlayerHandler().getPlayer(playerID);
+
     }
 }

@@ -11,7 +11,7 @@ import java.io.IOException;
 @RestController
 public class LobbyController {
 
-    LobbyManager lobbyManager;
+    private final LobbyManager lobbyManager;
 
     public LobbyController(LobbyManager lobbyManager){
         this.lobbyManager = lobbyManager;

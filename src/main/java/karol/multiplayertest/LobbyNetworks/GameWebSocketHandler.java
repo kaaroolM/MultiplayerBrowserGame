@@ -67,25 +67,31 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
         switch (recievedMessage.getMessageType()){
             case MessageType.INPUT:
                 readInput(lobby, json, playerID);
+                break;
             case MessageType.UPGRADE_SELECTION:
+                readUpgradeSelection(lobby,json,playerID);
+                break;
 
         }
 
 
     }
 
-    private void readUpgradeSelection(Lobby lobby, String json, String playerID, Message<?> recievedMessage) {
+    private void readUpgradeSelection(Lobby lobby, String json, String playerID) {
+
+        System.out.println("LOOK AT THIS!!!!!!!!!!!!!!!!!!!!!!!!! " + json);
         Message<Integer> inputMessage =
                 objectMapper.readValue(
                         json,
                         new TypeReference<Message<Integer>>() {}
                 );
 
-        Player player =  lobby.getPlayerHandler().getPlayer(playerID);
+        System.out.println("GOTTEN UGPRADE SELECTION MESSAGE: " + inputMessage.getMessageType() + ", " + inputMessage.getMessageData());
+        lobby.getGameManager().selectUpgrade(playerID,inputMessage.getMessageData());
+
         //The integer will represent the index of the card, in the card selection choice.
     }
     private void readInput(Lobby lobby, String json, String playerID){
-        System.out.println("INPUT JSON: " + json);
         Message<InputData> inputMessage =
                 objectMapper.readValue(
                         json,

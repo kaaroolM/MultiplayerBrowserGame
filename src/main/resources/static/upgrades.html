@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upgrade Cards</title>
+
+    <link rel="stylesheet" href="upgradeCards.css">
+</head>
+
+<body>
+
+<div id="upgrade-overlay"></div>
+
+
+<script>
+    const overlay = document.getElementById("upgrade-overlay");
+
+    const upgrades = [
+        {
+            id: "chaotic-bullets",
+            name: "Chaotic Bullets",
+            description: "Bullets gain unpredictable movement.",
+            icon: "☄️"
+        },
+        {
+            id: "fire-power",
+            name: "Fire Power",
+            description: "Increase your bullet damage by 50%.",
+            icon: "🔥"
+        },
+        {
+            id: "rapid-fire",
+            name: "Rapid Fire",
+            description: "Increase your firing speed.",
+            icon: "⚡"
+        },
+        {
+            id: "poison-bullets",
+            name: "Poison Bullets",
+            description: "Apply poison to enemies on hit.",
+            icon: "☠️"
+        },
+        {
+            id: "double-damage",
+            name: "Double Damage",
+            description: "Deal significantly more damage.",
+            icon: "⚔️"
+        }
+    ];
+
+    function showUpgradeCards(cards) {
+        overlay.replaceChildren();
+
+        cards.forEach((upgrade, index) => {
+            const card = document.createElement("div");
+            card.className = "upgrade-card";
+
+            // Stagger the entrance animation
+            card.style.setProperty(
+                "--delay",
+                `${index * 120}ms`
+            );
+
+            const icon = document.createElement("div");
+            icon.className = "upgrade-icon";
+            icon.textContent = upgrade.icon;
+
+            const title = document.createElement("h2");
+            title.textContent = upgrade.name;
+
+            const description = document.createElement("p");
+            description.textContent = upgrade.description;
+
+            card.append(icon, title, description);
+
+            card.addEventListener("click", () => {
+                console.log("Selected upgrade:", upgrade.id);
+
+                // Send upgrade.id to your Spring Boot server
+                // through your existing WebSocket connection.
+
+                closeUpgradeCards();
+            });
+
+            overlay.appendChild(card);
+        });
+    }
+
+    function closeUpgradeCards() {
+        overlay.replaceChildren();
+    }
+
+    showUpgradeCards(upgrades);
+</script>
+
+</body>
+</html>

@@ -3,6 +3,7 @@ import { Vector2 } from "./vector2.js";
 import { Player } from "./player.js";
 import { Message } from "./message.js";
 import { Renderer } from "./renderer.js";
+import { showUpgradeCards, closeUpgradeCards } from "./upgradeCards.js";
 
 const lobbyCode = new URLSearchParams(window.location.search).get("code");
 const playerID = new URLSearchParams(window.location.search).get("playerID");
@@ -54,7 +55,35 @@ function processServerMessage(message){
         }
     }
 }
+const upgrades = [
+    {
+        id: "chaotic-bullets",
+        name: "Chaotic Bullets",
+        description: "Bullets gain unpredictable movement.",
+        icon: "☄️"
+    },
+    {
+        id: "fire-power",
+        name: "Fire Power",
+        description: "Increase your bullet damage by 50%.",
+        icon: "🔥"
+    },
+    {
+        id: "rapid-fire",
+        name: "Rapid Fire",
+        description: "Increase your firing speed.",
+        icon: "⚡"
+    },
+    {
+            id: "rapid-fire",
+            name: "Rapid Fire",
+            description: "Increase your firing speed.",
+            icon: "⚡"
+    }
 
+];
+
+showUpgradeCards(upgrades, socket);
 let connected = false;
 function onServerConnect(){
     connected = true;

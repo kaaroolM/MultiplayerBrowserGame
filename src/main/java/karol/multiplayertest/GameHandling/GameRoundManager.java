@@ -13,9 +13,10 @@ import java.util.Map;
 public class GameRoundManager {
     private int roundNumber = 1;
     private Map<String, Integer> playerPoints = new HashMap<>();
+    private Map<String, List<Upgrade>> playerUpgrades = new HashMap<>();
     private List<Player> playerList;
     private boolean roundActive = false;
-
+    private final int UPGRADE_AMOUNT = 3;
     /*
     Things to consider:
 
@@ -33,6 +34,16 @@ public class GameRoundManager {
         for (Player player : playerList){
             playerPoints.put(player.getPlayerID(), 0);
         }
+        generateUpgrades();
+
+        System.out.println("Player upgrades -------------- player count: " + playerList.size());
+        playerUpgrades.forEach((playerId, upgrades) -> {
+            System.out.println("Player: " + playerId);
+            upgrades.forEach(System.out::println);
+        });
+        System.out.println("Player upgrades ////////////////");
+        //BUG HERE ---------------- APPARENTLY EMPTY HASHMAP FOR 1 PLAYER
+
     }
 
     private void addPointToPlayer(Player player){
@@ -42,7 +53,7 @@ public class GameRoundManager {
        );
     }
 
-    public Player checkForWinner(){
+    private Player checkForWinner(){
         boolean foundPlayerAlive = false;
         Player potentialWinner = null;
         for (Player player : playerList){
@@ -56,12 +67,42 @@ public class GameRoundManager {
         }
         return potentialWinner;
     }
-    private List<Upgrade> generateUpgradeSelection(int selectionAmount){
+
+    public boolean roundEnded(){
+        Player winner = checkForWinner();
+        if (winner == null) return false;
+        addPointToPlayer(winner);
+        generateUpgrades();
+        roundActive = false;
+        return true;
+    }
+    private void startRound(){
+        roundActive = true;
+    }
+
+    private void generateUpgrades(){
+        for (Player player : playerList){
+            playerUpgrades.put(player.getPlayerID(), generateUpgradeSelection());
+        }
+    }
+
+    private List<Upgrade> generateUpgradeSelection(){
         //We must keep List<Upgrade> potentially in order to recognize what index the upgrade lies in
         List<Upgrade> upgrades = new ArrayList<>();
-        for (int i = 0; i < selectionAmount; i++){
+        for (int i = 0; i < UPGRADE_AMOUNT; i++){
             upgrades.add(UpgradeRegistry.retrieveRandomUpgrade());
         }
         return upgrades;
+    }
+
+    public List<Upgrade> getPlayerUpgrades(String playerID){
+        return playerUpgrades.get(playerID);
+    }
+
+    public Upgrade getPlayerUpgrade(String playerID, int index){
+        if (index >= UPGRADE_AMOUNT) return null;
+        if (!playerUpgrades.containsKey(playerID)) return null;
+        System.out.println(playerID + " is getting upgrade with index " + index);
+        return playerUpgrades.get(playerID).get(index);
     }
 }

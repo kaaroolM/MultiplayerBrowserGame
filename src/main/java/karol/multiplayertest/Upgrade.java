@@ -23,4 +23,12 @@ public class Upgrade {
     public void addBulletModifier(BulletModifier bulletModifier){
         bulletModifiers.add(bulletModifier);
     }
+
+    public String getName(){
+        return name;
+    }
+    public String getDescription(){
+        return description;
+    }
+
 }

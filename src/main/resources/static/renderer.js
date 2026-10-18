@@ -94,6 +94,10 @@ export class Renderer{
         }
     }
 
+    drawUpgrades(upgrades){
+
+
+    }
     makeRotatedSquare(position, dimension, bearing) {
         this.ctx.save();
 
