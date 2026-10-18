@@ -26,11 +26,14 @@ public class BulletPool {
             bullet.setDirection(direction);
             bullet.setOwner(playerID);
 
+            bullet.onSpawn();
             return bullet;
         }
 
         Bullet bullet = new Bullet(position,direction, bulletStats, playerID);
         activeBullets.push(bullet);
+
+        bullet.onSpawn();
         return bullet;
     }
 

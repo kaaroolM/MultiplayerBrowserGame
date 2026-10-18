@@ -1,6 +1,7 @@
 package karol.multiplayertest;
 
-import karol.multiplayertest.Modifiers.BulletStatModifier;
+import karol.multiplayertest.StatRegistry.BulletMovementFactory;
+import karol.multiplayertest.StatRegistry.BulletStatFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
@@ -70,13 +71,17 @@ public class UpgradeDataReader implements CommandLineRunner {
 //                    modifierNode.get("stat").asString(),
 //                    modifierNode.get("value").asDouble()
 //            );
-            case "BULLET_STAT" -> upgrade.addBulletModifier(BulletStatRegistry.createBulletStatModifier(
+            case "BULLET_STAT" -> upgrade.addBulletModifier(BulletStatFactory.createBulletStatModifier(
                     modifierNode.get("stat").asString(),
                     modifierNode.get("value").asDouble()
             ));
             case "BULLET_EFFECT" -> {
             }
             case "BULLET_MOVEMENT" -> {
+                upgrade.addBulletModifier(BulletMovementFactory.createBulletMovementModifier(
+                        modifierNode.get("movement").asString(),
+                        modifierNode
+                ));
             }
         }
     }

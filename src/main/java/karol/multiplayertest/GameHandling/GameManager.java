@@ -121,6 +121,6 @@ public class GameManager {
     public void selectUpgrade(String playerID, int index){
         Upgrade upgrade = roundManager.getPlayerUpgrade(playerID, index);
         Player player = lobby.getPlayerHandler().getPlayer(playerID);
-
+        player.getPlayerStats().addUpgrade(upgrade);
     }
 }

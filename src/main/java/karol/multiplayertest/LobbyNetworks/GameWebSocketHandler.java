@@ -79,14 +79,13 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
 
     private void readUpgradeSelection(Lobby lobby, String json, String playerID) {
 
-        System.out.println("LOOK AT THIS!!!!!!!!!!!!!!!!!!!!!!!!! " + json);
         Message<Integer> inputMessage =
                 objectMapper.readValue(
                         json,
                         new TypeReference<Message<Integer>>() {}
                 );
 
-        System.out.println("GOTTEN UGPRADE SELECTION MESSAGE: " + inputMessage.getMessageType() + ", " + inputMessage.getMessageData());
+        System.out.println("UGPRADE SELECTION MESSAGE: " + inputMessage.getMessageType() + ", " + inputMessage.getMessageData());
         lobby.getGameManager().selectUpgrade(playerID,inputMessage.getMessageData());
 
         //The integer will represent the index of the card, in the card selection choice.

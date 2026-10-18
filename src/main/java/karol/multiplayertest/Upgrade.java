@@ -31,4 +31,8 @@ public class Upgrade {
         return description;
     }
 
+    public List<BulletModifier> getBulletModifiers(){
+        return bulletModifiers;
+    }
+
 }

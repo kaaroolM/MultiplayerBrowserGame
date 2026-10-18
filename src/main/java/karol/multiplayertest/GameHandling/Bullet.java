@@ -12,6 +12,7 @@ public class Bullet {
 
     private Vector2 position;
     private Vector2 direction;
+    private double age = 0;
     private BulletStats bulletStats;
 
     public Bullet(Vector2 position, Vector2 direction, BulletStats bulletStats, String playerID){
@@ -19,19 +20,21 @@ public class Bullet {
         this.direction = direction;
         this.bulletStats = bulletStats;
         this.owner = playerID;
+
     }
-
-
     public void onSpawn(){
+        bulletStats.setToDefault();
         for (BulletModifier modifier : bulletStats.getModifiers()){
             modifier.onSpawn(this);
         }
     }
     public void move(double deltaTime){
+        age += deltaTime;
 
         for (BulletModifier modifier : bulletStats.getModifiers()){
             modifier.onUpdate(this, deltaTime);
         }
+
         position.x += direction.normalise().x * bulletStats.getSpeed() * deltaTime;
         position.y += direction.normalise().y * bulletStats.getSpeed() * deltaTime;
     }
@@ -69,5 +72,10 @@ public class Bullet {
     @JsonIgnore
     public BulletStats getBulletStats(){
         return bulletStats;
+    }
+
+    @JsonIgnore
+    public double getAge(){
+        return age;
     }
 }

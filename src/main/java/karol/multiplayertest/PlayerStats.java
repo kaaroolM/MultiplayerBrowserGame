@@ -1,5 +1,7 @@
 package karol.multiplayertest;
 
+import karol.multiplayertest.Modifiers.BulletModifier;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,6 +19,7 @@ public class PlayerStats {
     private double damageCooldown;
 
     private List<Upgrade> upgrades = new ArrayList<>();
+
     public PlayerStats() {
         this(10, 35, 2.4, 25, 100, 100, 0.2, 0.05);
     }
@@ -123,5 +126,17 @@ public class PlayerStats {
 
     public void setMaxSpeed(Double maxSpeed) {
         this.maxSpeed = maxSpeed;
+    }
+
+    public void addUpgrade(Upgrade upgrade){
+        upgrades.add(upgrade);
+    }
+
+    public List<BulletModifier> getBulletModifiers(){
+        List<BulletModifier> bulletModifiers = new ArrayList<>(List.of());
+        for (Upgrade upgrade : upgrades){
+            bulletModifiers.addAll(upgrade.getBulletModifiers());
+        }
+        return bulletModifiers;
     }
 }

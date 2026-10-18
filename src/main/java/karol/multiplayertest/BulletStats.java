@@ -8,13 +8,22 @@ import java.util.List;
 
 public class BulletStats {
 
+    private final static int DEFAULT_SPEED = 560;
+    private final static int DEFAULT_SIZE = 16;
+    private final static int DEFAULT_DAMAGE = 10;
+
     private int speed;
     private int size;
     private int damage;
     private List<BulletModifier> modifiers;
 
     public BulletStats() {
-        this(560, 16, 10, new ArrayList<>());
+        this(DEFAULT_SPEED, DEFAULT_SIZE, DEFAULT_DAMAGE, new ArrayList<>());
+    }
+
+    public BulletStats(List<BulletModifier> modifiers) {
+        this();
+        this.modifiers = modifiers;
     }
 
     public BulletStats(int speed, int size, int damage, List<BulletModifier> modifiers) {
@@ -31,6 +40,12 @@ public class BulletStats {
         }
 
         return new BulletStats(speed, size, damage, modifierCopies);
+    }
+
+    public void setToDefault(){
+        this.speed = DEFAULT_SPEED;
+        this.size = DEFAULT_SIZE;
+        this.damage = DEFAULT_DAMAGE;
     }
 
     public int getSpeed() {

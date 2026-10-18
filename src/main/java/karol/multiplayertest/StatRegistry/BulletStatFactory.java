@@ -1,4 +1,4 @@
-package karol.multiplayertest;
+package karol.multiplayertest.StatRegistry;
 
 import karol.multiplayertest.Modifiers.BulletStatModifier;
 
@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
 
-public class BulletStatRegistry {
+public class BulletStatFactory {
 
     private static final Map<String, BiConsumer<BulletStatModifier, Double>> statMap;
 

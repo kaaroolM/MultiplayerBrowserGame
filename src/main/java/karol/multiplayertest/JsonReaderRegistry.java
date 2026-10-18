@@ -4,6 +4,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class JsonReaderRegistry {
+
+    //---------------------------TO BE WORKED ON LATER
+
     // maps the modifier Type to the modifier reader class
     private static Map<String, Class<? extends ModifierReader>> readerMap;
 

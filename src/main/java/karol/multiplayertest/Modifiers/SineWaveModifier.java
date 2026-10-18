@@ -5,14 +5,15 @@ import karol.multiplayertest.Player;
 import karol.multiplayertest.Vector2;
 
 public class SineWaveModifier implements BulletModifier {
-    private double age;
     private double frequency;
-    private double amplitude;
+    private double magnitude;
 
-    public SineWaveModifier(double frequency, double amplitude) {
+    public SineWaveModifier(double frequency, double magnitude) {
         this.frequency = frequency;
-        this.amplitude = amplitude;
+        this.magnitude = magnitude;
     }
+
+    public SineWaveModifier(){}
 
     @Override
     public void onSpawn(Bullet bullet) {
@@ -20,12 +21,21 @@ public class SineWaveModifier implements BulletModifier {
     }
 
     public void onUpdate(Bullet bullet, double deltaTime) {
-        age += deltaTime;
+
+
         Vector2 perpendicular = bullet.getDirection().rotatedClockwise90();
-        double offset = Math.sin(age * frequency) * amplitude;
-        bullet.setPosition(
-                bullet.getPosition().translated(perpendicular.normalise().multiplyInPlace(offset))
-        );
+        double offset = Math.sin(bullet.getAge() * frequency) * magnitude;
+//        bullet.setPosition(
+//                bullet.getPosition().translated(perpendicular.normalise().multiplyInPlace(offset * 500))
+//        );
+
+
+        Vector2 sineMovement = perpendicular.multiplyInPlace(offset);
+        bullet.getPosition().x += sineMovement.x ;
+        bullet.getPosition().y += sineMovement.y ;
+
+
+
     }
 
     @Override
@@ -35,6 +45,15 @@ public class SineWaveModifier implements BulletModifier {
 
     @Override
     public BulletModifier copy() {
-        return new SineWaveModifier(frequency, amplitude);
+        return new SineWaveModifier(frequency, magnitude);
     }
+
+    public void setFrequency(double frequency){
+        this.frequency = frequency;
+    }
+
+    public void setMagnitude(double magnitude){
+        this.magnitude = magnitude;
+    }
+
 }

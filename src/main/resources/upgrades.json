@@ -9,6 +9,11 @@
         "value": 10
       },
       {
+        "type": "BULLET_STAT",
+        "stat": "Speed",
+        "value": 200
+      },
+      {
         "type": "BULLET_EFFECT",
         "effect": "Poison",
         "duration": 5
@@ -20,7 +25,9 @@
       },
       {
         "type": "BULLET_MOVEMENT",
-        "effect": "Sine"
+        "movement": "Sine",
+        "frequency": 10,
+        "magnitude": 4
       }
     ]
   }

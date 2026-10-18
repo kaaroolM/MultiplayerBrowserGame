@@ -56,7 +56,7 @@ public class Player {
             return;
         };
 
-        bulletPool.requestBullet(new Vector2(position), lookDirection, new BulletStats(), playerID );
+        bulletPool.requestBullet(new Vector2(position), lookDirection, new BulletStats(playerStats.getBulletModifiers()), playerID );
         canShoot = false;
     }
 
