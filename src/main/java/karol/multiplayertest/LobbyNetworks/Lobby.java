@@ -77,4 +77,8 @@ public class Lobby {
     public String getLobbyOwner() {
         return lobbyOwner;
     }
+
+    public boolean hasGameStarted(){
+        return gameStarted;
+    }
 }

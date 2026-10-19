@@ -6,17 +6,12 @@
       {
         "type": "BULLET_STAT",
         "stat": "Damage",
-        "value": 10
+        "value": 5
       },
       {
         "type": "BULLET_STAT",
         "stat": "Speed",
         "value": 200
-      },
-      {
-        "type": "BULLET_EFFECT",
-        "effect": "Poison",
-        "duration": 5
       },
       {
         "type": "PLAYER_STAT",

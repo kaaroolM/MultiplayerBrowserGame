@@ -14,8 +14,9 @@ public class GameRoundManager {
     private int roundNumber = 1;
     private Map<String, Integer> playerPoints = new HashMap<>();
     private Map<String, List<Upgrade>> playerUpgrades = new HashMap<>();
+
     private List<Player> playerList;
-    private boolean roundActive = false;
+    private boolean roundActive = true;
     private final int UPGRADE_AMOUNT = 3;
     /*
     Things to consider:
@@ -27,7 +28,8 @@ public class GameRoundManager {
     Therefore, we should get a message from every playerID connected to the lobby
     with message type of UPGRADE_SELECTION,
 
-    the index will be the index of the upgrade in that List<Upgrade>
+    the index given will be the index of the upgrade in that List<Upgrade>
+
      */
     public GameRoundManager(@NonNull List<Player> playerList){
         this.playerList = playerList;
@@ -53,15 +55,15 @@ public class GameRoundManager {
        );
     }
 
-    private Player checkForWinner(){
+    private Player checkForWinner() {
+
         boolean foundPlayerAlive = false;
         Player potentialWinner = null;
-        for (Player player : playerList){
-            if (player.getHealth() > 0 && !foundPlayerAlive){
+        for (Player player : playerList) {
+            if (player.getHealth() > 0 && !foundPlayerAlive) {
                 foundPlayerAlive = true;
                 potentialWinner = player;
-            }
-            else if (player.getHealth() > 0){
+            } else if (player.getHealth() > 0) {
                 return null;
             }
         }
@@ -104,5 +106,9 @@ public class GameRoundManager {
         if (!playerUpgrades.containsKey(playerID)) return null;
         System.out.println(playerID + " is getting upgrade with index " + index);
         return playerUpgrades.get(playerID).get(index);
+    }
+
+    public boolean isRoundActive(){
+        return roundActive;
     }
 }

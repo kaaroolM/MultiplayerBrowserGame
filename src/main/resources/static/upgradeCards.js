@@ -1,5 +1,6 @@
 
 import { Message } from "./message.js";
+
 const overlay = document.getElementById("upgrade-overlay");
 
 

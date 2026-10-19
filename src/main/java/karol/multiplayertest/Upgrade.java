@@ -1,5 +1,6 @@
 package karol.multiplayertest;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import karol.multiplayertest.Modifiers.BulletModifier;
 
 import java.util.ArrayList;
@@ -31,6 +32,7 @@ public class Upgrade {
         return description;
     }
 
+    @JsonIgnore
     public List<BulletModifier> getBulletModifiers(){
         return bulletModifiers;
     }

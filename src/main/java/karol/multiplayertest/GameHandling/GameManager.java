@@ -41,6 +41,7 @@ public class GameManager {
     }
     public void update(double deltaTime) throws IOException {
 
+        if (!lobby.hasGameStarted() || !roundManager.isRoundActive()) return;
         //Move players
         List<Player> players = playerHandler.getPlayers();
         for (int i = 0; i < players.size(); i++){
@@ -68,7 +69,7 @@ public class GameManager {
                 if (!Objects.equals(player.getPlayerID(), bullet.getOwner()) &&
                         CollisionChecker.collisionCheck_Center(player.getPosition(), player.getSize(), bullet.getPosition(), bullet.getSize())){
 
-                    player.damage(10,deltaTime);
+                    player.damage(bullet.getBulletStats().getDamage(),deltaTime);
                 }
             }
         }
@@ -87,6 +88,20 @@ public class GameManager {
             session.sendMessage(new TextMessage(json));
         }
         if (!roundManager.roundEnded()) return;
+
+        //Send all players the upgrade json
+
+        for (String playerID : lobby.getPlayerIDs()){
+
+            WebSocketSession session = lobby.getPlayerHandler().getSession(playerID);
+            if (!session.isOpen()) continue;
+            String json = objectMapper.writeValueAsString(
+                    new Message<>(MessageType.UPGRADE_SELECTION,
+                            roundManager.getPlayerUpgrades(playerID))
+            );
+
+            session.sendMessage(new TextMessage(json));
+        }
     }
 
     private double lastTime = 0;

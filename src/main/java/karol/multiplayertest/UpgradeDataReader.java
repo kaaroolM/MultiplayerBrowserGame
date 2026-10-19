@@ -50,6 +50,9 @@ public class UpgradeDataReader implements CommandLineRunner {
                 String description = upgradeJsonNode.get("description").asString();
                 JsonNode modifiersJsonNode = upgradeJsonNode.get("modifiers");
 
+                upgrade.setName(name);
+                upgrade.setDescription(description);
+
                 //For each modifier
                 for (JsonNode modifierJsonNode : modifiersJsonNode) {
                     handleModifier(modifierJsonNode, upgrade);
