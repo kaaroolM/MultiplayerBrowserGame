@@ -31,6 +31,10 @@ public class PlayerHandler {
         return new ArrayList<>(players.values());
     }
 
+    public HashSet<Player> getPlayerSet() {
+        return new HashSet<>(players.values());
+    }
+
     public int getLobbySize(){return playerIDSessionMap.size();}
 
     public boolean playerIDExists(String playerID ){

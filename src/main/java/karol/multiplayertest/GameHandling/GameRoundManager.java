@@ -5,18 +5,18 @@ import karol.multiplayertest.Upgrade;
 import karol.multiplayertest.UpgradeRegistry;
 import org.jspecify.annotations.NonNull;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class GameRoundManager {
     private int roundNumber = 1;
     private Map<String, Integer> playerPoints = new HashMap<>();
     private Map<String, List<Upgrade>> playerUpgrades = new HashMap<>();
 
-    private List<Player> playerList;
-    private boolean roundActive = true;
+    private Set<String> playerResponses = new HashSet<>();
+    private Set<Player> players;
+
+    private final BulletPool bulletPool;
+    private boolean roundActive = false;
     private final int UPGRADE_AMOUNT = 3;
     /*
     Things to consider:
@@ -31,19 +31,17 @@ public class GameRoundManager {
     the index given will be the index of the upgrade in that List<Upgrade>
 
      */
-    public GameRoundManager(@NonNull List<Player> playerList){
-        this.playerList = playerList;
-        for (Player player : playerList){
+    public GameRoundManager(@NonNull Set<Player> players, @NonNull BulletPool bulletPool) {
+        this.players = players;
+        this.bulletPool = bulletPool;
+        for (Player player : players){
             playerPoints.put(player.getPlayerID(), 0);
         }
         generateUpgrades();
 
-        System.out.println("Player upgrades -------------- player count: " + playerList.size());
         playerUpgrades.forEach((playerId, upgrades) -> {
-            System.out.println("Player: " + playerId);
             upgrades.forEach(System.out::println);
         });
-        System.out.println("Player upgrades ////////////////");
         //BUG HERE ---------------- APPARENTLY EMPTY HASHMAP FOR 1 PLAYER
 
     }
@@ -59,7 +57,7 @@ public class GameRoundManager {
 
         boolean foundPlayerAlive = false;
         Player potentialWinner = null;
-        for (Player player : playerList) {
+        for (Player player : players) {
             if (player.getHealth() > 0 && !foundPlayerAlive) {
                 foundPlayerAlive = true;
                 potentialWinner = player;
@@ -80,10 +78,15 @@ public class GameRoundManager {
     }
     private void startRound(){
         roundActive = true;
+        bulletPool.clearBullets();
+        playerResponses.clear();
+        for (Player player : players){
+            player.resetHealth();
+        }
     }
 
     private void generateUpgrades(){
-        for (Player player : playerList){
+        for (Player player : players){
             playerUpgrades.put(player.getPlayerID(), generateUpgradeSelection());
         }
     }
@@ -101,10 +104,13 @@ public class GameRoundManager {
         return playerUpgrades.get(playerID);
     }
 
-    public Upgrade getPlayerUpgrade(String playerID, int index){
+    public Upgrade selectPlayerUpgrade(String playerID, int index){
         if (index >= UPGRADE_AMOUNT) return null;
-        if (!playerUpgrades.containsKey(playerID)) return null;
-        System.out.println(playerID + " is getting upgrade with index " + index);
+        if (!playerUpgrades.containsKey(playerID) || playerResponses.contains(playerID)) return null;
+
+        playerResponses.add(playerID);
+        if (playerResponses.size() == players.size()) startRound();
+
         return playerUpgrades.get(playerID).get(index);
     }
 

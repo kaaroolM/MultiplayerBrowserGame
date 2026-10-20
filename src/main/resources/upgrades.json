@@ -1,6 +1,6 @@
 {
   "SINE_BULLETS": {
-    "name": "Sine Bullets",
+    "name": "Sine-Wave",
     "description": "Bullets weave from side to side as they travel.",
     "modifiers": [
       {
@@ -11,7 +11,7 @@
       {
         "type": "BULLET_STAT",
         "stat": "Speed",
-        "value": 200
+        "value": 50
       },
       {
         "type": "PLAYER_STAT",
@@ -21,8 +21,62 @@
       {
         "type": "BULLET_MOVEMENT",
         "movement": "Sine",
-        "frequency": 10,
-        "magnitude": 4
+        "frequency": 8,
+        "magnitude": 3.5
+      }
+    ]
+  },
+  "LARGER_BULLETS": {
+    "name": "Enlargement",
+    "description": "Increases size of your bullets but sacrificing some speed",
+    "modifiers": [
+      {
+        "type": "BULLET_STAT",
+        "stat": "Size",
+        "value": 5
+      },
+      {
+        "type": "BULLET_STAT",
+        "stat": "Speed",
+        "value": -25
+      }
+    ]
+  },
+  "QUICKER_BULLETS": {
+    "name": "Quicker Bullets",
+    "description": "Increases speed of your bullets ",
+    "modifiers": [
+      {
+        "type": "BULLET_STAT",
+        "stat": "Speed",
+        "value": 50
+      }
+    ]
+  },
+  "CHAOTIC_BULLETS": {
+    "name": "Chaotic Path",
+    "description": "The bullet changes direction unpredictably",
+    "modifiers": [
+      {
+        "type": "BULLET_MOVEMENT",
+        "movement": "Chaotic",
+        "time_period": 3
+      }
+    ]
+  },
+  "HEAVY_BULLETS": {
+    "name": "Heavy",
+    "description": "Bullets are significantly slower but deal more damage",
+    "modifiers": [
+      {
+        "type": "BULLET_STAT",
+        "stat": "Speed",
+        "value": -115
+      },
+      {
+        "type": "BULLET_STAT",
+        "stat": "Damage",
+        "value": 15
       }
     ]
   }

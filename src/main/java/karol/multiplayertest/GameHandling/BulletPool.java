@@ -25,6 +25,7 @@ public class BulletPool {
             bullet.setPosition(position);
             bullet.setDirection(direction);
             bullet.setOwner(playerID);
+            bullet.setBulletStats(bulletStats);
 
             bullet.onSpawn();
             return bullet;
@@ -40,6 +41,13 @@ public class BulletPool {
     public void deactivateBullet(Bullet bullet){
         activeBullets.remove(bullet);
         availableBullets.push(bullet);
+    }
+
+    public void clearBullets(){
+        for (Bullet bullet : activeBullets){
+            availableBullets.push(bullet);
+        }
+        activeBullets.clear();
     }
 
     public Stack<Bullet> getActiveBullets(){

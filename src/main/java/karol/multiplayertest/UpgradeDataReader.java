@@ -37,9 +37,7 @@ public class UpgradeDataReader implements CommandLineRunner {
             // The JSON root is an object keyed by upgrade ID, for example:
             // "SINE_BULLETS": { "name": "...", "modifiers": [...] }
 
-
             JsonNode jsonNode = objectMapper.readTree(inputStream);
-            Upgrade upgrade = new Upgrade();
 
             //For each upgrade
             for (Map.Entry<String, JsonNode> upgradeEntry : jsonNode.properties()) {
@@ -50,6 +48,7 @@ public class UpgradeDataReader implements CommandLineRunner {
                 String description = upgradeJsonNode.get("description").asString();
                 JsonNode modifiersJsonNode = upgradeJsonNode.get("modifiers");
 
+                Upgrade upgrade = new Upgrade();
                 upgrade.setName(name);
                 upgrade.setDescription(description);
 

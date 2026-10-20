@@ -56,6 +56,10 @@ public class Bullet {
         this.owner = playerID;
     }
 
+    public void setBulletStats(BulletStats bulletStats){
+        this.bulletStats = bulletStats;
+    }
+
     public Vector2 getPosition(){
         return position;
     }

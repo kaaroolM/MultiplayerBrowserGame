@@ -26,7 +26,7 @@ export function showUpgradeCards(upgrades, socket) {
         card.append(icon, title, description);
 
         card.addEventListener("click", () => {
-            console.log("Selected upgrade:", upgrade.id);
+            console.log("Selected upgrade:", upgrade.name);
 
             //Send selected upgrade index to server
 

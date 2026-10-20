@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import karol.multiplayertest.GameHandling.BulletPool;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class Player {
 
@@ -201,5 +202,18 @@ public class Player {
 
     public void setLookDirection(Vector2 direction){
         lookDirection = direction;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+
+        if (!(o instanceof Player player)) return false;
+
+        return Objects.equals(this.playerID, player.playerID);
+    }
+
+    public void resetHealth(){
+        playerStats.setHealth(playerStats.getMaxHealth());
     }
 }

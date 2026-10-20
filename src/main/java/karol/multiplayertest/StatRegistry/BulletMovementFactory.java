@@ -2,6 +2,7 @@ package karol.multiplayertest.StatRegistry;
 
 import karol.multiplayertest.Modifiers.BulletModifier;
 import karol.multiplayertest.Modifiers.BulletStatModifier;
+import karol.multiplayertest.Modifiers.ChaoticPathModifier;
 import karol.multiplayertest.Modifiers.SineWaveModifier;
 import tools.jackson.databind.JsonNode;
 
@@ -22,6 +23,11 @@ public class BulletMovementFactory {
             SineWaveModifier modifier = new SineWaveModifier();
             modifier.setFrequency(jsonNode.has("frequency") ? jsonNode.get("frequency").asDouble() : 3);
             modifier.setMagnitude(jsonNode.has("magnitude") ? jsonNode.get("magnitude").asDouble() : 4);
+            return modifier;
+        });
+        movementMap.put("Chaotic", jsonNode -> {
+            ChaoticPathModifier modifier = new ChaoticPathModifier();
+            modifier.setTimePeriod(jsonNode.has("time_period") ? jsonNode.get("time_period").asDouble() : 2);
             return modifier;
         });
 

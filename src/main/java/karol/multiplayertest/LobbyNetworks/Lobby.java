@@ -78,7 +78,4 @@ public class Lobby {
         return lobbyOwner;
     }
 
-    public boolean hasGameStarted(){
-        return gameStarted;
-    }
 }

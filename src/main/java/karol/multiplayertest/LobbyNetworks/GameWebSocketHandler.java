@@ -33,7 +33,6 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
                 URI.indexOf("ID=") + 3
         );
 
-        System.out.println("Attempting to start lobby: " + lobbyCode + ", playerID: " + playerID);
         Lobby lobby = lobbyManager.getLobbyFromCode(lobbyCode);
         lobby.joinLobby(playerID, session);
         lobby.startGame();
@@ -84,8 +83,6 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
                         json,
                         new TypeReference<Message<Integer>>() {}
                 );
-
-        System.out.println("UGPRADE SELECTION MESSAGE: " + inputMessage.getMessageType() + ", " + inputMessage.getMessageData());
         lobby.getGameManager().selectUpgrade(playerID,inputMessage.getMessageData());
 
         //The integer will represent the index of the card, in the card selection choice.

@@ -30,9 +30,6 @@ public class LobbyWebSocketHandler extends TextWebSocketHandler {
         String URI =  String.valueOf(session.getUri());
         String lobbyCode = URI.substring(URI.length() - lobbyCodeLength);
 
-        System.out.println(
-                "finding lobby... " + lobbyCode
-        );
         lobbyManager.printInfo();
 
         //Join lobby if it exists.

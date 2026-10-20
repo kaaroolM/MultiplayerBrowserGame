@@ -29,6 +29,8 @@ public class GameManager {
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final GameState gameState = new GameState(new ArrayList<>(), new ArrayList<>());
 
+    private boolean isUpdating = true;
+
     private final ScheduledExecutorService scheduler =
             Executors.newScheduledThreadPool(1);
 
@@ -40,8 +42,13 @@ public class GameManager {
 
     }
     public void update(double deltaTime) throws IOException {
+        if (!isUpdating) return;
 
-        if (!lobby.hasGameStarted() || !roundManager.isRoundActive()) return;
+        if (!roundManager.isRoundActive() || roundManager.roundEnded()) {
+            sendUpgrades();
+            isUpdating = false;
+            return;
+        }
         //Move players
         List<Player> players = playerHandler.getPlayers();
         for (int i = 0; i < players.size(); i++){
@@ -67,7 +74,7 @@ public class GameManager {
 
                 //if enemy bullet and collides
                 if (!Objects.equals(player.getPlayerID(), bullet.getOwner()) &&
-                        CollisionChecker.collisionCheck_Center(player.getPosition(), player.getSize(), bullet.getPosition(), bullet.getSize())){
+                        CollisionChecker.collisionCheck_Center(player.getPosition(), player.getSize() + 2, bullet.getPosition(), bullet.getSize())){
 
                     player.damage(bullet.getBulletStats().getDamage(),deltaTime);
                 }
@@ -87,23 +94,27 @@ public class GameManager {
 
             session.sendMessage(new TextMessage(json));
         }
-        if (!roundManager.roundEnded()) return;
 
-        //Send all players the upgrade json
 
+
+    }
+
+    private void sendUpgrades() throws IOException {
         for (String playerID : lobby.getPlayerIDs()){
 
             WebSocketSession session = lobby.getPlayerHandler().getSession(playerID);
-            if (!session.isOpen()) continue;
+            //if (!session.isOpen()) continue;
             String json = objectMapper.writeValueAsString(
                     new Message<>(MessageType.UPGRADE_SELECTION,
                             roundManager.getPlayerUpgrades(playerID))
             );
 
+            //There might be potential that old sessions for lobby aren't up to date with new sessions
+            //There is bug where a session says its closed but its open??
+            //Possible race condition where new session hasn't been assigned yet
             session.sendMessage(new TextMessage(json));
         }
     }
-
     private double lastTime = 0;
 
     public void gameLoop(double currentTime) throws IOException {
@@ -121,7 +132,8 @@ public class GameManager {
     public void startGame(){
 
         //run the game at 60fps in server
-        System.out.println("/// GAME STARTED!!!!!!!! ");
+        System.out.println("GAME STARTED");
+        roundManager = new GameRoundManager(playerHandler.getPlayerSet(), bulletPool);
         scheduler.scheduleAtFixedRate(() -> {
             try {
                 gameLoop(System.nanoTime());
@@ -129,13 +141,19 @@ public class GameManager {
                 e.printStackTrace();
             }
         },0,1_000_000_000 / 60, TimeUnit.NANOSECONDS);
-
-        roundManager = new GameRoundManager(playerHandler.getPlayers());
     }
 
     public void selectUpgrade(String playerID, int index){
-        Upgrade upgrade = roundManager.getPlayerUpgrade(playerID, index);
+        Upgrade upgrade = roundManager.selectPlayerUpgrade(playerID, index);
         Player player = lobby.getPlayerHandler().getPlayer(playerID);
         player.getPlayerStats().addUpgrade(upgrade);
+
+        if (roundManager.isRoundActive()) {
+            setUpdating(true);
+        }
+    }
+
+    public void setUpdating(boolean updating){
+        isUpdating = updating;
     }
 }
