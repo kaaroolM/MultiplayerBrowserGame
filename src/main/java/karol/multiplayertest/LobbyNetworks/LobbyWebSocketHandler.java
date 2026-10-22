@@ -22,7 +22,6 @@ public class LobbyWebSocketHandler extends TextWebSocketHandler {
     @Override
     public void afterConnectionEstablished(WebSocketSession session) throws IOException {
 
-
         String sessionId = session.getId();
 
         // get lobby code from the WebSocket URI
@@ -37,16 +36,10 @@ public class LobbyWebSocketHandler extends TextWebSocketHandler {
         if (lobbyManager.lobbyExists(lobbyCode)) {
             joinLobby(session,lobbyCode);
         }
-        /*
-
-        //gameManager.addSession(session);
-        //gameManager.startGame();
-         */
     }
 
     private void joinLobby(WebSocketSession session, String lobbyCode) throws IOException {
         Lobby lobby = lobbyManager.getLobbyFromCode(lobbyCode);
-
 
         System.out.println(
                 session.getId() + " joined lobby " + lobbyCode + "|  Current lobby size: " + lobby.getLobbySize()
@@ -64,12 +57,10 @@ public class LobbyWebSocketHandler extends TextWebSocketHandler {
             //Remember to use lobbySession here, not session
             WebSocketSession lobbySession = lobby.getPlayerHandler().getSession(playerID);
 
-            //lobby.getPlayerHandler().debug();
             if (lobby.getLobbySize() == 1) lobby.setLobbyOwner(playerID); //First one in lobby is always the owner
 
             Message<ConnectionData> message = new Message<>(MessageType.CONNECTED, new ConnectionData(playerID, lobby.getLobbySize(),
                     playerID.equals(lobby.getLobbyOwner()) ));
-
 
             String json = objectMapper.writeValueAsString(message);
             lobbySession.sendMessage(MessageHelper.convertToTextMessage(message));
@@ -81,8 +72,6 @@ public class LobbyWebSocketHandler extends TextWebSocketHandler {
     protected void handleTextMessage(
             WebSocketSession session,
             TextMessage message) throws IOException {
-
-
 
     }
 }

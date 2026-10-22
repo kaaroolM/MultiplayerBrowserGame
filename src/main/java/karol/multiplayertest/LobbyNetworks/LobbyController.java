@@ -31,9 +31,11 @@ public class LobbyController {
         return code;
     }
 
-    @PostMapping("/start/{code}")
-    public String startGame(@PathVariable String code) throws IOException {
+    @PostMapping("/start/{code}/{ownerID}")
+    public String startGame(@PathVariable String code, @PathVariable String ownerID) throws IOException {
         Lobby lobby = lobbyManager.getLobbyFromCode(code);
+        if (!lobby.getLobbyOwner().equals(ownerID)) return "Not lobby owner";
+
         for (String playerID : lobby.getPlayerIDs()) {
 
             WebSocketSession lobbySession = lobby.getPlayerHandler().getSession(playerID);

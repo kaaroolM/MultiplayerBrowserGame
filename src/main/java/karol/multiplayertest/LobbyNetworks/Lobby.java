@@ -58,6 +58,7 @@ public class Lobby {
     public boolean sessionExists(WebSocketSession session){
         return playerHandler.sessionExists(session);
     }
+
     public void disconnectLobby(String playerID){
         playerHandler.removePlayer(playerID);
     }

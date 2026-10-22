@@ -41,24 +41,7 @@ function processServerMessage(message){
 
 
     }
-    else if (type === "GAMESTATE"){
-        gameState = data;
-        console.log("Players: " + gameState.players.length);
-        for (const p of gameState.players){
-            if (!players.has(p.playerID)){
-
-                    const player = new Player(p.playerID, new Vector2(p.position.x, p.position.y));
-                    players.set(player.getPlayerID(), player);
-                    player.setHealth(p.health);
-                    console.log("comparing ids: " + p.playerID + " ||||||||||||||||||| " + player.getPlayerID());
-                    continue;
-            }
-            const player = players.get(p.playerID);
-            player.setPosition(p.position.x, p.position.y);
-            player.setHealth(p.health);
-        }
-    }
-    else if (type == "GAMESTART"){
+    else if (type === "GAMESTART"){
         startGame();
     }
 }
@@ -69,13 +52,9 @@ document.getElementById("start").addEventListener("click", () => {
 
 async function requestStartGame(){
 
-    console.log("Starting lobby:", code);
-
-    const response = await fetch('/start/' + code, {
+    const response = await fetch('/start/' + code + '/' + playerID, {
         method: 'POST'
     });
-
-    const returnedCode = await response.text();
 }
 
 function startGame(){

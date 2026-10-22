@@ -18,7 +18,7 @@ public class BulletStatModifier implements BulletModifier {
 
     public BulletStatModifier() {}
 
-    public BulletStatModifier(int speed, int size, int damage) {
+    public BulletStatModifier(double speed, double size, double damage) {
         this.speed = speed;
         this.size = size;
         this.damage = damage;
@@ -52,6 +52,6 @@ public class BulletStatModifier implements BulletModifier {
 
     @Override
     public BulletModifier copy() {
-        return new BulletStatModifier();
+        return new BulletStatModifier(speed, size, damage);
     }
 }
