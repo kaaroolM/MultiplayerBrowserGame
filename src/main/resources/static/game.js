@@ -97,7 +97,6 @@ keys["d"] = false;
 keys[" "] = false;
 
 const wasdKeys = [false, false, false, false, false];
-let direction = new Vector2(1,3);
 
 document.addEventListener("keydown", function(event) {
     keys[event.key.toLowerCase()] = true;

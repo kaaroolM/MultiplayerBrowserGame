@@ -42,7 +42,6 @@ public class Player {
             return;
         }
         playerStats.setHealth(playerStats.getHealth() - dmg);
-        if (playerStats.getHealth() <= 0) playerStats.setSize(1);
         canDamage = false;
     }
 
