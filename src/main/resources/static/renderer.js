@@ -23,10 +23,11 @@ export class Renderer{
             else{
                 this.ctx.fillStyle = "red";
             }
+            // Keep the circular visual centered on the server's bullet position.
             this.ctx.beginPath();
             this.ctx.arc(
-                b.position.x + b.size / 2,
-                b.position.y + b.size / 2,
+                b.position.x,
+                b.position.y,
                 b.size / 2,
                 0,
                 Math.PI * 2
@@ -45,21 +46,20 @@ export class Renderer{
             const center = p.position;
 
             this.ctx.fillStyle = "black";
+
+            const hitboxSize = p.size;
             this.ctx.fillRect(
-                p.position.x - p.size / 2,
-                p.position.y - p.size / 2,
-                p.size,
-                p.size
+                p.position.x - hitboxSize / 2,
+                p.position.y - hitboxSize / 2,
+                hitboxSize,
+                hitboxSize
             );
 
             const angle = Math.atan2(
                 p.lookDirection.y,
                 p.lookDirection.x
             );
-             /*
-             mouseY - center.y,
-             mouseX - center.x
-             */
+
             const barrelDimension = new Vector2(25, 10);
             this.makeRotatedSquare(
                 center,
@@ -69,7 +69,7 @@ export class Renderer{
 
             this.ctx.fillRect(
                 p.position.x - (this.healthBarWidth / 2),
-                p.position.y + p.size + 20,
+                p.position.y + hitboxSize / 2 + 20,
                 this.healthBarWidth * this.healthRatio,
                 this.healthBarLength
             );
@@ -80,24 +80,20 @@ export class Renderer{
             this.healthRatio = p.health / 100;
             this.ctx.fillRect(
                 p.position.x - (this.healthBarWidth / 2),
-                p.position.y + p.size + 20,
+                p.position.y + hitboxSize / 2 + 20,
                 this.healthBarWidth * this.healthRatio,
                 this.healthBarLength
             );
             this.ctx.fillStyle = "red";
             this.ctx.fillRect(
                         p.position.x - (this.healthBarWidth / 2) + this.healthBarWidth * this.healthRatio,
-                        p.position.y + p.size + 20,
+                        p.position.y + hitboxSize / 2 + 20,
                         this.healthBarWidth * (1 - this.healthRatio),
                         this.healthBarLength
                     );
         }
     }
 
-    drawUpgrades(upgrades){
-
-
-    }
     makeRotatedSquare(position, dimension, bearing) {
         this.ctx.save();
 

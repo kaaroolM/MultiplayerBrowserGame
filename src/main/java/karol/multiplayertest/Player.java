@@ -90,8 +90,9 @@ public class Player {
 
             int mapWidth = 1750;
             int mapHeight = 1050;
-            position.x  = Math.clamp(position.x,0,mapWidth - playerStats.getSize());
-            position.y  = Math.clamp(position.y,0,mapHeight - playerStats.getSize());
+            double halfHitbox = (playerStats.getSize()) / 2.0;
+            position.x = Math.clamp(position.x, halfHitbox, mapWidth - halfHitbox);
+            position.y = Math.clamp(position.y, halfHitbox, mapHeight - halfHitbox);
             return;
         }
 
@@ -107,8 +108,9 @@ public class Player {
 
         int mapWidth = 1750;
         int mapHeight = 1050;
-        position.x  = Math.clamp(position.x,0,mapWidth - playerStats.getSize());
-        position.y  = Math.clamp(position.y,0,mapHeight - playerStats.getSize());
+        double halfHitbox = (playerStats.getSize() + 2) / 2.0;
+        position.x = Math.clamp(position.x, halfHitbox, mapWidth - halfHitbox);
+        position.y = Math.clamp(position.y, halfHitbox, mapHeight - halfHitbox);
     }
 
     private double moveTowards(double value, double target, double step) {

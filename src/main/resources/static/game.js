@@ -45,6 +45,7 @@ function processServerMessage(message){
                     const player = new Player(p.playerID, new Vector2(p.position.x, p.position.y));
                     players.set(player.getPlayerID(), player);
                     player.setHealth(p.health);
+                    player.setSize(p.size);
                     console.log("comparing ids: " + p.playerID + " ||||||||||||||||||| " + playerID);
                     continue;
             }
@@ -52,6 +53,7 @@ function processServerMessage(message){
 
             player.setPosition(p.position.x, p.position.y);
             player.setHealth(p.health);
+            player.setSize(p.size);
             player.setLookDirection(new Vector2(p.lookDirection.x, p.lookDirection.y));
         }
     }

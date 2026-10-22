@@ -36,6 +36,10 @@ export class Player {
         this.health = health;
     }
 
+    setSize(size){
+        this.size = size;
+    }
+
     setLookDirection(lookDirection){
         this.lookDirection = lookDirection;
     }
