@@ -12,12 +12,13 @@ import java.io.IOException;
 @Component
 public class LobbyWebSocketHandler extends TextWebSocketHandler {
 
-    private LobbyManager lobbyManager;
-    private ObjectMapper objectMapper = new ObjectMapper();
+    private final LobbyManager lobbyManager;
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     public LobbyWebSocketHandler(LobbyManager lobbyManager){
         this.lobbyManager = lobbyManager;
     }
+
     @Override
     public void afterConnectionEstablished(WebSocketSession session) throws IOException {
 

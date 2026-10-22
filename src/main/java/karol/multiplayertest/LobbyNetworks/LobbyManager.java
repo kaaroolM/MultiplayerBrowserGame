@@ -43,7 +43,6 @@ public class LobbyManager {
         lobbyPlayerMap.put(sessionID, lobby);
 
         System.out.println("playerID: " + playerID + " has joined lobby: " + lobbyCode);
-        if (lobby.getLobbySize() == 1) lobby.setLobbyOwner(playerID);
         lobby.joinLobby(playerID, session);
     }
 
