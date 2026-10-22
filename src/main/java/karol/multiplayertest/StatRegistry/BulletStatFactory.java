@@ -13,9 +13,9 @@ public class BulletStatFactory {
     static {
         statMap = new HashMap<>();
 
-        statMap.put("Damage", BulletStatModifier::addDamage);
-        statMap.put("Speed", BulletStatModifier::addSpeed);
-        statMap.put("Size", BulletStatModifier::addSize);
+        statMap.put("Damage", BulletStatModifier::multiplyDamage);
+        statMap.put("Speed", BulletStatModifier::multiplySpeed);
+        statMap.put("Size", BulletStatModifier::multiplySize);
     }
 
     public static BulletStatModifier createBulletStatModifier(String statName, Double value) {

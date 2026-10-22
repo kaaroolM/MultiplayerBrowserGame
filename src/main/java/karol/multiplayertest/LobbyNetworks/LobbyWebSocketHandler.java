@@ -44,7 +44,7 @@ public class LobbyWebSocketHandler extends TextWebSocketHandler {
         System.out.println(
                 session.getId() + " joined lobby " + lobbyCode + "|  Current lobby size: " + lobby.getLobbySize()
         );
-        //
+
         String id = "XXXX";
         if ( !lobby.getPlayerHandler().sessionExists(session)){
 

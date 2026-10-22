@@ -6,17 +6,12 @@
       {
         "type": "BULLET_STAT",
         "stat": "Damage",
-        "value": 5
+        "value": 1.1
       },
       {
         "type": "BULLET_STAT",
         "stat": "Speed",
-        "value": 50
-      },
-      {
-        "type": "PLAYER_STAT",
-        "stat": "Health",
-        "value": 5
+        "value": 1.02
       },
       {
         "type": "BULLET_MOVEMENT",
@@ -28,28 +23,28 @@
   },
   "LARGER_BULLETS": {
     "name": "Enlargement",
-    "description": "Increases size of your bullets but sacrificing some speed",
+    "description": "Increases size of your bullets by 20% but sacrificing 10% speed",
     "modifiers": [
       {
         "type": "BULLET_STAT",
         "stat": "Size",
-        "value": 5
+        "value": 1.2
       },
       {
         "type": "BULLET_STAT",
         "stat": "Speed",
-        "value": -25
+        "value": 0.9
       }
     ]
   },
   "QUICKER_BULLETS": {
     "name": "Quicker Bullets",
-    "description": "Increases speed of your bullets ",
+    "description": "Increases speed of your bullets by 5%",
     "modifiers": [
       {
         "type": "BULLET_STAT",
         "stat": "Speed",
-        "value": 50
+        "value": 1.05
       }
     ]
   },
@@ -66,17 +61,17 @@
   },
   "HEAVY_BULLETS": {
     "name": "Heavy",
-    "description": "Bullets are significantly slower but deal more damage",
+    "description": "Bullets are 40% slower but deal 25% more damage",
     "modifiers": [
       {
         "type": "BULLET_STAT",
         "stat": "Speed",
-        "value": -115
+        "value": 0.6
       },
       {
         "type": "BULLET_STAT",
         "stat": "Damage",
-        "value": 15
+        "value": 1.25
       }
     ]
   }

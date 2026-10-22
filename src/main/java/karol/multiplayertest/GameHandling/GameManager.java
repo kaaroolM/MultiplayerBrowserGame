@@ -35,11 +35,9 @@ public class GameManager {
             Executors.newScheduledThreadPool(1);
 
     public GameManager(PlayerHandler playerHandler, Lobby lobby){
-
         this.playerHandler = playerHandler;
         this.lobby = lobby;
         bulletPool = new BulletPool();
-
     }
     public void update(double deltaTime) throws IOException {
         if (!isUpdating) return;
@@ -94,9 +92,6 @@ public class GameManager {
 
             session.sendMessage(new TextMessage(json));
         }
-
-
-
     }
 
     private void sendUpgrades() throws IOException {
