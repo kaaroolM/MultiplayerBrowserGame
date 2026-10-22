@@ -63,16 +63,24 @@ public class Player {
 
 
     public void move_Acceleration(double deltaTime){
+
+        double acceleration = playerStats.getAcceleration();
+
+        //accelerate slower when shooting
+        if (inputsHeld[4]) acceleration *= 0.55;
+
         if (!(inputsHeld[0] || inputsHeld[1] || inputsHeld[2] || inputsHeld[3])){
+            //decelerate faster when no WASD inputs
+            acceleration *= playerStats.getFrictionMultiplier();
             velocity.x = moveTowards(
                     velocity.x,
                     0,
-                    playerStats.getAcceleration() * deltaTime * playerStats.getFrictionMultiplier()
+                    acceleration * deltaTime
             );
             velocity.y = moveTowards(
                     velocity.y,
                     0,
-                    playerStats.getAcceleration() * deltaTime * playerStats.getFrictionMultiplier()
+                    acceleration * deltaTime
             );
 
             velocity.clampMagnitudeInPlace(playerStats.getMaxSpeed());
@@ -87,10 +95,10 @@ public class Player {
             return;
         }
 
-        if (inputsHeld[0]) velocity.y -= playerStats.getAcceleration() * deltaTime;
-        if (inputsHeld[1]) velocity.x -= playerStats.getAcceleration() * deltaTime;
-        if (inputsHeld[2]) velocity.y += playerStats.getAcceleration() * deltaTime;
-        if (inputsHeld[3]) velocity.x += playerStats.getAcceleration() * deltaTime;
+        if (inputsHeld[0]) velocity.y -= acceleration * deltaTime;
+        if (inputsHeld[1]) velocity.x -= acceleration * deltaTime;
+        if (inputsHeld[2]) velocity.y += acceleration * deltaTime;
+        if (inputsHeld[3]) velocity.x += acceleration * deltaTime;
 
         velocity.clampMagnitudeInPlace(playerStats.getMaxSpeed());
 
