@@ -37,4 +37,12 @@ public class Upgrade {
         return bulletModifiers;
     }
 
+    public List<BulletModifier> copyBulletModifiers(){
+        List<BulletModifier> modifiers = new ArrayList<>();
+        for (BulletModifier bulletModifier : bulletModifiers){
+            modifiers.add(bulletModifier.copy());
+        }
+        return modifiers;
+    }
+
 }

@@ -60,7 +60,7 @@
       {
         "type": "BULLET_MOVEMENT",
         "movement": "Chaotic",
-        "time_period": 3
+        "time_period": 1
       }
     ]
   },

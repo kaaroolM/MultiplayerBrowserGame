@@ -21,7 +21,7 @@ public class PlayerStats {
     private List<Upgrade> upgrades = new ArrayList<>();
 
     public PlayerStats() {
-        this(10, 35, 2.4, 25, 100, 100, 0.2, 0.07);
+        this(8, 29, 2.4, 25, 100, 100, 0.2, 0.07);
     }
 
     public PlayerStats(
@@ -135,7 +135,7 @@ public class PlayerStats {
     public List<BulletModifier> getBulletModifiers(){
         List<BulletModifier> bulletModifiers = new ArrayList<>(List.of());
         for (Upgrade upgrade : upgrades){
-            bulletModifiers.addAll(upgrade.getBulletModifiers());
+            bulletModifiers.addAll(upgrade.copyBulletModifiers());
         }
         return bulletModifiers;
     }

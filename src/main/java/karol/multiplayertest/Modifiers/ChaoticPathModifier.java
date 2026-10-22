@@ -7,17 +7,17 @@ import karol.multiplayertest.Vector2;
 public class ChaoticPathModifier implements BulletModifier {
     private double timePeriod;
     private double timer;
-    private final double timeOffset = 3;
+    private final double timeOffset = 0.8;
     public ChaoticPathModifier(double timePeriod) {
         this.timePeriod = timePeriod;
-        timer = timePeriod + (Math.random() * timeOffset);
+        timer = timePeriod + (Math.random() * timeOffset) - timeOffset / 2;
     }
 
     public ChaoticPathModifier(){}
 
     @Override
     public void onSpawn(Bullet bullet) {
-        timer = timePeriod + (Math.random() * timeOffset);
+        timer = timePeriod + (Math.random() * timeOffset) - timeOffset / 2;
     }
 
     public void onUpdate(Bullet bullet, double deltaTime) {
