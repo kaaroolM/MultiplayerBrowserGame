@@ -1,117 +1,259 @@
+
 import { Vector2 } from "./vector2.js";
 
-export class Renderer{
+export class Renderer {
 
     constructor(ctx, canvas, playerID) {
-            this.ctx = ctx;
-            this.canvas = canvas;
-            this.playerID = playerID;
+        this.ctx = ctx;
+        this.canvas = canvas;
+        this.playerID = playerID;
 
-            this.healthBarWidth = 43;
-            this.healthBarLength = 6;
-            this.healthRatio = 1;
+        this.healthBarWidth = 43;
+        this.healthBarLength = 6;
+        this.healthRatio = 1;
+
+        this.colors = {
+            background: "#080B1A",
+            grid: "#151C35",
+            player: "#00F5FF",
+            enemy: "#FF2BD6",
+            health: "#39FF88",
+            damage: "#FF3864",
+            core: "#FFFFFF",
+            playerGlow: "#FFFFFF"
+        };
     }
 
     draw(gameState, players) {
+        this.drawBackground();
+        this.drawGrid();
 
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        for (const bullet of gameState.bullets) {
+            const color = bullet.owner === this.playerID
+                ? this.colors.player
+                : this.colors.enemy;
 
-        for (const b of gameState.bullets) {
-            if (b.owner === this.playerID){
-                this.ctx.fillStyle = "blue";
+            this.drawNeonBullet(bullet, color);
+        }
+
+        this.drawPlayers(players);
+    }
+
+    drawBackground() {
+        this.ctx.fillStyle = this.colors.background;
+        this.ctx.fillRect(
+            0, 0,
+            this.canvas.width,
+            this.canvas.height
+        );
+    }
+
+    drawGrid() {
+        const ctx = this.ctx;
+        const spacing = 40;
+
+        this.withContext(() => {
+            ctx.strokeStyle = this.colors.grid;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+
+            for (let x = 0; x <= this.canvas.width; x += spacing) {
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, this.canvas.height);
             }
-            else{
-                this.ctx.fillStyle = "red";
+
+            for (let y = 0; y <= this.canvas.height; y += spacing) {
+                ctx.moveTo(0, y);
+                ctx.lineTo(this.canvas.width, y);
             }
-            // Keep the circular visual centered on the server's bullet position.
+
+            ctx.stroke();
+        });
+    }
+
+    drawPlayers(players) {
+        for (const player of players.values()) {
+            if (player.health <= 0) continue;
+
+            const color = player.id === this.playerID
+                ? this.colors.player
+                : this.colors.enemy;
+            this.drawNeonBarrel(player, this.colors.playerGlow);
+            this.drawNeonPlayer(player, this.colors.playerGlow);
+            this.drawHealthBar(player);
+        }
+    }
+
+    drawNeonBullet(bullet, color) {
+        const radius = bullet.size / 2;
+
+        this.drawGlowCircle(
+            bullet.position,
+            radius,
+            color,
+            16
+        );
+
+        this.drawSolidCircle(
+            bullet.position,
+            Math.max(1, radius * 0.4),
+            this.colors.core
+        );
+    }
+
+    drawNeonPlayer(player, color) {
+        const size = player.size;
+        const x = player.position.x - size / 2;
+        const y = player.position.y - size / 2;
+
+        this.drawGlowRectangle(
+            x, y, size, size,
+            color, 12
+        );
+
+        this.drawOutlinedRectangle(
+            x, y, size, size,
+            this.colors.playerGlow, color, 2, 5
+        );
+    }
+
+    drawNeonBarrel(player, color) {
+        const angle = Math.atan2(
+            player.lookDirection.y,
+            player.lookDirection.x
+        );
+
+        this.makeRotatedSquare(
+            player.position,
+            new Vector2(25, 10),
+            angle,
+            color
+        );
+    }
+
+    drawHealthBar(player) {
+        const ctx = this.ctx;
+
+        const ratio = Math.max(
+            0,
+            Math.min(1, player.health / 100)
+        );
+
+        const x = player.position.x - this.healthBarWidth / 2;
+        const y = player.position.y + player.size / 2 + 20;
+        const width = this.healthBarWidth;
+        const height = this.healthBarLength;
+
+        ctx.fillStyle = "#20253A";
+        ctx.fillRect(x, y, width, height);
+
+        this.drawGlowRectangle(
+            x, y, width * ratio, height,
+            this.colors.health, 8
+        );
+
+        ctx.fillStyle = this.colors.damage;
+        ctx.fillRect(
+            x + width * ratio,
+            y,
+            width * (1 - ratio),
+            height
+        );
+    }
+
+    // Reusable neon drawing helpers
+
+    drawGlowCircle(position, radius, color, blur) {
+        this.withContext(() => {
+            this.ctx.globalCompositeOperation = "lighter";
+            this.ctx.shadowColor = color;
+            this.ctx.shadowBlur = blur;
+            this.ctx.fillStyle = color;
+
             this.ctx.beginPath();
             this.ctx.arc(
-                b.position.x,
-                b.position.y,
-                b.size / 2,
+                position.x,
+                position.y,
+                radius,
                 0,
                 Math.PI * 2
             );
             this.ctx.fill();
-        }
-        this.drawPlayers(players);
-
+        });
     }
 
-    drawPlayers(players){
-      for (const p of players.values()) {
-
-            if (p.health <= 0) continue;
-
-            const center = p.position;
-
-            this.ctx.fillStyle = "black";
-
-            const hitboxSize = p.size;
-            this.ctx.fillRect(
-                p.position.x - hitboxSize / 2,
-                p.position.y - hitboxSize / 2,
-                hitboxSize,
-                hitboxSize
+    drawSolidCircle(position, radius, color) {
+        this.withContext(() => {
+            this.ctx.fillStyle = color;
+            this.ctx.beginPath();
+            this.ctx.arc(
+                position.x,
+                position.y,
+                radius,
+                0,
+                Math.PI * 2
             );
-
-            const angle = Math.atan2(
-                p.lookDirection.y,
-                p.lookDirection.x
-            );
-
-            const barrelDimension = new Vector2(25, 10);
-            this.makeRotatedSquare(
-                center,
-                barrelDimension,
-                angle
-            );
-
-            this.ctx.fillRect(
-                p.position.x - (this.healthBarWidth / 2),
-                p.position.y + hitboxSize / 2 + 20,
-                this.healthBarWidth * this.healthRatio,
-                this.healthBarLength
-            );
-
-            this.ctx.fillStyle = "green";
-
-            if (p.health <= 0) continue;
-            this.healthRatio = p.health / 100;
-            this.ctx.fillRect(
-                p.position.x - (this.healthBarWidth / 2),
-                p.position.y + hitboxSize / 2 + 20,
-                this.healthBarWidth * this.healthRatio,
-                this.healthBarLength
-            );
-            this.ctx.fillStyle = "red";
-            this.ctx.fillRect(
-                        p.position.x - (this.healthBarWidth / 2) + this.healthBarWidth * this.healthRatio,
-                        p.position.y + hitboxSize / 2 + 20,
-                        this.healthBarWidth * (1 - this.healthRatio),
-                        this.healthBarLength
-                    );
-        }
+            this.ctx.fill();
+        });
     }
 
-    makeRotatedSquare(position, dimension, bearing) {
+    drawGlowRectangle(x, y, width, height, color, blur) {
+        this.withContext(() => {
+            this.ctx.globalCompositeOperation = "lighter";
+            this.ctx.shadowColor = color;
+            this.ctx.shadowBlur = blur;
+            this.ctx.fillStyle = color;
+            this.ctx.fillRect(x, y, width, height);
+        });
+    }
+
+    drawOutlinedRectangle(
+        x, y, width, height,
+        fillColor, outlineColor, lineWidth, blur
+    ) {
+        this.withContext(() => {
+            this.ctx.fillStyle = fillColor;
+            this.ctx.fillRect(x, y, width, height);
+
+            this.ctx.strokeStyle = outlineColor;
+            this.ctx.lineWidth = lineWidth;
+            this.ctx.shadowColor = outlineColor;
+            this.ctx.shadowBlur = blur;
+            this.ctx.strokeRect(x, y, width, height);
+        });
+    }
+
+    makeRotatedSquare(position, dimension, bearing, color) {
+        this.withContext(() => {
+            this.ctx.translate(position.x, position.y);
+            this.ctx.rotate(bearing);
+
+            this.ctx.shadowColor = color;
+            this.ctx.shadowBlur = 14;
+            this.ctx.fillStyle = color;
+
+            this.ctx.fillRect(
+                0,
+                -dimension.y / 2,
+                dimension.x,
+                dimension.y
+            );
+
+            this.ctx.shadowBlur = 0;
+            this.ctx.fillStyle = this.colors.playerGlow;
+
+            this.ctx.fillRect(
+                2,
+                -dimension.y / 2 + 2,
+                dimension.x - 4,
+                dimension.y - 4
+            );
+        });
+    }
+
+    withContext(drawFunction) {
         this.ctx.save();
-
-        this.ctx.translate(position.x, position.y);
-        this.ctx.rotate(bearing);
-
-        this.ctx.fillStyle = "black";
-
-        // start slightly inside player
-        this.ctx.fillRect(
-            0,
-            -dimension.y / 2,
-            dimension.x,
-            dimension.y
-        );
-
+        drawFunction();
         this.ctx.restore();
     }
-
 }
-

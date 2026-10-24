@@ -62,54 +62,40 @@ public class Player {
 
 
     public void move_Acceleration(double deltaTime){
-
-        double acceleration = playerStats.getAcceleration();
-
-        //accelerate slower when shooting
-        if (inputsHeld[4]) acceleration *= 0.55;
-
         if (!(inputsHeld[0] || inputsHeld[1] || inputsHeld[2] || inputsHeld[3])){
-            //decelerate faster when no WASD inputs
-            acceleration *= playerStats.getFrictionMultiplier();
             velocity.x = moveTowards(
                     velocity.x,
                     0,
-                    acceleration * deltaTime
+                    playerStats.getAcceleration() * deltaTime * playerStats.getFrictionMultiplier()
             );
             velocity.y = moveTowards(
                     velocity.y,
                     0,
-                    acceleration * deltaTime
+                    playerStats.getAcceleration() * deltaTime * playerStats.getFrictionMultiplier()
             );
-
-            velocity.clampMagnitudeInPlace(playerStats.getMaxSpeed());
-
-            position.y += velocity.y;
-            position.x += velocity.x;
-
-            int mapWidth = 1750;
-            int mapHeight = 1050;
-            double halfHitbox = (playerStats.getSize()) / 2.0;
-            position.x = Math.clamp(position.x, halfHitbox, mapWidth - halfHitbox);
-            position.y = Math.clamp(position.y, halfHitbox, mapHeight - halfHitbox);
-            return;
         }
+        else{
+            if (inputsHeld[0]) velocity.y -= playerStats.getAcceleration() * deltaTime;
+            if (inputsHeld[1]) velocity.x -= playerStats.getAcceleration() * deltaTime;
+            if (inputsHeld[2]) velocity.y += playerStats.getAcceleration() * deltaTime;
+            if (inputsHeld[3]) velocity.x += playerStats.getAcceleration() * deltaTime;
 
-        if (inputsHeld[0]) velocity.y -= acceleration * deltaTime;
-        if (inputsHeld[1]) velocity.x -= acceleration * deltaTime;
-        if (inputsHeld[2]) velocity.y += acceleration * deltaTime;
-        if (inputsHeld[3]) velocity.x += acceleration * deltaTime;
-
-        velocity.clampMagnitudeInPlace(playerStats.getMaxSpeed());
+        }
+        velocity.clampMagnitudeInPlace(playerStats.getMaxSpeed()); //For some reason allows silent acceleration build up when 2 inputs cancel
+        velocity.x = Math.clamp(velocity.x,-playerStats.getMaxSpeed() * 2,playerStats.getMaxSpeed() * 2);
+        velocity.y = Math.clamp(velocity.y,-playerStats.getMaxSpeed() * 2,playerStats.getMaxSpeed() * 2);
 
         position.y += velocity.y;
         position.x += velocity.x;
 
         int mapWidth = 1750;
         int mapHeight = 1050;
-        double halfHitbox = (playerStats.getSize() + 2) / 2.0;
-        position.x = Math.clamp(position.x, halfHitbox, mapWidth - halfHitbox);
-        position.y = Math.clamp(position.y, halfHitbox, mapHeight - halfHitbox);
+        double clampedX = Math.clamp(position.x,0,mapWidth - playerStats.getSize());
+        double clampedY = Math.clamp(position.y,0,mapHeight - playerStats.getSize());
+        if (clampedX != position.x) velocity.x = -velocity.x * 1.5;
+        if (clampedY != position.y) velocity.y = -velocity.y * 1.5;
+        position.x  =  clampedX;
+        position.y  = clampedY;
     }
 
     private double moveTowards(double value, double target, double step) {

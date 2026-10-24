@@ -8,8 +8,8 @@ import java.util.List;
 
 public class BulletStats {
 
-    private final static int DEFAULT_SPEED = 560;
-    private final static int DEFAULT_SIZE = 16;
+    private final static int DEFAULT_SPEED = 520;
+    private final static int DEFAULT_SIZE = 18;
     private final static int DEFAULT_DAMAGE = 10;
 
     private int speed;

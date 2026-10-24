@@ -1,22 +1,18 @@
 package karol.multiplayertest.StatRegistry;
 
-import karol.multiplayertest.Modifiers.PlayerStatModifier;
+import karol.multiplayertest.Modifiers.*;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
 
 public class PlayerStatFactory {
-
-    private static final Map<String, BiConsumer<PlayerStatModifier, Double>> statMap = new HashMap<>();
+    private static final Map<String, BiConsumer<PlayerStatModifier, Double>> statMap;
 
     static {
-        statMap.put("Health", PlayerStatModifier::multiplyHealth);
-        statMap.put("Acceleration", PlayerStatModifier::multiplyAcceleration);
-        statMap.put("MaxSpeed", PlayerStatModifier::multiplyMaxSpeed);
-        statMap.put("Size", PlayerStatModifier::multiplySize);
-        statMap.put("ShootCooldown", PlayerStatModifier::multiplyShootCooldown);
-        statMap.put("DamageCooldown", PlayerStatModifier::multiplyDamageCooldown);
+        statMap = new HashMap<>();
+
+        statMap.put("Health", (PlayerStatModifier, value) -> PlayerStatModifier.addHealth(value.intValue()));
     }
 
     public static PlayerStatModifier createPlayerStatModifier(String statName, Double value) {
