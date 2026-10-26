@@ -63,10 +63,6 @@ public class Lobby {
         playerHandler.removePlayer(playerID);
     }
 
-    public void disconnectSession(WebSocketSession session){
-        //playerHandler.removeSession(session);
-    }
-
     public void setLobbyOwner(String playerID){
         lobbyOwner = playerID;
     }

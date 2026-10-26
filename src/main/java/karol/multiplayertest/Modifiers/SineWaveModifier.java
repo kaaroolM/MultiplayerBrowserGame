@@ -21,21 +21,12 @@ public class SineWaveModifier implements BulletModifier {
     }
 
     public void onUpdate(Bullet bullet, double deltaTime) {
-
-
         Vector2 perpendicular = bullet.getDirection().rotatedClockwise90();
         double offset = Math.sin(bullet.getAge() * frequency) * magnitude;
-//        bullet.setPosition(
-//                bullet.getPosition().translated(perpendicular.normalise().multiplyInPlace(offset * 500))
-//        );
-
 
         Vector2 sineMovement = perpendicular.multiplyInPlace(offset);
         bullet.getPosition().x += sineMovement.x ;
         bullet.getPosition().y += sineMovement.y ;
-
-
-
     }
 
     @Override

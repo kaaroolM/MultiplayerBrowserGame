@@ -37,7 +37,6 @@ public class LobbyController {
         if (!lobby.getLobbyOwner().equals(ownerID)) return "Not lobby owner";
 
         for (String playerID : lobby.getPlayerIDs()) {
-
             WebSocketSession lobbySession = lobby.getPlayerHandler().getSession(playerID);
             //Make all sessions join the game
             Message<String> message = new Message<>(MessageType.GAMESTART, code);

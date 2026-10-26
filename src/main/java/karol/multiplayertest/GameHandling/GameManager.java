@@ -90,7 +90,6 @@ public class GameManager {
         //Send messages
         for (String playerID : lobby.getPlayerIDs()){
             WebSocketSession session = lobby.getPlayerHandler().getSession(playerID);
-            if (!session.isOpen()) continue;
             String json = objectMapper.writeValueAsString(
                     new Message<GameState>(MessageType.GAMESTATE, gameState)
             );
@@ -103,7 +102,7 @@ public class GameManager {
         for (String playerID : lobby.getPlayerIDs()){
 
             WebSocketSession session = lobby.getPlayerHandler().getSession(playerID);
-            //if (!session.isOpen()) continue;
+
             String json = objectMapper.writeValueAsString(
                     new Message<>(MessageType.UPGRADE_SELECTION,
                             roundManager.getPlayerUpgrades(playerID))
@@ -112,6 +111,8 @@ public class GameManager {
             //There might be potential that old sessions for lobby aren't up to date with new sessions
             //There is bug where a session says its closed but its open??
             //Possible race condition where new session hasn't been assigned yet
+
+            //Solution: check if open, and keep retrying until its open until like 3 seconds pass.
             session.sendMessage(new TextMessage(json));
         }
     }

@@ -45,9 +45,9 @@ public class LobbyWebSocketHandler extends TextWebSocketHandler {
                 session.getId() + " joined lobby " + lobbyCode + "|  Current lobby size: " + lobby.getLobbySize()
         );
 
-        String id = "XXXX";
+        //Create new player if session doesn't exist
+        String id;
         if ( !lobby.getPlayerHandler().sessionExists(session)){
-
             id = PlayerHandler.generatePlayerID();
 
             lobbyManager.joinLobby(id, session , lobbyCode);
