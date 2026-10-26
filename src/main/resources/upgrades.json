@@ -56,6 +56,11 @@
         "type": "BULLET_MOVEMENT",
         "movement": "Chaotic",
         "time_period": 1
+      },
+      {
+        "type": "BULLET_STAT",
+        "stat": "Lifetime",
+        "value": 1.2
       }
     ]
   },

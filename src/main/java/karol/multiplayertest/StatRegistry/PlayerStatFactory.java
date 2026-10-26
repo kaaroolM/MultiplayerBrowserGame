@@ -12,15 +12,15 @@ public class PlayerStatFactory {
     static {
         statMap = new HashMap<>();
 
-        statMap.put("Health", PlayerStatModifier::multiplyHealth);
-        statMap.put("Acceleration", PlayerStatModifier::multiplyAcceleration);
-        statMap.put("MaxSpeed", PlayerStatModifier::multiplyMaxSpeed);
-        statMap.put("FireRate", PlayerStatModifier::multiplyFireRate);
+        statMap.put("health", PlayerStatModifier::multiplyHealth);
+        statMap.put("acceleration", PlayerStatModifier::multiplyAcceleration);
+        statMap.put("maxspeed", PlayerStatModifier::multiplyMaxSpeed);
+        statMap.put("firerate", PlayerStatModifier::multiplyFireRate);
     }
 
     public static PlayerStatModifier createPlayerStatModifier(String statName, Double value) {
         PlayerStatModifier modifier = new PlayerStatModifier();
-        statMap.get(statName).accept(modifier, value);
+        statMap.get(statName.toLowerCase()).accept(modifier, value);
         return modifier;
     }
 }

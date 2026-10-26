@@ -13,15 +13,15 @@ public class BulletStatFactory {
     static {
         statMap = new HashMap<>();
 
-        statMap.put("Damage", BulletStatModifier::multiplyDamage);
-        statMap.put("Speed", BulletStatModifier::multiplySpeed);
-        statMap.put("Size", BulletStatModifier::multiplySize);
-        statMap.put("Lifetime", BulletStatModifier::multiplyLifetime);
+        statMap.put("damage", BulletStatModifier::multiplyDamage);
+        statMap.put("speed", BulletStatModifier::multiplySpeed);
+        statMap.put("size", BulletStatModifier::multiplySize);
+        statMap.put("lifetime", BulletStatModifier::multiplyLifetime);
     }
 
     public static BulletStatModifier createBulletStatModifier(String statName, Double value) {
         BulletStatModifier modifier = new BulletStatModifier();
-        statMap.get(statName).accept(modifier, value);
+        statMap.get(statName.toLowerCase()).accept(modifier, value);
         return modifier;
     }
 }

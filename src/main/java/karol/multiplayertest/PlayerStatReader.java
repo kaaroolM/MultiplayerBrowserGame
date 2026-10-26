@@ -1,6 +1,5 @@
 package karol.multiplayertest;
 
-import karol.multiplayertest.StatRegistry.PlayerStatRegistry;
 import tools.jackson.databind.JsonNode;
 
 public final class PlayerStatReader implements ModifierReader{
