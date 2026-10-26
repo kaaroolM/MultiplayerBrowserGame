@@ -1,10 +1,7 @@
 import { Vector2 } from "./vector2.js";
 export class Player {
-    #dmgCooldown = 0.05;
-    #dmgTimer = 0.05;
-    #canDamage = true;
-    #colour = "green";
-    #colourDefault = "green";
+    #colour = "#FFFFFF"
+    #colourDefault = "#FFFFFF";
 
     constructor(playerID, position) {
         this.playerID = playerID;
@@ -15,12 +12,7 @@ export class Player {
     }
 
     getColour(){
-        return this.colour;
-    }
-
-    setColour(colour){
-        this.colour = colour;
-        this.colourDefault = colour;
+        return this.#colour;
     }
 
     getPlayerID(){
@@ -33,6 +25,7 @@ export class Player {
     }
 
     setHealth(health){
+        if (this.health !== 100 && this.health < health) this.#damageFlash();
         this.health = health;
     }
 
@@ -45,8 +38,8 @@ export class Player {
     }
 
     #damageFlash(){
-        this.colour = "red";
-        setTimeout(() => {this.colour = this.colourDefault}, 60);
+        this.#colour = "#ff0000";
+        setTimeout(() => {this.#colour = this.#colourDefault}, 60);
     }
 
 }

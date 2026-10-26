@@ -1,4 +1,4 @@
-import { Bullet } from "./bullet.js";
+
 import { Vector2 } from "./vector2.js";
 import { Player } from "./player.js";
 import { Message } from "./message.js";

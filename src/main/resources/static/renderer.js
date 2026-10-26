@@ -1,4 +1,4 @@
-
+import { Player } from "./player.js";
 import { Vector2 } from "./vector2.js";
 
 export class Renderer {
@@ -10,17 +10,15 @@ export class Renderer {
 
         this.healthBarWidth = 43;
         this.healthBarLength = 6;
-        this.healthRatio = 1;
 
         this.colors = {
             background: "#080B1A",
             grid: "#151C35",
-            player: "#00F5FF",
-            enemy: "#FF2BD6",
+            playerOwned: "#00F5FF",
+            enemyOwned: "#FF2BD6",
             health: "#39FF88",
-            damage: "#FF3864",
-            core: "#FFFFFF",
-            playerGlow: "#FFFFFF"
+            damage: "#ff3939",
+            innerGlow: "#FFFFFF",
         };
     }
 
@@ -30,8 +28,8 @@ export class Renderer {
 
         for (const bullet of gameState.bullets) {
             const color = bullet.owner === this.playerID
-                ? this.colors.player
-                : this.colors.enemy;
+                ? this.colors.playerOwned
+                : this.colors.enemyOwned;
 
             this.drawNeonBullet(bullet, color);
         }
@@ -75,11 +73,8 @@ export class Renderer {
         for (const player of players.values()) {
             if (player.health <= 0) continue;
 
-            const color = player.id === this.playerID
-                ? this.colors.player
-                : this.colors.enemy;
-            this.drawNeonBarrel(player, this.colors.playerGlow);
-            this.drawNeonPlayer(player, this.colors.playerGlow);
+            this.drawNeonBarrel(player, player.getColour());
+            this.drawNeonPlayer(player, player.getColour());
             this.drawHealthBar(player);
         }
     }
@@ -97,7 +92,7 @@ export class Renderer {
         this.drawSolidCircle(
             bullet.position,
             Math.max(1, radius * 0.4),
-            this.colors.core
+            this.colors.innerGlow
         );
     }
 
@@ -113,7 +108,7 @@ export class Renderer {
 
         this.drawOutlinedRectangle(
             x, y, size, size,
-            this.colors.playerGlow, color, 2, 5
+            color, color, 2, 5
         );
     }
 
@@ -240,7 +235,7 @@ export class Renderer {
             );
 
             this.ctx.shadowBlur = 0;
-            this.ctx.fillStyle = this.colors.playerGlow;
+            this.ctx.fillStyle = color
 
             this.ctx.fillRect(
                 2,
