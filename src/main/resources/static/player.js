@@ -25,7 +25,7 @@ export class Player {
     }
 
     setHealth(health){
-        if (this.health !== 100 && this.health < health) this.#damageFlash();
+        if (this.health > health) this.#damageFlash();
         this.health = health;
     }
 
