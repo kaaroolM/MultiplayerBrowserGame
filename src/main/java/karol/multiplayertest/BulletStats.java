@@ -11,14 +11,16 @@ public class BulletStats {
     private final static int DEFAULT_SPEED = 520;
     private final static int DEFAULT_SIZE = 18;
     private final static int DEFAULT_DAMAGE = 10;
+    private final static double DEFAULT_LIFETIME = 6.5;
 
     private int speed;
     private int size;
     private int damage;
+    private double lifetime;
     private List<BulletModifier> modifiers;
 
     public BulletStats() {
-        this(DEFAULT_SPEED, DEFAULT_SIZE, DEFAULT_DAMAGE, new ArrayList<>());
+        this(DEFAULT_SPEED, DEFAULT_SIZE, DEFAULT_DAMAGE, DEFAULT_LIFETIME, new ArrayList<>());
     }
 
     public BulletStats(List<BulletModifier> modifiers) {
@@ -26,10 +28,11 @@ public class BulletStats {
         this.modifiers = modifiers;
     }
 
-    public BulletStats(int speed, int size, int damage, List<BulletModifier> modifiers) {
+    public BulletStats(int speed, int size, int damage, double lifetime, List<BulletModifier> modifiers) {
         this.speed = speed;
         this.size = size;
         this.damage = damage;
+        this.lifetime = lifetime;
         this.modifiers = new ArrayList<>(modifiers);
     }
 
@@ -39,7 +42,7 @@ public class BulletStats {
             modifierCopies.add(modifier.copy());
         }
 
-        return new BulletStats(speed, size, damage, modifierCopies);
+        return new BulletStats(speed, size, damage, lifetime, modifierCopies);
     }
 
     public void setToDefault(){
@@ -70,6 +73,14 @@ public class BulletStats {
 
     public void setDamage(int damage) {
         this.damage = damage;
+    }
+
+    public double getLifetime() {
+        return lifetime;
+    }
+
+    public void setLifetime(double lifetime) {
+        this.lifetime = lifetime;
     }
 
     public List<BulletModifier> getModifiers() {

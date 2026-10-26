@@ -14,6 +14,7 @@ public class Bullet {
     private Vector2 direction;
     private double age = 0;
     private BulletStats bulletStats;
+    private boolean active = false;
 
     public Bullet(Vector2 position, Vector2 direction, BulletStats bulletStats, String playerID){
         this.position = position;
@@ -23,6 +24,8 @@ public class Bullet {
 
     }
     public void onSpawn(){
+        active = true;
+        age = 0;
         bulletStats.setToDefault();
         for (BulletModifier modifier : bulletStats.getModifiers()){
             modifier.onSpawn(this);
@@ -34,6 +37,7 @@ public class Bullet {
         for (BulletModifier modifier : bulletStats.getModifiers()){
             modifier.onUpdate(this, deltaTime);
         }
+        if (age >= bulletStats.getLifetime()) active = false;
 
         position.x += direction.normalise().x * bulletStats.getSpeed() * deltaTime;
         position.y += direction.normalise().y * bulletStats.getSpeed() * deltaTime;
@@ -81,5 +85,10 @@ public class Bullet {
     @JsonIgnore
     public double getAge(){
         return age;
+    }
+
+    @JsonIgnore
+    public boolean isActive(){
+        return active;
     }
 }

@@ -16,6 +16,7 @@ public class BulletStatFactory {
         statMap.put("Damage", BulletStatModifier::multiplyDamage);
         statMap.put("Speed", BulletStatModifier::multiplySpeed);
         statMap.put("Size", BulletStatModifier::multiplySize);
+        statMap.put("Lifetime", BulletStatModifier::multiplyLifetime);
     }
 
     public static BulletStatModifier createBulletStatModifier(String statName, Double value) {

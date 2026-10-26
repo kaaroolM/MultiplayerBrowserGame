@@ -67,6 +67,7 @@ public class GameManager {
         //Move bullets
         for (int i = 0; i < bulletPool.getActiveBullets().size(); i++){
             Bullet bullet = bulletPool.getActiveBullets().get(i);
+            if (!bullet.isActive()) bulletPool.deactivateBullet(bullet);
             bullet.move(deltaTime);
             if (bullet.getPosition().x > MAP_WIDTH || bullet.getPosition().y > MAP_HEIGHT) bulletPool.deactivateBullet(bullet);
 
