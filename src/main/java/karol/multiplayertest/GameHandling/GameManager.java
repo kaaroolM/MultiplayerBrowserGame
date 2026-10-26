@@ -19,6 +19,10 @@ import java.util.concurrent.TimeUnit;
 
 public class GameManager {
 
+    //Different lobbies won't change map dimensions for now
+    public final static int MAP_WIDTH = 1750;
+    public final static int MAP_HEIGHT = 1050;
+
     private final PlayerHandler playerHandler;
     private GameRoundManager roundManager;
 
@@ -64,7 +68,7 @@ public class GameManager {
         for (int i = 0; i < bulletPool.getActiveBullets().size(); i++){
             Bullet bullet = bulletPool.getActiveBullets().get(i);
             bullet.move(deltaTime);
-            if (bullet.getPosition().x > 1750 || bullet.getPosition().y > 1050) bulletPool.deactivateBullet(bullet);
+            if (bullet.getPosition().x > MAP_WIDTH || bullet.getPosition().y > MAP_HEIGHT) bulletPool.deactivateBullet(bullet);
 
             //check collisions between bullets and players
             for (int k = 0; k < players.size(); k++){
