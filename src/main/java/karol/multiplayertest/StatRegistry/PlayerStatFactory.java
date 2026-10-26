@@ -12,7 +12,10 @@ public class PlayerStatFactory {
     static {
         statMap = new HashMap<>();
 
-        statMap.put("Health", (PlayerStatModifier, value) -> PlayerStatModifier.addHealth(value.intValue()));
+        statMap.put("Health", PlayerStatModifier::multiplyHealth);
+        statMap.put("Acceleration", PlayerStatModifier::multiplyAcceleration);
+        statMap.put("MaxSpeed", PlayerStatModifier::multiplyMaxSpeed);
+        statMap.put("FireRate", PlayerStatModifier::multiplyFireRate);
     }
 
     public static PlayerStatModifier createPlayerStatModifier(String statName, Double value) {

@@ -7,11 +7,11 @@ import org.jspecify.annotations.NonNull;
 
 public class PlayerStatModifier implements PlayerModifier{
 
-        // Stores values to be added to PlayerStats
-        private double health;
-        private double acceleration;
-        private double maxSpeed;
-        private double fireRate;
+        // Multipliers applied to PlayerStats
+        private double health = 1;
+        private double acceleration = 1;
+        private double maxSpeed = 1;
+        private double fireRate = 1;
 
         public PlayerStatModifier() {}
 
@@ -23,29 +23,31 @@ public class PlayerStatModifier implements PlayerModifier{
             this.fireRate = fireRate;
         }
 
-        public void addHealth(double value) {
-            health += value;
+        public void multiplyHealth(double value) {
+            health *= value;
         }
 
-        public void addAcceleration(double value) {
-            acceleration += value;
+        public void multiplyAcceleration(double value) {
+            acceleration *= value;
         }
 
-        public void addMaxSpeed(double value) {
-            maxSpeed += value;
+        public void multiplyMaxSpeed(double value) {
+            maxSpeed *= value;
         }
 
-        public void addFireRate(double value) {
-            fireRate += value;
+        public void multiplyFireRate(double value) {
+            fireRate *= value;
         }
 
         @Override
         public void onSpawn(@NonNull Player player) {
             PlayerStats stats = player.getPlayerStats();
 
-            stats.setHealth((int) (stats.getHealth() + health));
-            stats.setAcceleration(stats.getAcceleration() + acceleration);
-            stats.setMaxSpeed(stats.getMaxSpeed() + maxSpeed);
+            stats.setHealth((int) (stats.getHealth() * health));
+            stats.setMaxHealth(stats.getMaxHealth() * health);
+            stats.setAcceleration(stats.getAcceleration() * acceleration);
+            stats.setMaxSpeed(stats.getMaxSpeed() * maxSpeed);
+            stats.setShootCooldown(stats.getShootCooldown() / fireRate);
 
         }
 
