@@ -2,6 +2,7 @@ package karol.multiplayertest;
 
 import karol.multiplayertest.StatRegistry.BulletMovementFactory;
 import karol.multiplayertest.StatRegistry.BulletStatFactory;
+import karol.multiplayertest.StatRegistry.PlayerStatFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
@@ -22,7 +23,6 @@ public class UpgradeDataReader implements CommandLineRunner {
     public void run(String... args) throws Exception {
         readUpgradeData(DEFAULT_UPGRADE_DATA_PATH);
     }
-
 
     public void readUpgradeData(String resourcePath) throws IOException {
         ClassLoader classLoader = UpgradeDataReader.class.getClassLoader();
@@ -58,8 +58,6 @@ public class UpgradeDataReader implements CommandLineRunner {
                 }
                 UpgradeRegistry.registerUpgrade(upgradeId, upgrade);
             }
-
-            return;
         }
     }
 
@@ -67,18 +65,16 @@ public class UpgradeDataReader implements CommandLineRunner {
         String type = modifierNode.get("type").asString();
 
         //Switch case for now
+        //This switch case can later be replaced by ANOTHER hashmap >:)
         switch (type) {
-//            case "PLAYER_STAT" -> PlayerStatRegistry.modifyPlayerStat(
-//                    upgrade,
-//                    modifierNode.get("stat").asString(),
-//                    modifierNode.get("value").asDouble()
-//            );
+            case "PLAYER_STAT" -> upgrade.addPlayerModifier(PlayerStatFactory.createPlayerStatModifier(
+                    modifierNode.get("stat").asString(),
+                    modifierNode.get("value").asDouble()
+            ));
             case "BULLET_STAT" -> upgrade.addBulletModifier(BulletStatFactory.createBulletStatModifier(
                     modifierNode.get("stat").asString(),
                     modifierNode.get("value").asDouble()
             ));
-            case "BULLET_EFFECT" -> {
-            }
             case "BULLET_MOVEMENT" -> {
                 upgrade.addBulletModifier(BulletMovementFactory.createBulletMovementModifier(
                         modifierNode.get("movement").asString(),

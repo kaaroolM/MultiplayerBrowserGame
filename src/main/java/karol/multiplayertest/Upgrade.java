@@ -2,6 +2,7 @@ package karol.multiplayertest;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import karol.multiplayertest.Modifiers.BulletModifier;
+import karol.multiplayertest.Modifiers.PlayerModifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,8 +11,9 @@ public class Upgrade {
 
     private String name;
     private String description;
+
     private List<BulletModifier> bulletModifiers = new ArrayList<>();
-    //private List<PlayerModifier> playerStats;
+    private List<PlayerModifier> playerModifiers = new ArrayList<>();
 
     public void setName(String name){
         this.name = name;
@@ -25,6 +27,8 @@ public class Upgrade {
         bulletModifiers.add(bulletModifier);
     }
 
+    public void addPlayerModifier(PlayerModifier playerModifier){ playerModifiers.add(playerModifier); }
+
     public String getName(){
         return name;
     }
@@ -36,6 +40,9 @@ public class Upgrade {
     public List<BulletModifier> getBulletModifiers(){
         return bulletModifiers;
     }
+
+    @JsonIgnore
+    public List<PlayerModifier> getPlayerModifiers(){ return playerModifiers; }
 
     public List<BulletModifier> copyBulletModifiers(){
         List<BulletModifier> modifiers = new ArrayList<>();
