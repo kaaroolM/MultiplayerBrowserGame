@@ -26,6 +26,9 @@ export class Renderer {
         this.drawBackground();
         this.drawGrid();
 
+        this.drawAimHelper(players);
+        this.drawPlayers(players);
+
         for (const bullet of gameState.bullets) {
             const color = bullet.owner === this.playerID
                 ? this.colors.playerOwned
@@ -34,7 +37,7 @@ export class Renderer {
             this.drawNeonBullet(bullet, color);
         }
 
-        this.drawPlayers(players);
+
     }
 
     drawBackground() {
@@ -69,11 +72,19 @@ export class Renderer {
         });
     }
 
+    drawAimHelper(players){
+        for (const player of players.values()) {
+            if (player.health <= 0) continue;
+            if (player.playerID == this.playerID){
+                this.drawNeonBarrel(player, "#1E284A", 2400, .6);
+            }
+        }
+    }
     drawPlayers(players) {
         for (const player of players.values()) {
             if (player.health <= 0) continue;
+            this.drawNeonBarrel(player, player.getColour(), 25, 10);
 
-            this.drawNeonBarrel(player, player.getColour());
             this.drawNeonPlayer(player, player.getColour());
             this.drawHealthBar(player);
         }
@@ -112,7 +123,7 @@ export class Renderer {
         );
     }
 
-    drawNeonBarrel(player, color) {
+    drawNeonBarrel(player, color, width, height) {
         const angle = Math.atan2(
             player.lookDirection.y,
             player.lookDirection.x
@@ -120,7 +131,7 @@ export class Renderer {
 
         this.makeRotatedSquare(
             player.position,
-            new Vector2(25, 10),
+            new Vector2(width, height),
             angle,
             color
         );

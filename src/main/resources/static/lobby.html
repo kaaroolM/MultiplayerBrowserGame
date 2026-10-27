@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Game Lobby</title>
 
+
     <style>
         * {
             box-sizing: border-box;
@@ -14,8 +15,8 @@
             margin: 0;
             min-height: 100vh;
             font-family: Arial, sans-serif;
-            background: #eef8fc;
-            color: #234052;
+            background: #040610;
+            color: #e4faff;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -24,10 +25,12 @@
         .lobby {
             width: min(90%, 600px);
             min-height: 500px;
-            background: #f9fdff;
-            border: 1px solid #d5eaf3;
+            background: #0b1020;
+            border: 1px solid #163e58;
             border-radius: 18px;
-            box-shadow: 0 10px 30px rgba(70, 130, 160, 0.10);
+            box-shadow:
+                0 0 15px rgba(0, 200, 255, 0.08),
+                0 0 40px rgba(0, 200, 255, 0.04);
             padding: 35px;
             display: flex;
             flex-direction: column;
@@ -42,7 +45,7 @@
         .code-label {
             display: block;
             font-size: 14px;
-            color: #7191a1;
+            color: #62758c;
             margin-bottom: 8px;
             text-transform: uppercase;
             letter-spacing: 1.5px;
@@ -52,7 +55,8 @@
             font-size: 38px;
             font-weight: bold;
             letter-spacing: 8px;
-            color: #397b9c;
+            color: #65eaff;
+            text-shadow: 0 0 12px rgba(0, 220, 255, 0.3);
         }
 
         .players {
@@ -63,11 +67,11 @@
             align-items: center;
             font-size: 28px;
             font-weight: 600;
-            color: #31596d;
+            color: #c3e5f5;
         }
 
         .players span {
-            color: #4d91b2;
+            color: #00d9ff;
             margin-left: 6px;
         }
 
@@ -75,26 +79,32 @@
             width: 100%;
             max-width: 300px;
             padding: 15px 25px;
-            border: none;
+            border: 1px solid #087d9b;
             border-radius: 10px;
-            background: #72b8d6;
-            color: white;
+            background: #103447;
+            color: #a5f5ff;
             font-size: 17px;
             font-weight: bold;
             cursor: pointer;
-            transition: background 0.15s ease, transform 0.15s ease;
+            transition:
+                background 0.15s ease,
+                transform 0.15s ease,
+                border-color 0.15s ease,
+                box-shadow 0.15s ease;
         }
 
         .ownerOnly {
-            display:none;
+            display: none;
         }
 
         .playerOnly {
-            display:none;
+            display: none;
         }
 
         .start-button:hover {
-            background: #5fa8c8;
+            background: #15516a;
+            border-color: #00e5ff;
+            box-shadow: 0 0 16px rgba(0, 217, 255, 0.22);
             transform: translateY(-1px);
         }
 
@@ -102,34 +112,45 @@
             transform: translateY(0);
         }
 
-        /* HTML: <div class="loader"></div> */
+        /* Loading animation */
         .loader {
-          height: 60px;
-          aspect-ratio: 2;
-          border-bottom: 3px solid #0000;
-          background:
-            linear-gradient(90deg,#31596d 50%,#0000 0)
-            -25% 100%/50% 3px repeat-x border-box;
-          position: relative;
-          animation: l3-0 .75s linear infinite;
-        }
-        .loader:before {
-          content: "";
-          position: absolute;
-          inset: auto 42.5% 0;
-          aspect-ratio: 1;
-          border-radius: 50%;
-          background: #31596d;
-          animation: l3-1 .75s cubic-bezier(0,900,1,900) infinite;
-        }
-        @keyframes l3-0 {
-          to {background-position: -125% 100%}
-        }
-        @keyframes l3-1 {
-          0%,2% {bottom: 0%}
-          98%,to {bottom:.1%}
+            height: 60px;
+            aspect-ratio: 2;
+            border-bottom: 3px solid #0000;
+            background:
+                linear-gradient(90deg, #00d9ff 50%, #0000 0)
+                -25% 100% / 50% 3px repeat-x border-box;
+            position: relative;
+            animation: l3-0 .75s linear infinite;
+            filter: drop-shadow(0 0 5px rgba(0, 217, 255, 0.4));
         }
 
+        .loader:before {
+            content: "";
+            position: absolute;
+            inset: auto 42.5% 0;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #65eaff;
+            box-shadow: 0 0 10px rgba(0, 217, 255, 0.6);
+            animation: l3-1 .75s cubic-bezier(0, 900, 1, 900) infinite;
+        }
+
+        @keyframes l3-0 {
+            to {
+                background-position: -125% 100%;
+            }
+        }
+
+        @keyframes l3-1 {
+            0%, 2% {
+                bottom: 0%;
+            }
+
+            98%, to {
+                bottom: .1%;
+            }
+        }
     </style>
 </head>
 
