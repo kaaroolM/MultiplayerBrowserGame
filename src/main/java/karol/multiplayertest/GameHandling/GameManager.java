@@ -90,6 +90,7 @@ public class GameManager {
         //Send messages
         for (String playerID : lobby.getPlayerIDs()){
             WebSocketSession session = lobby.getPlayerHandler().getSession(playerID);
+            if (!session.isOpen()) continue;
             String json = objectMapper.writeValueAsString(
                     new Message<GameState>(MessageType.GAMESTATE, gameState)
             );
