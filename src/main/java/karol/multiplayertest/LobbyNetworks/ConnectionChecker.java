@@ -11,6 +11,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public final class ConnectionChecker {
 
+    //UNFINISHED ---------------------------------------------
+    
     //(variables are set in milliseconds)
     private static final int maxCheckDuration = 3000;
     private static final int checkRate = 500;

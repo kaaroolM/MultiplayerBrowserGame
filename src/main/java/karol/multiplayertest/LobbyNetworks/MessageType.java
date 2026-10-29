@@ -5,5 +5,6 @@ public enum MessageType {
     GAMESTATE,
     GAMESTART,
     INPUT,
-    UPGRADE_SELECTION;
+    UPGRADE_SELECTION,
+    DISCONNECT;
 }

@@ -2,6 +2,7 @@ package karol.multiplayertest.LobbyNetworks;
 
 import karol.multiplayertest.Player;
 import org.springframework.stereotype.Component;
+import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
@@ -72,7 +73,23 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
                 break;
 
         }
+    }
 
+    @Override
+    public void afterConnectionClosed(WebSocketSession session, CloseStatus closeStatus){
+        String URI =  String.valueOf(session.getUri());
+
+        String lobbyCode = URI.substring(
+                URI.indexOf("code=") + 5,
+                URI.indexOf("&playerID=")
+        );
+        String playerID = URI.substring(
+                URI.indexOf("ID=") + 3
+        );
+
+        Lobby lobby = lobbyManager.getLobbyFromCode(lobbyCode);
+
+        lobby.getPlayerHandler().disconnectPlayer(playerID);
 
     }
 

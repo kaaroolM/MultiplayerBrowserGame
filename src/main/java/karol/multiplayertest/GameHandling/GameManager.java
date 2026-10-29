@@ -43,6 +43,10 @@ public class GameManager {
         this.lobby = lobby;
         bulletPool = new BulletPool();
     }
+
+    /**
+     * @param deltaTime in seconds
+     */
     public void update(double deltaTime) throws IOException {
         if (!isUpdating) return;
 
@@ -138,6 +142,8 @@ public class GameManager {
         roundManager = new GameRoundManager(playerHandler.getPlayerSet(), bulletPool);
         scheduler.scheduleAtFixedRate(() -> {
             try {
+                if (lobby.size() <= 1) scheduler.close();
+                lobby.getPlayerHandler().applyDisconnects();
                 gameLoop(System.nanoTime());
             } catch (Exception e) {
                 e.printStackTrace();

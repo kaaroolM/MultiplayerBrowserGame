@@ -11,9 +11,9 @@ public class PlayerHandler {
     private Map<String, Player> players = new HashMap<>();
 
     //Session is the key for playerID value.
-
     private Map<String, WebSocketSession> playerIDSessionMap = new HashMap<>();
 
+    private Stack<String> toRemove = new Stack<>();
     public void removePlayer(String playerID){
         players.remove(playerID);
         playerIDSessionMap.remove(playerID);
@@ -80,6 +80,20 @@ public class PlayerHandler {
         return  playerID.toString();
     }
 
+    public void disconnectPlayer(String playerID){
+        toRemove.add(playerID);
+    }
+
+    /**
+     * Used by GameManager to avoid ConcurrentModificationException
+     */
+    public void applyDisconnects(){
+        while (!toRemove.isEmpty()){
+            String playerID = toRemove.pop();
+            players.remove(playerID);
+            playerIDSessionMap.remove(playerID);
+        }
+    }
     public void debug(){
 
         //I have a feeling that someone joined with a null value()

@@ -75,4 +75,8 @@ public class Lobby {
         return lobbyOwner;
     }
 
+    public int size(){
+        return playerHandler.getLobbySize();
+    }
+
 }

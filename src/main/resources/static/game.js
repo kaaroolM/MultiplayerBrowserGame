@@ -68,6 +68,8 @@ function processServerMessage(message){
             upgrades.push(upgrade);
         }
         showUpgradeCards(upgrades, socket);
+    }
+    else if (type === "DISCONNECT"){
 
     }
 }
