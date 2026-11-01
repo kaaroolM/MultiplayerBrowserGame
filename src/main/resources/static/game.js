@@ -10,7 +10,7 @@ const lobbyCode = new URLSearchParams(window.location.search).get("code");
 const playerID = new URLSearchParams(window.location.search).get("playerID");
 
 const socket = new WebSocket(
-    "ws://localhost:8080/game?code=" + lobbyCode +"&playerID=" + playerID
+    `ws://${window.location.host}/game?code=${lobbyCode}&playerID=${playerID}`
 );
 
 socket.addEventListener("open", () => {
@@ -70,7 +70,8 @@ function processServerMessage(message){
         showUpgradeCards(upgrades, socket);
     }
     else if (type === "DISCONNECT"){
-
+        let playerID = data;
+        players.delete(playerID);
     }
 }
 

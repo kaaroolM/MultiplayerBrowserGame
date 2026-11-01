@@ -89,6 +89,7 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
 
         Lobby lobby = lobbyManager.getLobbyFromCode(lobbyCode);
 
+        System.out.println("Player " + playerID + " has left the lobby " + lobbyCode);
         lobby.getPlayerHandler().disconnectPlayer(playerID);
 
     }

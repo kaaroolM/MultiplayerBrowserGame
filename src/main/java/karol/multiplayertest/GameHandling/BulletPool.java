@@ -7,10 +7,8 @@ import java.util.Stack;
 
 public class BulletPool {
 
-    private Stack<Bullet> activeBullets;
-    private Stack<Bullet> availableBullets;
-
-    private int bulletSpeed = 1000;
+    private final Stack<Bullet> activeBullets;
+    private final Stack<Bullet> availableBullets;
 
     public BulletPool(){
         availableBullets = new Stack<>();

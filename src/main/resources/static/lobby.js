@@ -1,7 +1,7 @@
 const code = new URLSearchParams(window.location.search).get("code");
 
 const socket = new WebSocket(
-    "ws://localhost:8080/lobby?code=" + code
+    `ws://${window.location.host}/lobby?code=${code}`
 );
 
 socket.addEventListener("open", () => {

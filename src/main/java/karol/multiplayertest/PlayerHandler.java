@@ -1,8 +1,11 @@
 package karol.multiplayertest;
 
+import karol.multiplayertest.LobbyNetworks.Message;
+import karol.multiplayertest.LobbyNetworks.MessageType;
 import org.jspecify.annotations.NonNull;
 import org.springframework.web.socket.WebSocketSession;
 
+import java.io.IOException;
 import java.util.*;
 
 public class PlayerHandler {
@@ -87,23 +90,19 @@ public class PlayerHandler {
     /**
      * Used by GameManager to avoid ConcurrentModificationException
      */
-    public void applyDisconnects(){
+    public void applyDisconnects() throws IOException {
+
         while (!toRemove.isEmpty()){
             String playerID = toRemove.pop();
             players.remove(playerID);
             playerIDSessionMap.remove(playerID);
-        }
-    }
-    public void debug(){
-
-        //I have a feeling that someone joined with a null value()
-        for (Map.Entry<String , WebSocketSession> gyatt : playerIDSessionMap.entrySet()){
-            if (gyatt.getValue() == null){
-                System.out.println("ERROR!!! null value for playerID: " + gyatt.getKey());
-                return;
+            for (WebSocketSession session : playerIDSessionMap.values() ){
+                if (!session.isOpen()) continue;
+                session.sendMessage(
+                        MessageHelper.convertToTextMessage(new Message<String>(MessageType.DISCONNECT, playerID))
+                );
             }
-
-            System.out.println("||DEBUG||   playerID: " + gyatt.getKey() + ", Session: " + gyatt.getValue().getId());
         }
     }
+
 }
