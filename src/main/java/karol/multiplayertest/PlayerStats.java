@@ -21,7 +21,7 @@ public class PlayerStats {
     private List<Upgrade> upgrades = new ArrayList<>();
 
     public PlayerStats() {
-        this(1000, 3500, 2.4, 25, 100, 100, 0.2, 0.07);
+        this(800, 3500, 2.4, 25, 100, 100, 0.2, 0.07);
     }
 
     public PlayerStats(

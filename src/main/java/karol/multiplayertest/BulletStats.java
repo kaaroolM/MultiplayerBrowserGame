@@ -9,7 +9,7 @@ import java.util.List;
 public class BulletStats {
 
     private final static int DEFAULT_SPEED = 520;
-    private final static int MAX_SPEED = 1200;
+    private final static int MAX_SPEED = 1000;
     private final static int DEFAULT_SIZE = 18;
     private final static int DEFAULT_DAMAGE = 10;
     private final static double DEFAULT_LIFETIME = 6.5;
