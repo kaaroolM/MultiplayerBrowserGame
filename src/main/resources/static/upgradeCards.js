@@ -22,7 +22,7 @@ export function showUpgradeCards(upgrades, socket) {
         title.textContent = upgrade.name;
 
         const description = document.createElement("p");
-        description.textContent = upgrade.description;
+        description.innerHTML = highlightNumbers(upgrade.description);
 
         card.append(icon, title, description);
 
@@ -48,4 +48,8 @@ export function showUpgradeCards(upgrades, socket) {
 export function closeUpgradeCards() {
     overlay.replaceChildren();
     overlay.style.display = "none";
+}
+function highlightNumbers(text) {
+  // Matches integers, decimals, and optional % sign
+  return text.replace(/(\d+\.?\d*%?)/g, '<span style="color: red;">$1</span>');
 }
