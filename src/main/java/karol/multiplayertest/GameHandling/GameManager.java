@@ -131,7 +131,7 @@ public class GameManager {
         update(deltaTime / 1_000_000);
     }
 
-    private static final int FPS = 30;
+    private static final int FPS = 75;
     public void startGame(){
 
         //run the game at 60fps in server
