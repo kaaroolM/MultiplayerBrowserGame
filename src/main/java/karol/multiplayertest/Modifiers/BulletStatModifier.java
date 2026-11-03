@@ -2,7 +2,6 @@ package karol.multiplayertest.Modifiers;
 
 import karol.multiplayertest.BulletStats;
 import karol.multiplayertest.GameHandling.Bullet;
-import karol.multiplayertest.Player;
 
 public class BulletStatModifier implements BulletModifier {
 
@@ -43,14 +42,6 @@ public class BulletStatModifier implements BulletModifier {
         bulletStats.setDamage((int) (bulletStats.getDamage() * damage));
         bulletStats.setSize((int) (bulletStats.getSize() * size));
         bulletStats.setSpeed((int) (bulletStats.getSpeed() * speed));
-    }
-
-    @Override
-    public void onUpdate(Bullet bullet, double deltaTime) {
-    }
-
-    @Override
-    public void onHit(Bullet bullet, Player target) {
     }
 
     @Override

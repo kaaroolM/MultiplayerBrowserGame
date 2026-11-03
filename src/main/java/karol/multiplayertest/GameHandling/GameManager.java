@@ -131,15 +131,12 @@ public class GameManager {
         update(deltaTime / 1_000_000);
     }
 
-    public PlayerHandler getPlayerHandler(){
-        return playerHandler;
-    }
-
+    private static final int FPS = 30;
     public void startGame(){
 
         //run the game at 60fps in server
         System.out.println("GAME STARTED");
-        roundManager = new GameRoundManager(playerHandler.getPlayerSet(), bulletPool);
+        roundManager = new GameRoundManager(playerHandler, bulletPool);
         scheduler.scheduleAtFixedRate(() -> {
             try {
                 if (lobby.size() <= 1) scheduler.close();
@@ -148,7 +145,7 @@ public class GameManager {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-        },0,1_000_000_000 / 60, TimeUnit.NANOSECONDS);
+        },0,1_000_000_000 / FPS, TimeUnit.NANOSECONDS);
     }
 
     public void selectUpgrade(String playerID, int index){

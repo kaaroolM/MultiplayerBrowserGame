@@ -1,9 +1,9 @@
 
 export class UpgradeInfo {
-    constructor(name, description) {
+    constructor(name,icon, description) {
         this.name = name;
         this.description = description;
-        this.icon = "⚡";
+        this.icon = icon;
     }
 
 }

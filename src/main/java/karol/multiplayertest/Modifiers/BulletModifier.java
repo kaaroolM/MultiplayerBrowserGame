@@ -4,8 +4,8 @@ import karol.multiplayertest.GameHandling.Bullet;
 import karol.multiplayertest.Player;
 
 public interface BulletModifier {
-    void onSpawn(Bullet bullet);
-    void onUpdate(Bullet bullet, double deltaTime);
-    void onHit(Bullet bullet, Player target);
+    default void onSpawn(Bullet bullet) {}
+    default void onUpdate(Bullet bullet, double deltaTime) {}
+    default void onHit(Bullet bullet, Player target) {}
     BulletModifier copy();
 }

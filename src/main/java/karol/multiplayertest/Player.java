@@ -2,6 +2,7 @@ package karol.multiplayertest;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import karol.multiplayertest.GameHandling.BulletPool;
+import karol.multiplayertest.GameHandling.GameManager;
 
 import java.util.ArrayList;
 import java.util.Objects;
@@ -9,11 +10,11 @@ import java.util.Objects;
 public class Player {
 
     //PlayerID is uniquely created by playerHandler
-    private String playerID;
+    private final String playerID;
 
-    private Vector2 position;
-    private Vector2 velocity;
-    private PlayerStats playerStats = new PlayerStats();
+    private final Vector2 position;
+    private final Vector2 velocity;
+    private final PlayerStats playerStats = new PlayerStats();
 
     private boolean canDamage = true;
     private double dmgTimer = playerStats.getDamageCooldown();
@@ -66,7 +67,6 @@ public class Player {
         canShoot = false;
     }
 
-
     public void move_Acceleration(double deltaTime){
         if (!(inputsHeld[0] || inputsHeld[1] || inputsHeld[2] || inputsHeld[3])){
             velocity.x = moveTowards(
@@ -85,22 +85,19 @@ public class Player {
             if (inputsHeld[1]) velocity.x -= playerStats.getAcceleration() * deltaTime;
             if (inputsHeld[2]) velocity.y += playerStats.getAcceleration() * deltaTime;
             if (inputsHeld[3]) velocity.x += playerStats.getAcceleration() * deltaTime;
-
         }
         velocity.clampMagnitudeInPlace(playerStats.getMaxSpeed()); //For some reason allows silent acceleration build up when 2 inputs cancel
         velocity.x = Math.clamp(velocity.x,-playerStats.getMaxSpeed() * 2,playerStats.getMaxSpeed() * 2);
         velocity.y = Math.clamp(velocity.y,-playerStats.getMaxSpeed() * 2,playerStats.getMaxSpeed() * 2);
 
-        position.y += velocity.y;
-        position.x += velocity.x;
+        position.y += velocity.y * deltaTime;
+        position.x += velocity.x * deltaTime;
 
-        int mapWidth = 1750;
-        int mapHeight = 1050;
-        double clampedX = Math.clamp(position.x,0,mapWidth - playerStats.getSize());
-        double clampedY = Math.clamp(position.y,0,mapHeight - playerStats.getSize());
+        double clampedX = Math.clamp(position.x,0, GameManager.MAP_WIDTH - playerStats.getSize());
+        double clampedY = Math.clamp(position.y,0,GameManager.MAP_HEIGHT - playerStats.getSize());
         if (clampedX != position.x) velocity.x = -velocity.x * 1.5;
         if (clampedY != position.y) velocity.y = -velocity.y * 1.5;
-        position.x  =  clampedX;
+        position.x  = clampedX;
         position.y  = clampedY;
     }
 
@@ -118,54 +115,6 @@ public class Player {
 
     public boolean[] getInputsHeld(){
         return inputsHeld;
-    }
-
-    public void holdInput(char key){
-        key = Character.toLowerCase(key);
-
-        switch (key) {
-            case 'w':
-                inputsHeld[0] = true;
-                break;
-            case 'a':
-                inputsHeld[1] = true;
-                break;
-            case 's':
-                inputsHeld[2] = true;
-                break;
-            case 'd':
-                inputsHeld[3] = true;
-                break;
-            case ' ':
-                inputsHeld[4] = true;
-                break;
-            default:
-                break;
-        }
-    }
-
-    public void releaseInput(char key){
-        key = Character.toLowerCase(key);
-
-        switch (key) {
-            case 'w':
-                inputsHeld[0] = false;
-                break;
-            case 'a':
-                inputsHeld[1] = false;
-                break;
-            case 's':
-                inputsHeld[2] = false;
-                break;
-            case 'd':
-                inputsHeld[3] = false;
-                break;
-            case ' ':
-                inputsHeld[4] = false;
-                break;
-            default:
-                break;
-        }
     }
 
     public String getPlayerID(){

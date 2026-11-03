@@ -62,6 +62,7 @@ function processServerMessage(message){
         for (const u of data){
             let upgrade = new UpgradeInfo(
                 u.name,
+                u.icon,
                 u.description
             );
             console.log(u.name + ", " + u.description);

@@ -1,6 +1,7 @@
 package karol.multiplayertest.GameHandling;
 
 import karol.multiplayertest.Player;
+import karol.multiplayertest.PlayerHandler;
 import karol.multiplayertest.Upgrade;
 import karol.multiplayertest.UpgradeRegistry;
 import org.jspecify.annotations.NonNull;
@@ -13,8 +14,8 @@ public class GameRoundManager {
     private Map<String, List<Upgrade>> playerUpgrades = new HashMap<>();
 
     private Set<String> playerResponses = new HashSet<>();
-    private Set<Player> players;
 
+    private final PlayerHandler playerHandler;
     private final BulletPool bulletPool;
     private boolean roundActive = false;
     private final int UPGRADE_AMOUNT = 3;
@@ -31,10 +32,10 @@ public class GameRoundManager {
     the index given will be the index of the upgrade in that List<Upgrade>
 
      */
-    public GameRoundManager(@NonNull Set<Player> players, @NonNull BulletPool bulletPool) {
-        this.players = players;
+    public GameRoundManager(@NonNull PlayerHandler playerHandler, @NonNull BulletPool bulletPool) {
+        this.playerHandler = playerHandler;
         this.bulletPool = bulletPool;
-        for (Player player : players){
+        for (Player player : playerHandler.getPlayers()) {
             playerPoints.put(player.getPlayerID(), 0);
         }
         generateUpgrades();
@@ -57,7 +58,7 @@ public class GameRoundManager {
 
         boolean foundPlayerAlive = false;
         Player potentialWinner = null;
-        for (Player player : players) {
+        for (Player player : playerHandler.getPlayers()) {
             if (player.getHealth() > 0 && !foundPlayerAlive) {
                 foundPlayerAlive = true;
                 potentialWinner = player;
@@ -80,13 +81,13 @@ public class GameRoundManager {
         roundActive = true;
         bulletPool.clearBullets();
         playerResponses.clear();
-        for (Player player : players){
+        for (Player player : playerHandler.getPlayers()){
             player.resetHealth();
         }
     }
 
     private void generateUpgrades(){
-        for (Player player : players){
+        for (Player player : playerHandler.getPlayers()){
             playerUpgrades.put(player.getPlayerID(), generateUpgradeSelection());
         }
     }
@@ -109,7 +110,7 @@ public class GameRoundManager {
         if (!playerUpgrades.containsKey(playerID) || playerResponses.contains(playerID)) return null;
 
         playerResponses.add(playerID);
-        if (playerResponses.size() == players.size()) startRound();
+        if (playerResponses.size() == playerHandler.getLobbySize()) startRound();
 
         return playerUpgrades.get(playerID).get(index);
     }

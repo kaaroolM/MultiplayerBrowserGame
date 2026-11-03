@@ -45,6 +45,27 @@ public class Vector2 {
         return this;
     }
 
+    /**
+     * Returns a new Vector2 rotated by the given angle (in radians).
+     * Positive angle = counter-clockwise.
+     */
+    public Vector2 rotated(double angle) {
+        float cos = (float) Math.cos(angle);
+        float sin = (float) Math.sin(angle);
+
+        return new Vector2(
+                x * cos - y * sin,
+                x * sin + y * cos
+        );
+    }
+
+    /**
+     * Returns a new Vector2 = this - other
+     */
+    public Vector2 subtract(Vector2 other) {
+        return new Vector2(this.x - other.x, this.y - other.y);
+    }
+
     @JsonIgnore
     public double getXAngle(){
         return Math.atan(y/x);

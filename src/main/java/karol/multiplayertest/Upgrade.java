@@ -10,6 +10,7 @@ import java.util.List;
 public class Upgrade {
 
     private String name;
+    private String icon;
     private String description;
 
     private List<BulletModifier> bulletModifiers = new ArrayList<>();
@@ -23,6 +24,10 @@ public class Upgrade {
         this.description = description;
     }
 
+    public void setIcon(String icon){
+        this.icon = icon;
+    }
+
     public void addBulletModifier(BulletModifier bulletModifier){
         bulletModifiers.add(bulletModifier);
     }
@@ -31,6 +36,9 @@ public class Upgrade {
 
     public String getName(){
         return name;
+    }
+    public String getIcon(){
+        return icon;
     }
     public String getDescription(){
         return description;

@@ -13,9 +13,10 @@ export function showUpgradeCards(upgrades, socket) {
 
         card.style.setProperty("--delay", `${index * 120}ms`);
 
-        const icon = document.createElement("div");
+        const icon = document.createElement("img");
         icon.className = "upgrade-icon";
-        icon.textContent = upgrade.icon;
+        icon.src = upgrade.icon;
+        icon.alt = "Upgrade icon";
 
         const title = document.createElement("h2");
         title.textContent = upgrade.name;
