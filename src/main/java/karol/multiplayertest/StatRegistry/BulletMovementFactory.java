@@ -36,6 +36,7 @@ public class BulletMovementFactory {
             modifier.setUpdateDelay(jsonNode.has("update_delay") ? jsonNode.get("update_delay").asDouble() : 0.5);
             return modifier;
         });
+        movementMap.put("ricochet", jsonNode -> new RicochetModifier());
 
 
     }

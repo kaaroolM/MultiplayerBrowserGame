@@ -8,5 +8,4 @@ public class MultiplayerTestApplication {
     public static void main(String[] args) {
         SpringApplication.run(MultiplayerTestApplication.class, args);
     }
-
 }

@@ -118,5 +118,16 @@
         "value": 0.5
       }
     ]
+  },
+  "RICOCHET_BULLETS": {
+    "name": "Ricochet",
+    "icon": "/images/RicochetUpgrade.svg",
+    "description": "Bullets bounce off the arena walls up to 3 times.",
+    "modifiers": [
+      {
+        "type": "BULLET_MOVEMENT",
+        "movement": "Ricochet"
+      }
+    ]
   }
 }

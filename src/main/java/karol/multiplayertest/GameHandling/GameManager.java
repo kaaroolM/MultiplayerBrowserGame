@@ -71,9 +71,17 @@ public class GameManager {
         //Move bullets
         for (int i = 0; i < bulletPool.getActiveBullets().size(); i++){
             Bullet bullet = bulletPool.getActiveBullets().get(i);
-            if (!bullet.isActive()) bulletPool.deactivateBullet(bullet);
+            if (!bullet.isActive()) {
+                bulletPool.deactivateBullet(bullet);
+                i--;
+                continue;
+            }
             bullet.move(deltaTime);
-            if (bullet.getPosition().x > MAP_WIDTH || bullet.getPosition().y > MAP_HEIGHT) bulletPool.deactivateBullet(bullet);
+            if (OutOfBoundsChecker.isOutOfBounds(bullet.getPosition())) {
+                bulletPool.deactivateBullet(bullet);
+                i--;
+                continue;
+            }
 
             //check collisions between bullets and players
             for (int k = 0; k < players.size(); k++){

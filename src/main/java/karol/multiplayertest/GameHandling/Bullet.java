@@ -19,9 +19,9 @@ public class Bullet {
     private Vector2 origin;
     private double updateDelay = 0;
     public Bullet(Vector2 position, Vector2 direction, BulletStats bulletStats, String playerID){
-        this.position = position;
-        this.direction = direction;
-        this.bulletStats = bulletStats;
+        this.position = position.copy();
+        this.direction = direction.copy();
+        this.bulletStats = bulletStats.copy();
         this.owner = playerID;
 
     }
@@ -38,6 +38,9 @@ public class Bullet {
     public void move(double deltaTime){
         age += deltaTime;
 
+        position.x += direction.normalise().x * bulletStats.getSpeed() * deltaTime;
+        position.y += direction.normalise().y * bulletStats.getSpeed() * deltaTime;
+
         if (age >= updateDelay) {
             for (BulletModifier modifier : bulletStats.getModifiers()) {
                 modifier.onUpdate(this, deltaTime);
@@ -45,9 +48,6 @@ public class Bullet {
         }
 
         if (age >= bulletStats.getLifetime()) active = false;
-
-        position.x += direction.normalise().x * bulletStats.getSpeed() * deltaTime;
-        position.y += direction.normalise().y * bulletStats.getSpeed() * deltaTime;
     }
 
     public void onHit(Player player){
@@ -55,12 +55,13 @@ public class Bullet {
             modifier.onHit(this, player);
         }
     }
+
     public void setPosition(Vector2 position){
-        this.position = position;
+        this.position = position.copy();
     }
 
     public void setDirection(Vector2 direction){
-        this.direction = direction;
+        this.direction = direction.copy();
     }
 
     public void setOwner(String playerID){
@@ -68,7 +69,7 @@ public class Bullet {
     }
 
     public void setBulletStats(BulletStats bulletStats){
-        this.bulletStats = bulletStats;
+        this.bulletStats = bulletStats.copy();
     }
 
     public void addUpdateDelay(double updateDelay) {
