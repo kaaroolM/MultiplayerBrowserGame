@@ -20,6 +20,7 @@ public class Player {
     private double dmgTimer = playerStats.getDamageCooldown();
     private boolean canShoot = true;
     private double shootTimer = playerStats.getShootCooldown();
+    private double regenerationRemainder;
 
     private Vector2 lookDirection;
 
@@ -46,6 +47,17 @@ public class Player {
         canDamage = false;
     }
 
+    public void regenerate(double deltaTime) {
+        if (playerStats.getHealth() <= 0 || playerStats.getHealth() >= playerStats.getMaxHealth()) {
+            regenerationRemainder = 0;
+            return;
+        }
+        double healing = playerStats.getRegeneration() * deltaTime + regenerationRemainder;
+        int wholeHealth = (int) healing;
+        regenerationRemainder = healing - wholeHealth;
+        if (wholeHealth > 0) playerStats.setHealth(playerStats.getHealth() + wholeHealth);
+    }
+
     public void shoot(double deltaTime, BulletPool bulletPool){
         if (playerStats.getHealth() <= 0) return;
         if (!canShoot) {
@@ -67,8 +79,13 @@ public class Player {
         canShoot = false;
     }
 
+
     public void move_Acceleration(double deltaTime){
+        double maxSpeed = playerStats.getMaxSpeed();
+        if (inputsHeld[4]) maxSpeed /= 1.5; //When shooting, slow down the player
+
         if (!(inputsHeld[0] || inputsHeld[1] || inputsHeld[2] || inputsHeld[3])){
+            //if no wasd inputs, decelerate faster
             velocity.x = moveTowards(
                     velocity.x,
                     0,
@@ -86,9 +103,9 @@ public class Player {
             if (inputsHeld[2]) velocity.y += playerStats.getAcceleration() * deltaTime;
             if (inputsHeld[3]) velocity.x += playerStats.getAcceleration() * deltaTime;
         }
-        velocity.clampMagnitudeInPlace(playerStats.getMaxSpeed()); //For some reason allows silent acceleration build up when 2 inputs cancel
-        velocity.x = Math.clamp(velocity.x,-playerStats.getMaxSpeed() * 2,playerStats.getMaxSpeed() * 2);
-        velocity.y = Math.clamp(velocity.y,-playerStats.getMaxSpeed() * 2,playerStats.getMaxSpeed() * 2);
+        velocity.clampMagnitudeInPlace(maxSpeed); //For some reason allows silent acceleration build up when 2 inputs cancel
+        velocity.x = Math.clamp(velocity.x,- maxSpeed,maxSpeed);
+        velocity.y = Math.clamp(velocity.y,- maxSpeed,maxSpeed);
 
         position.y += velocity.y * deltaTime;
         position.x += velocity.x * deltaTime;

@@ -63,6 +63,7 @@ public class GameManager {
             //Inputs[] = [w,a,s,d,space]
             boolean[] inputs = player.getInputsHeld();
             player.move_Acceleration(deltaTime);
+            player.regenerate(deltaTime);
             if (inputs[4]){
                 player.shoot(deltaTime,bulletPool);
             }

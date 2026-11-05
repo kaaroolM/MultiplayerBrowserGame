@@ -16,6 +16,7 @@ public class PlayerStatFactory {
         statMap.put("acceleration", PlayerStatModifier::multiplyAcceleration);
         statMap.put("maxspeed", PlayerStatModifier::multiplyMaxSpeed);
         statMap.put("firerate", PlayerStatModifier::multiplyFireRate);
+        statMap.put("regeneration", PlayerStatModifier::multiplyRegeneration);
     }
 
     public static PlayerStatModifier createPlayerStatModifier(String statName, Double value) {

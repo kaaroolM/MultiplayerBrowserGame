@@ -12,15 +12,22 @@ public class PlayerStatModifier implements PlayerModifier{
         private double acceleration = 1;
         private double maxSpeed = 1;
         private double fireRate = 1;
+        private double regeneration = 1;
 
         public PlayerStatModifier() {}
 
         public PlayerStatModifier(double health, double acceleration,
                                   double maxSpeed, double fireRate) {
+            this(health, acceleration, maxSpeed, fireRate, 1);
+        }
+
+        public PlayerStatModifier(double health, double acceleration,
+                                  double maxSpeed, double fireRate, double regeneration) {
             this.health = health;
             this.acceleration = acceleration;
             this.maxSpeed = maxSpeed;
             this.fireRate = fireRate;
+            this.regeneration = regeneration;
         }
 
         public void multiplyHealth(double value) {
@@ -39,6 +46,10 @@ public class PlayerStatModifier implements PlayerModifier{
             fireRate *= value;
         }
 
+        public void multiplyRegeneration(double value) {
+            regeneration *= value;
+        }
+
         @Override
         public void onSpawn(@NonNull Player player) {
             PlayerStats stats = player.getPlayerStats();
@@ -48,6 +59,7 @@ public class PlayerStatModifier implements PlayerModifier{
             stats.setAcceleration(stats.getAcceleration() * acceleration);
             stats.setMaxSpeed(stats.getMaxSpeed() * maxSpeed);
             stats.setShootCooldown(stats.getShootCooldown() / fireRate);
+            stats.setRegeneration(stats.getRegeneration() * regeneration);
 
         }
 
@@ -61,7 +73,8 @@ public class PlayerStatModifier implements PlayerModifier{
                     health,
                     acceleration,
                     maxSpeed,
-                    fireRate
+                    fireRate,
+                    regeneration
             );
         }
 }

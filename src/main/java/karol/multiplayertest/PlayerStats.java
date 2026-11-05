@@ -9,6 +9,7 @@ public class PlayerStats {
 
     private double maxSpeed;
     private double acceleration;
+    private double regeneration;
     private double frictionMultiplier;
 
     private int size;
@@ -21,7 +22,7 @@ public class PlayerStats {
     private List<Upgrade> upgrades = new ArrayList<>();
 
     public PlayerStats() {
-        this(800, 3500, 2.4, 25, 100, 100, 0.2, 0.07);
+        this(800, 3500, 2.4, 25, 100, 100, 0.2, 0.07, 4);
     }
 
     public PlayerStats(
@@ -32,7 +33,8 @@ public class PlayerStats {
             int maxHealth,
             int health,
             double shootCooldown,
-            double damageCooldown
+            double damageCooldown,
+            double regeneration
     ) {
         this.maxSpeed = maxSpeed;
         this.acceleration = acceleration;
@@ -42,6 +44,7 @@ public class PlayerStats {
         this.health = health;
         this.shootCooldown = shootCooldown;
         this.damageCooldown = damageCooldown;
+        this.regeneration = regeneration;
     }
 
     public PlayerStats copy() {
@@ -53,7 +56,8 @@ public class PlayerStats {
                 maxHealth,
                 health,
                 shootCooldown,
-                damageCooldown
+                damageCooldown,
+                regeneration
         );
     }
 
@@ -118,6 +122,14 @@ public class PlayerStats {
 
     public double getDamageCooldown() {
         return damageCooldown;
+    }
+
+    public double getRegeneration() {
+        return regeneration;
+    }
+
+    public void setRegeneration(double regeneration) {
+        this.regeneration = regeneration;
     }
 
     public void setDamageCooldown(double damageCooldown) {

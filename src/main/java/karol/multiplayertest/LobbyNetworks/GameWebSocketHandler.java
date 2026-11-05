@@ -35,6 +35,7 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
         );
 
         Lobby lobby = lobbyManager.getLobbyFromCode(lobbyCode);
+        if (lobby == null) return;
         lobby.joinLobby(playerID, session);
         lobby.startGame();
     }
