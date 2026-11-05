@@ -16,7 +16,7 @@ public class PlayerStats {
     private int maxHealth;
     private int health;
 
-    private double shootCooldown;
+    private double fireRate = 5.0;
     private double damageCooldown;
 
     private List<Upgrade> upgrades = new ArrayList<>();
@@ -42,7 +42,7 @@ public class PlayerStats {
         this.size = size;
         this.maxHealth = maxHealth;
         this.health = health;
-        this.shootCooldown = shootCooldown;
+        setShootCooldown(shootCooldown);
         this.damageCooldown = damageCooldown;
         this.regeneration = regeneration;
     }
@@ -55,7 +55,7 @@ public class PlayerStats {
                 size,
                 maxHealth,
                 health,
-                shootCooldown,
+                getShootCooldown(),
                 damageCooldown,
                 regeneration
         );
@@ -113,11 +113,24 @@ public class PlayerStats {
     }
 
     public double getShootCooldown() {
-        return shootCooldown;
+        return 1.0 / fireRate;
     }
 
     public void setShootCooldown(double shootCooldown) {
-        this.shootCooldown = shootCooldown;
+        if (Double.isFinite(shootCooldown) && shootCooldown > 0) {
+            setFireRate(1.0 / shootCooldown);
+        }
+    }
+
+    /** Returns shots per second. */
+    public double getFireRate() {
+        return fireRate;
+    }
+
+    /** Sets shots per second, bounded to practical simulation limits. */
+    public void setFireRate(double fireRate) {
+        if (!Double.isFinite(fireRate) || fireRate <= 0) return;
+        this.fireRate = Math.clamp(fireRate, 0.1, 30.0);
     }
 
     public double getDamageCooldown() {

@@ -58,7 +58,7 @@ public class PlayerStatModifier implements PlayerModifier{
             stats.setMaxHealth(stats.getMaxHealth() * health);
             stats.setAcceleration(stats.getAcceleration() * acceleration);
             stats.setMaxSpeed(stats.getMaxSpeed() * maxSpeed);
-            stats.setShootCooldown(stats.getShootCooldown() / fireRate);
+            stats.setFireRate(stats.getFireRate() * fireRate);
             stats.setRegeneration(stats.getRegeneration() * regeneration);
 
         }

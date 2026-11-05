@@ -62,11 +62,8 @@ public class Player {
         if (playerStats.getHealth() <= 0) return;
         if (!canShoot) {
             shootTimer -= deltaTime;
-            if (shootTimer <= 0){
-                shootTimer = playerStats.getShootCooldown();
-                canShoot = true;
-            }
-            return;
+            if (shootTimer > 0) return;
+            canShoot = true;
         };
 
         bulletPool.requestBullet(
@@ -77,6 +74,7 @@ public class Player {
         );
 
         canShoot = false;
+        shootTimer = 1.0 / playerStats.getFireRate();
     }
 
 
