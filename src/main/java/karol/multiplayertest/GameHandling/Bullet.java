@@ -39,7 +39,6 @@ public class Bullet implements Updatable {
         origin = position.copy();
         updateDelay = 0;
         bulletStats.setToDefault();
-        System.out.println("Modifier count: " + bulletStats.getModifiers().size());
         for (BulletModifier modifier : bulletStats.getModifiers()){
             modifier.onSpawn(this);
         }

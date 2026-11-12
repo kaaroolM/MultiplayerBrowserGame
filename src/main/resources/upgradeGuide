@@ -1,0 +1,41 @@
+
+This is a guide to modifying upgrades.json
+
+------Format------
+TITLE
+    name: (Name that will appear to represent the upgrade)
+    icon: "/images/SomethingUpgrade.svg" (all icons will be in images, ending with ...Upgrade.svg)
+    description: (Description that will appear to describe the upgrade)
+    modifiers: [
+
+
+    ]
+
+------Modifiers------
+[not case sensitive]
+
+Stat values are multipliers (for example 1.2 = 20% increase)
+type: "BULLET_STAT":
+    stat: "..." can be any of these
+    Damage
+    Speed
+    Size
+    Lifetime
+
+    then value: x
+type: "PLAYER_STAT":
+    stat: "..." can be any of these
+
+    Health
+    Acceleration
+    MaxSpeed
+    FireRate
+    Regeneration
+
+    then value: x
+BULLET MOVEMENT TYPES:
+    Sine -> Frequency, Magnitude (double)
+    Chaotic -> Time_Period (double)
+    Orbit
+    Rocket -> Acceleration, Update_Delay (double)
+    Ricochet

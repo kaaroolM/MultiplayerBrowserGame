@@ -11,6 +11,10 @@ import tools.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
+import karol.multiplayertest.Modifiers.BulletModifier;
+import karol.multiplayertest.Modifiers.PlayerModifier;
 
 @Component
 public class UpgradeDataReader implements CommandLineRunner {
@@ -50,36 +54,36 @@ public class UpgradeDataReader implements CommandLineRunner {
 
                 JsonNode modifiersJsonNode = upgradeJsonNode.get("modifiers");
 
-                Upgrade upgrade = new Upgrade();
-                upgrade.setName(name);
-                upgrade.setDescription(description);
-                upgrade.setIcon(icon);
+                List<BulletModifier> bulletModifiers = new ArrayList<>();
+                List<PlayerModifier> playerModifiers = new ArrayList<>();
 
                 //For each modifier
                 for (JsonNode modifierJsonNode : modifiersJsonNode) {
-                    handleModifier(modifierJsonNode, upgrade);
+                    handleModifier(modifierJsonNode, bulletModifiers, playerModifiers);
                 }
+                Upgrade upgrade = new Upgrade(name, icon, description, bulletModifiers, playerModifiers);
                 UpgradeRegistry.registerUpgrade(upgradeId, upgrade);
             }
         }
     }
 
-    private void handleModifier(JsonNode modifierNode, Upgrade upgrade){
+    private void handleModifier(JsonNode modifierNode, List<BulletModifier> bulletModifiers,
+                                List<PlayerModifier> playerModifiers){
         String type = modifierNode.get("type").asString();
 
         //Switch case for now
         //This switch case can later be replaced by ANOTHER hashmap >:)
         switch (type) {
-            case "PLAYER_STAT" -> upgrade.addPlayerModifier(PlayerStatFactory.createPlayerStatModifier(
+            case "PLAYER_STAT" -> playerModifiers.add(PlayerStatFactory.createPlayerStatModifier(
                     modifierNode.get("stat").asString(),
                     modifierNode.get("value").asDouble()
             ));
-            case "BULLET_STAT" -> upgrade.addBulletModifier(BulletStatFactory.createBulletStatModifier(
+            case "BULLET_STAT" -> bulletModifiers.add(BulletStatFactory.createBulletStatModifier(
                     modifierNode.get("stat").asString(),
                     modifierNode.get("value").asDouble()
             ));
             case "BULLET_MOVEMENT" -> {
-                upgrade.addBulletModifier(BulletMovementFactory.createBulletMovementModifier(
+                bulletModifiers.add(BulletMovementFactory.createBulletMovementModifier(
                         modifierNode.get("movement").asString(),
                         modifierNode
                 ));

@@ -1,5 +1,10 @@
 package karol.multiplayertest;
 
+import karol.multiplayertest.Modifiers.PlayerModifier;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class PlayerStats {
 
     private double maxSpeed;
@@ -14,7 +19,7 @@ public class PlayerStats {
     private double fireRate = 5.0;
     private double damageCooldown;
 
-
+    private final List<PlayerModifier> playerModifiers = new ArrayList<>();
 
     public PlayerStats() {
         this(800, 3500, 2.4, 25, 100, 100, 0.2, 0.07, 4);
@@ -146,6 +151,26 @@ public class PlayerStats {
 
     public void setMaxSpeed(Double maxSpeed) {
         this.maxSpeed = maxSpeed;
+    }
+
+    public void applyModifiers(List<PlayerModifier> modifiers, Player player){
+        for (PlayerModifier modifier : modifiers) {
+            modifier.onSpawn(player);
+            playerModifiers.add(modifier);
+        }
+    }
+
+    public void Debug() {
+        System.out.println("maxSpeed=" + maxSpeed);
+        System.out.println("acceleration=" + acceleration);
+        System.out.println("regeneration=" + regeneration);
+        System.out.println("frictionMultiplier=" + frictionMultiplier);
+        System.out.println("size=" + size);
+        System.out.println("maxHealth=" + maxHealth);
+        System.out.println("health=" + health);
+        System.out.println("fireRate=" + fireRate);
+        System.out.println("damageCooldown=" + damageCooldown);
+        System.out.println("playerModifiers=" + playerModifiers);
     }
 
 }

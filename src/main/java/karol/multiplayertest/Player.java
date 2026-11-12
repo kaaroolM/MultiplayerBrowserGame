@@ -207,7 +207,10 @@ public class Player implements Updatable{
     }
 
     public void addUpgrade(Upgrade upgrade) {
-        if (upgrade != null) upgrades.add(upgrade);
+        if (upgrade != null) {
+            upgrades.add(upgrade);
+            playerStats.applyModifiers(upgrade.getPlayerModifiers(), this);
+        }
     }
 
 }

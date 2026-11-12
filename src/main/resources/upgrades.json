@@ -104,7 +104,7 @@
   "ROCKET_BULLETS": {
     "name": "Rocket",
     "icon": "/images/RocketUpgrade.svg",
-    "description": "Bullets are initially 50% slower, then accelerate",
+    "description": "Bullets are initially 50% slower, then accelerate. 25% less firerate",
     "modifiers": [
       {
         "type": "BULLET_MOVEMENT",
@@ -116,6 +116,11 @@
         "type": "BULLET_STAT",
         "stat": "Speed",
         "value": 0.5
+      },
+      {
+        "type": "PLAYER_STAT",
+        "stat": "FireRate",
+        "value": 0.75
       }
     ]
   },
