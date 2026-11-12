@@ -18,7 +18,6 @@ public class SineWaveModifier implements BulletModifier {
 
     @Override
     public void onSpawn(Bullet bullet) {
-
     }
 
     public void onUpdate(Bullet bullet, double deltaTime) {

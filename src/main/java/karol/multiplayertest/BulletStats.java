@@ -47,6 +47,7 @@ public class BulletStats {
         this.speed = DEFAULT_SPEED;
         this.size = DEFAULT_SIZE;
         this.damage = DEFAULT_DAMAGE;
+        this.lifetime = DEFAULT_LIFETIME;
     }
 
     public int getSpeed() {
@@ -87,5 +88,15 @@ public class BulletStats {
 
     public void addModifier(BulletModifier modifier) {
         modifiers.add(modifier.copy());
+    }
+
+    public void addModifiers(List<BulletModifier> modifiers) {
+        for (BulletModifier modifier : modifiers) {
+            this.modifiers.add(modifier.copy());
+        }
+    }
+
+    public void clearModifiers(){
+        modifiers.clear();
     }
 }

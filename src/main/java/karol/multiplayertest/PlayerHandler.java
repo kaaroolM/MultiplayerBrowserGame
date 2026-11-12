@@ -1,5 +1,6 @@
 package karol.multiplayertest;
 
+import karol.multiplayertest.GameHandling.GameManager;
 import karol.multiplayertest.LobbyNetworks.Message;
 import karol.multiplayertest.LobbyNetworks.MessageType;
 import org.jspecify.annotations.NonNull;
@@ -52,9 +53,11 @@ public class PlayerHandler {
     Creates an entry to the map which links playerID to player instance within the game
     The playerID must be connected with a session first before creating a game player
      */
-    public void createGamePlayer(String playerID){
+    public void createGamePlayer(String playerID, GameManager gameManager){
         if (!playerIDSessionMap.containsKey(playerID))return;
-        players.put(playerID, new Player(playerID));
+        Player player = new Player(playerID, gameManager.getBulletPool());
+        gameManager.registerUpdatable(player);
+        players.put(playerID, player);
     }
     public void connectSession(String playerID , WebSocketSession session){
         System.out.println("CONNECTED SESSION: " + playerID + ", " + session.getId());

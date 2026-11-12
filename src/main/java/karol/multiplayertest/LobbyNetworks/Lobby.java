@@ -29,7 +29,7 @@ public class Lobby {
     public void startGame(){
         if (gameStarted) return;
         for (String playerID : playerHandler.getPlayerIDs()){
-            playerHandler.createGamePlayer(playerID);
+            playerHandler.createGamePlayer(playerID, gameManager);
         }
         gameManager.startGame();
         gameStarted = true;
@@ -39,7 +39,7 @@ public class Lobby {
         return playerHandler;
     }
 
-    public  GameManager getGameManager(){
+    public GameManager getGameManager(){
         return gameManager;
     }
 

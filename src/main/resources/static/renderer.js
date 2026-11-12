@@ -36,8 +36,6 @@ export class Renderer {
 
             this.drawNeonBullet(bullet, color);
         }
-
-
     }
 
     drawBackground() {

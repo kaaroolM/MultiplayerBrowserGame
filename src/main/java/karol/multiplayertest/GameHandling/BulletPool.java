@@ -1,44 +1,54 @@
 package karol.multiplayertest.GameHandling;
 
 import karol.multiplayertest.BulletStats;
+import karol.multiplayertest.Modifiers.BulletModifier;
 import karol.multiplayertest.Vector2;
 
+import java.util.List;
 import java.util.Stack;
 
 public class BulletPool {
 
     private final Stack<Bullet> activeBullets;
     private final Stack<Bullet> availableBullets;
+    private final GameManager gameManager;
 
-    public BulletPool(){
+    public BulletPool(GameManager gameManager) {
         availableBullets = new Stack<>();
         activeBullets = new Stack<>();
+        this.gameManager = gameManager;
     }
 
-    public Bullet requestBullet(Vector2 position, Vector2 direction, BulletStats bulletStats, String playerID){
+    public Bullet requestBullet(Vector2 position, Vector2 direction, String playerID){
+        return requestBullet(position, direction, playerID, List.of());
+    }
+
+    public Bullet requestBullet(Vector2 position, Vector2 direction, String playerID,
+                                List<BulletModifier> modifiers){
+        Bullet bullet;
         if (!availableBullets.isEmpty()){
-            Bullet bullet = availableBullets.pop();
+            bullet = availableBullets.pop();
             activeBullets.push(bullet);
 
             bullet.setPosition(position);
             bullet.setDirection(direction);
             bullet.setOwner(playerID);
-            bullet.setBulletStats(bulletStats);
-
-            bullet.onSpawn();
-            return bullet;
+            bullet.clearModifiers();
+        } else {
+            bullet = new Bullet(position,direction, playerID, this);
+            gameManager.registerUpdatable(bullet);
+            activeBullets.push(bullet);
         }
 
-        Bullet bullet = new Bullet(position,direction, bulletStats, playerID);
-        activeBullets.push(bullet);
-
+        bullet.attachModifiers(modifiers);
         bullet.onSpawn();
         return bullet;
     }
 
     public void deactivateBullet(Bullet bullet){
-        activeBullets.remove(bullet);
-        availableBullets.push(bullet);
+        if (activeBullets.remove(bullet)) {
+            availableBullets.push(bullet);
+        }
     }
 
     public void clearBullets(){

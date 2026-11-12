@@ -4,9 +4,12 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import karol.multiplayertest.BulletStats;
 import karol.multiplayertest.Modifiers.BulletModifier;
 import karol.multiplayertest.Player;
+import karol.multiplayertest.Updatable;
 import karol.multiplayertest.Vector2;
 
-public class Bullet {
+import java.util.List;
+
+public class Bullet implements Updatable {
 
     private String owner;
 
@@ -15,15 +18,20 @@ public class Bullet {
     private double age = 0;
     private BulletStats bulletStats;
     private boolean active = false;
+    private final BulletPool bulletPool;
 
     private Vector2 origin;
     private double updateDelay = 0;
-    public Bullet(Vector2 position, Vector2 direction, BulletStats bulletStats, String playerID){
+    public Bullet(Vector2 position, Vector2 direction, String playerID, BulletPool bulletPool) {
         this.position = position.copy();
         this.direction = direction.copy();
-        this.bulletStats = bulletStats.copy();
         this.owner = playerID;
+        this.bulletPool = bulletPool;
+        this.bulletStats = new BulletStats();
+    }
 
+    public void attachModifiers(List<BulletModifier> bulletModifiers){
+        bulletStats.addModifiers(bulletModifiers);
     }
     public void onSpawn(){
         active = true;
@@ -31,6 +39,7 @@ public class Bullet {
         origin = position.copy();
         updateDelay = 0;
         bulletStats.setToDefault();
+        System.out.println("Modifier count: " + bulletStats.getModifiers().size());
         for (BulletModifier modifier : bulletStats.getModifiers()){
             modifier.onSpawn(this);
         }
@@ -40,12 +49,6 @@ public class Bullet {
 
         position.x += direction.normalise().x * bulletStats.getSpeed() * deltaTime;
         position.y += direction.normalise().y * bulletStats.getSpeed() * deltaTime;
-
-        if (age >= updateDelay) {
-            for (BulletModifier modifier : bulletStats.getModifiers()) {
-                modifier.onUpdate(this, deltaTime);
-            }
-        }
 
         if (age >= bulletStats.getLifetime()) active = false;
     }
@@ -102,9 +105,23 @@ public class Bullet {
         return age;
     }
 
-    @JsonIgnore
-    public boolean isActive(){
-        return active;
+    @Override
+    public void update(double deltaTime) {
+        move(deltaTime);
+
+        if (age >= updateDelay) {
+            for (BulletModifier modifier : bulletStats.getModifiers()) {
+                modifier.onUpdate(this, deltaTime);
+            }
+        }
+
+        if (!active || OutOfBoundsChecker.isOutOfBounds(position)) {
+            bulletPool.deactivateBullet(this);
+        }
     }
 
+    public Bullet clearModifiers(){
+        bulletStats.clearModifiers();
+        return this;
+    }
 }

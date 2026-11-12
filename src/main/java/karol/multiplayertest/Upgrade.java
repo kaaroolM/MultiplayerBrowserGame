@@ -45,11 +45,6 @@ public class Upgrade {
     }
 
     @JsonIgnore
-    public List<BulletModifier> getBulletModifiers(){
-        return bulletModifiers;
-    }
-
-    @JsonIgnore
     public List<PlayerModifier> getPlayerModifiers(){ return playerModifiers; }
 
     public List<BulletModifier> copyBulletModifiers(){

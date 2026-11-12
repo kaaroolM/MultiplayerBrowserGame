@@ -13,6 +13,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Stack;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -35,19 +36,23 @@ public class GameManager {
 
     private boolean isUpdating = true;
 
+    private List<Updatable> updatables = new ArrayList<>();
+    private final Stack<Updatable> UpdatablesToAdd = new Stack<>();
+
     private final ScheduledExecutorService scheduler =
             Executors.newScheduledThreadPool(1);
 
     public GameManager(PlayerHandler playerHandler, Lobby lobby){
         this.playerHandler = playerHandler;
         this.lobby = lobby;
-        bulletPool = new BulletPool();
+        bulletPool = new BulletPool(this);
     }
 
     /**
      * @param deltaTime in seconds
      */
     public void update(double deltaTime) throws IOException {
+        try {
         if (!isUpdating) return;
 
         if (!roundManager.isRoundActive() || roundManager.roundEnded()) {
@@ -55,38 +60,18 @@ public class GameManager {
             isUpdating = false;
             return;
         }
-        //Move players
-        List<Player> players = playerHandler.getPlayers();
-        for (int i = 0; i < players.size(); i++){
-            Player player = players.get(i);
 
-            //Inputs[] = [w,a,s,d,space]
-            boolean[] inputs = player.getInputsHeld();
-            player.move_Acceleration(deltaTime);
-            player.regenerate(deltaTime);
-            if (inputs[4]){
-                player.shoot(deltaTime,bulletPool);
-            }
+        //Prone to ConcurrentModificationException atm
+        for (Updatable updatable : updatables) {
+            updatable.update(deltaTime);
         }
 
-        //Move bullets
         for (int i = 0; i < bulletPool.getActiveBullets().size(); i++){
             Bullet bullet = bulletPool.getActiveBullets().get(i);
-            if (!bullet.isActive()) {
-                bulletPool.deactivateBullet(bullet);
-                i--;
-                continue;
-            }
-            bullet.move(deltaTime);
-            if (OutOfBoundsChecker.isOutOfBounds(bullet.getPosition())) {
-                bulletPool.deactivateBullet(bullet);
-                i--;
-                continue;
-            }
 
             //check collisions between bullets and players
-            for (int k = 0; k < players.size(); k++){
-                Player player = players.get(k);
+            for (int k = 0; k < playerHandler.getPlayers().size(); k++){
+                Player player = playerHandler.getPlayers().get(k);
 
                 //if enemy bullet and collides
                 if (!Objects.equals(player.getPlayerID(), bullet.getOwner()) &&
@@ -98,7 +83,7 @@ public class GameManager {
         }
 
         //update GameState
-        gameState.setGameState(bulletPool.getActiveBullets(), players);
+        gameState.setGameState(bulletPool.getActiveBullets(), playerHandler.getPlayers());
 
         //Send messages
         for (String playerID : lobby.getPlayerIDs()){
@@ -109,6 +94,11 @@ public class GameManager {
             );
 
             session.sendMessage(new TextMessage(json));
+        }
+        } finally {
+            while (!UpdatablesToAdd.empty()) {
+                updatables.add(UpdatablesToAdd.pop());
+            }
         }
     }
 
@@ -121,12 +111,6 @@ public class GameManager {
                     new Message<>(MessageType.UPGRADE_SELECTION,
                             roundManager.getPlayerUpgrades(playerID))
             );
-
-            //There might be potential that old sessions for lobby aren't up to date with new sessions
-            //There is bug where a session says its closed but its open??
-            //Possible race condition where new session hasn't been assigned yet
-
-            //Solution: check if open, and keep retrying until its open until like 3 seconds pass.
             session.sendMessage(new TextMessage(json));
         }
     }
@@ -160,7 +144,7 @@ public class GameManager {
     public void selectUpgrade(String playerID, int index){
         Upgrade upgrade = roundManager.selectPlayerUpgrade(playerID, index);
         Player player = lobby.getPlayerHandler().getPlayer(playerID);
-        player.getPlayerStats().addUpgrade(upgrade);
+        if (player != null) player.addUpgrade(upgrade);
 
         if (roundManager.isRoundActive()) {
             setUpdating(true);
@@ -169,5 +153,13 @@ public class GameManager {
 
     public void setUpdating(boolean updating){
         isUpdating = updating;
+    }
+
+    public void registerUpdatable(Updatable updatable){
+        UpdatablesToAdd.push(updatable);
+    }
+
+    public BulletPool getBulletPool(){
+        return bulletPool;
     }
 }

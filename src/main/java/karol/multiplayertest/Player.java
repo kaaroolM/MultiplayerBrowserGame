@@ -1,37 +1,52 @@
 package karol.multiplayertest;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import karol.multiplayertest.GameHandling.Bullet;
 import karol.multiplayertest.GameHandling.BulletPool;
 import karol.multiplayertest.GameHandling.GameManager;
+import karol.multiplayertest.Modifiers.BulletModifier;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
-public class Player {
+public class Player implements Updatable{
 
     //PlayerID is uniquely created by playerHandler
     private final String playerID;
 
     private final Vector2 position;
     private final Vector2 velocity;
-    private final PlayerStats playerStats = new PlayerStats();
+    private final Vector2 lookDirection;
 
+    private final PlayerStats playerStats;
+    private final BulletPool bulletPool;
     private boolean canDamage = true;
-    private double dmgTimer = playerStats.getDamageCooldown();
+    private double dmgTimer;
     private boolean canShoot = true;
-    private double shootTimer = playerStats.getShootCooldown();
+    private double shootTimer;
     private double regenerationRemainder;
 
-    private Vector2 lookDirection;
-
+    private List<Upgrade> upgrades = new ArrayList<>();
     //wasd + space;
-    private boolean[] inputsHeld = new boolean[5];
+    private final boolean[] inputsHeld = new boolean[5];
 
-    public Player(String playerID){
+    public Player(String playerID, BulletPool bulletPool){
         this.playerID = playerID;
+        this.bulletPool = bulletPool;
         position = new Vector2(300,300);
         velocity = new Vector2(0,0);
         lookDirection = new Vector2(0,1);
+        playerStats = new PlayerStats();
+        dmgTimer = playerStats.getDamageCooldown();
+        shootTimer = playerStats.getShootCooldown();
+    }
+
+    @Override
+    public void update(double deltaTime) {
+        move_Acceleration(deltaTime);
+        regenerate(deltaTime);
+        if (inputsHeld[4]) shoot(deltaTime);
     }
 
     public void damage (int dmg, double deltaTime){
@@ -58,7 +73,7 @@ public class Player {
         if (wholeHealth > 0) playerStats.setHealth(playerStats.getHealth() + wholeHealth);
     }
 
-    public void shoot(double deltaTime, BulletPool bulletPool){
+    public void shoot(double deltaTime){
         if (playerStats.getHealth() <= 0) return;
         if (!canShoot) {
             shootTimer -= deltaTime;
@@ -69,8 +84,8 @@ public class Player {
         bulletPool.requestBullet(
                 new Vector2(position),
                 lookDirection,
-                new BulletStats(playerStats.getBulletModifiers()),
-                playerID
+                playerID,
+                getBulletModifiers()
         );
 
         canShoot = false;
@@ -166,7 +181,8 @@ public class Player {
     }
 
     public void setLookDirection(Vector2 direction){
-        lookDirection = direction;
+        lookDirection.x = direction.x;
+        lookDirection.y = direction.y;
     }
 
     @Override
@@ -181,4 +197,17 @@ public class Player {
     public void resetHealth(){
         playerStats.setHealth(playerStats.getMaxHealth());
     }
+
+    public List<BulletModifier> getBulletModifiers(){
+        List<BulletModifier> bulletModifiers = new ArrayList<>(List.of());
+        for (Upgrade upgrade : upgrades){
+            bulletModifiers.addAll(upgrade.copyBulletModifiers());
+        }
+        return bulletModifiers;
+    }
+
+    public void addUpgrade(Upgrade upgrade) {
+        if (upgrade != null) upgrades.add(upgrade);
+    }
+
 }
