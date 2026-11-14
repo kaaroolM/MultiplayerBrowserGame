@@ -8,9 +8,9 @@ import java.util.Set;
 
 public class Lobby {
 
-    private String code;
-    private PlayerHandler playerHandler;
-    private GameManager gameManager;
+    private final String code;
+    private final PlayerHandler playerHandler;
+    private final GameManager gameManager;
 
     private boolean gameStarted = false;
     //PlayerID

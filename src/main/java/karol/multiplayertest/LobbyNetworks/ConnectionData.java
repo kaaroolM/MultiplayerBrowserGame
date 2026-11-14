@@ -2,7 +2,7 @@ package karol.multiplayertest.LobbyNetworks;
 
 public class ConnectionData {
 
-    private String playerID;
+    private final String playerID;
     private int playerCount;
     private boolean isOwner;
 

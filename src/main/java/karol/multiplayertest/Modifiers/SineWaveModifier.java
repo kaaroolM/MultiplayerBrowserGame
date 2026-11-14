@@ -16,10 +16,6 @@ public class SineWaveModifier implements BulletModifier {
 
     public SineWaveModifier(){}
 
-    @Override
-    public void onSpawn(Bullet bullet) {
-    }
-
     public void onUpdate(Bullet bullet, double deltaTime) {
         Vector2 perpendicular = bullet.getDirection().rotatedClockwise90();
         double offset = Math.sin(bullet.getAge() * frequency) * magnitude;
@@ -29,11 +25,6 @@ public class SineWaveModifier implements BulletModifier {
 
         bullet.getPosition().x += sineMovement.x ;
         bullet.getPosition().y += sineMovement.y ;
-    }
-
-    @Override
-    public void onHit(Bullet bullet, Player target) {
-
     }
 
     @Override
