@@ -103,9 +103,13 @@ keys["d"] = false;
 keys[" "] = false;
 
 const wasdKeys = [false, false, false, false, false];
+const inputBufferMs = 120;
+const pressedUntil = {};
 
 document.addEventListener("keydown", function(event) {
-    keys[event.key.toLowerCase()] = true;
+    const key = event.key.toLowerCase();
+    keys[key] = true;
+    pressedUntil[key] = performance.now() + inputBufferMs;
 });
 
 document.addEventListener("keyup", function(event) {
@@ -113,11 +117,14 @@ document.addEventListener("keyup", function(event) {
 });
 
 function update(deltaTime) {
-    wasdKeys[0] = keys["w"];
-    wasdKeys[1] = keys["a"];
-    wasdKeys[2] = keys["s"];
-    wasdKeys[3] = keys["d"];
-    wasdKeys[4] = keys[" "];
+    const now = performance.now();
+
+    //True if currently held, or buffer not expired yet
+    wasdKeys[0] = keys["w"] || now < (pressedUntil["w"] || 0);
+    wasdKeys[1] = keys["a"] || now < (pressedUntil["a"] || 0);
+    wasdKeys[2] = keys["s"] || now < (pressedUntil["s"] || 0);
+    wasdKeys[3] = keys["d"] || now < (pressedUntil["d"] || 0);
+    wasdKeys[4] = keys[" "] || now < (pressedUntil[" "] || 0);
 
     let player = players.get(playerID);
 
