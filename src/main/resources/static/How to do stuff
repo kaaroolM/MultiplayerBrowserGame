@@ -1,0 +1,49 @@
+
+    async function removeTagFromTask(tagId,taskId){
+          await fetch('/tasks/' + taskId + '/tags/' + tagId, {
+                    method: 'DELETE',
+          });
+          loadTasks();
+    }
+    async function removeTag(index){
+         await fetch('/tags/' + index, {
+            method: 'DELETE'
+        });
+
+        loadTags();
+        loadTasks();
+    }
+    async function removeTask(index) {
+        await fetch('/tasks/' + index, {
+            method: 'DELETE'
+        });
+
+        loadTasks();
+    }
+
+  async function addTask() {
+        let input = document.getElementById('taskInput').value;
+
+        await fetch('/tasks', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'text/plain'
+            },
+            body: input
+        });
+
+        loadTasks();
+    }
+     async function addTag() {
+        let input = document.getElementById('tagInput').value;
+
+        await fetch('/tags', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'text/plain'
+            },
+            body: input
+        });
+
+        loadTags();
+    }
