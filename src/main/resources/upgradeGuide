@@ -36,6 +36,6 @@ type: "PLAYER_STAT":
 BULLET MOVEMENT TYPES:
     Sine -> Frequency, Magnitude (double)
     Chaotic -> Time_Period (double)
-    Orbit
+    Orbit -> Frequency (double, radians per second; default 1.5)
     Rocket -> Acceleration, Update_Delay (double)
     Ricochet

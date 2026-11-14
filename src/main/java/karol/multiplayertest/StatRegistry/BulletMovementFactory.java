@@ -27,8 +27,9 @@ public class BulletMovementFactory {
             return modifier;
         });
         movementMap.put("orbit", jsonNode -> {
-            //modifier.setTimePeriod(jsonNode.has("time_period") ? jsonNode.get("time_period").asDouble() : 2);
-            return new OrbitModifier();
+            OrbitModifier modifier = new OrbitModifier();
+            modifier.setFrequency(jsonNode.has("frequency") ? jsonNode.get("frequency").asDouble() : 1.5);
+            return modifier;
         });
         movementMap.put("rocket", jsonNode -> {
             RocketModifier modifier = new RocketModifier();

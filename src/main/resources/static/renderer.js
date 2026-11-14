@@ -140,7 +140,7 @@ export class Renderer {
 
         const ratio = Math.max(
             0,
-            Math.min(1, player.health / 100)
+            Math.min(1, player.health / player.maxHealth)
         );
 
         const x = player.position.x - this.healthBarWidth / 2;

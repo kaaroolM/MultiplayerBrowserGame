@@ -13,6 +13,7 @@ public class PlayerStatModifier implements PlayerModifier{
         private double maxSpeed = 1;
         private double fireRate = 1;
         private double regeneration = 1;
+        private int multishot;
 
         public PlayerStatModifier() {}
 
@@ -50,6 +51,10 @@ public class PlayerStatModifier implements PlayerModifier{
             regeneration *= value;
         }
 
+        public void addMultishot(double value) {
+            multishot += (int) value;
+        }
+
         @Override
         public void onSpawn(@NonNull Player player) {
             PlayerStats stats = player.getPlayerStats();
@@ -60,6 +65,7 @@ public class PlayerStatModifier implements PlayerModifier{
             stats.setMaxSpeed(stats.getMaxSpeed() * maxSpeed);
             stats.setFireRate(stats.getFireRate() * fireRate);
             stats.setRegeneration(stats.getRegeneration() * regeneration);
+            stats.setMultishot(stats.getMultishot() + multishot);
 
         }
 
@@ -69,13 +75,15 @@ public class PlayerStatModifier implements PlayerModifier{
 
         @Override
         public PlayerModifier copy() {
-            return new PlayerStatModifier(
+            PlayerStatModifier copy = new PlayerStatModifier(
                     health,
                     acceleration,
                     maxSpeed,
                     fireRate,
                     regeneration
             );
+            copy.multishot = multishot;
+            return copy;
         }
 }
 

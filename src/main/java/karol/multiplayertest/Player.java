@@ -81,15 +81,25 @@ public class Player implements Updatable{
             canShoot = true;
         };
 
-        bulletPool.requestBullet(
-                new Vector2(position),
-                lookDirection,
-                playerID,
-                getBulletModifiers()
-        );
+        int bulletCount = playerStats.getMultishot();
+        List<BulletModifier> bulletModifiers = getBulletModifiers();
+        if (bulletCount == 1) {
+            fireBullet(lookDirection, bulletModifiers);
+        } else {
+            // Spread shots evenly across a 12 degree total arc.
+            double spreadRadians = Math.toRadians(12);
+            for (int i = 0; i < bulletCount; i++) {
+                double angle = -spreadRadians / 2 + spreadRadians * i / (bulletCount - 1);
+                fireBullet(lookDirection.rotated(angle), bulletModifiers);
+            }
+        }
 
         canShoot = false;
         shootTimer = 1.0 / playerStats.getFireRate();
+    }
+
+    private void fireBullet(Vector2 direction, List<BulletModifier> modifiers) {
+        bulletPool.requestBullet(new Vector2(position), direction, playerID, modifiers);
     }
 
 
@@ -163,6 +173,8 @@ public class Player implements Updatable{
     public int getSize() { return playerStats.getSize(); }
 
     public int getHealth(){ return  playerStats.getHealth(); }
+
+    public int getMaxHealth(){ return  playerStats.getMaxHealth(); }
 
     public Vector2 getLookDirection(){
         return lookDirection;

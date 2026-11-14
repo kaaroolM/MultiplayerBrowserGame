@@ -17,6 +17,7 @@ public class PlayerStats {
     private int health;
 
     private double fireRate = 5.0;
+    private int multishot = 1;
     private double damageCooldown;
 
     private final List<PlayerModifier> playerModifiers = new ArrayList<>();
@@ -125,6 +126,14 @@ public class PlayerStats {
     /** Returns shots per second. */
     public double getFireRate() {
         return fireRate;
+    }
+
+    public int getMultishot() {
+        return multishot;
+    }
+
+    public void setMultishot(int multishot) {
+        this.multishot = Math.clamp(multishot, 1, 32);
     }
 
     /** Sets shots per second, bounded to practical simulation limits. */

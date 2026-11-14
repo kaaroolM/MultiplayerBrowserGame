@@ -8,6 +8,7 @@ export class Player {
         this.position = position;
         this.size = 25;
         this.health = 100;
+        this.maxHealth = 100;
         this.lookDirection = new Vector2(1,1);
     }
 
@@ -27,6 +28,10 @@ export class Player {
     setHealth(health){
         if (this.health > health) this.#damageFlash();
         this.health = health;
+    }
+
+    setMaxHealth(maxHealth){
+        this.maxHealth = maxHealth;
     }
 
     setSize(size){
