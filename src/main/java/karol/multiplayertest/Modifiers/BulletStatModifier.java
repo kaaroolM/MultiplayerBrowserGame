@@ -1,6 +1,6 @@
 package karol.multiplayertest.Modifiers;
 
-import karol.multiplayertest.BulletStats;
+import karol.multiplayertest.GameHandling.bullet.BulletStats;
 import karol.multiplayertest.GameHandling.Bullet;
 
 public class BulletStatModifier implements BulletModifier {

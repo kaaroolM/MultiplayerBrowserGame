@@ -1,9 +1,9 @@
 package karol.multiplayertest.GameHandling;
 
-import karol.multiplayertest.Player;
-import karol.multiplayertest.PlayerHandler;
-import karol.multiplayertest.Upgrade;
-import karol.multiplayertest.UpgradeRegistry;
+import karol.multiplayertest.Player.Player;
+import karol.multiplayertest.Player.PlayerHandler;
+import karol.multiplayertest.Upgrade.Upgrade;
+import karol.multiplayertest.Upgrade.UpgradeRegistry;
 import org.jspecify.annotations.NonNull;
 
 import java.util.*;

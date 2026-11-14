@@ -1,7 +1,7 @@
 package karol.multiplayertest.Modifiers;
 
 import karol.multiplayertest.GameHandling.Bullet;
-import karol.multiplayertest.Vector2;
+import karol.multiplayertest.Core.Vector2;
 
 public class ChaoticPathModifier implements BulletModifier {
     private double timePeriod;

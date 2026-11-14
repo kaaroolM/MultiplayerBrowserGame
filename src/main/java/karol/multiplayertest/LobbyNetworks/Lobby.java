@@ -1,7 +1,8 @@
 package karol.multiplayertest.LobbyNetworks;
 
+
 import karol.multiplayertest.GameHandling.GameManager;
-import karol.multiplayertest.PlayerHandler;
+import karol.multiplayertest.Player.PlayerHandler;
 import org.springframework.web.socket.WebSocketSession;
 
 import java.util.Set;

@@ -1,6 +1,6 @@
 package karol.multiplayertest.LobbyNetworks;
 
-import karol.multiplayertest.Vector2;
+import karol.multiplayertest.Core.Vector2;
 
 import java.util.ArrayList;
 

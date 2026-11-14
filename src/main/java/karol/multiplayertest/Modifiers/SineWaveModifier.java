@@ -2,8 +2,7 @@ package karol.multiplayertest.Modifiers;
 
 import karol.multiplayertest.GameHandling.Bullet;
 import karol.multiplayertest.GameHandling.OutOfBoundsChecker;
-import karol.multiplayertest.Player;
-import karol.multiplayertest.Vector2;
+import karol.multiplayertest.Core.Vector2;
 
 public class SineWaveModifier implements BulletModifier {
     private double frequency;

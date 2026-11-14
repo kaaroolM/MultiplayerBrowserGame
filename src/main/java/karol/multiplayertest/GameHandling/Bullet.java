@@ -1,11 +1,11 @@
 package karol.multiplayertest.GameHandling;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import karol.multiplayertest.BulletStats;
+import karol.multiplayertest.GameHandling.bullet.BulletStats;
 import karol.multiplayertest.Modifiers.BulletModifier;
-import karol.multiplayertest.Player;
-import karol.multiplayertest.Updatable;
-import karol.multiplayertest.Vector2;
+import karol.multiplayertest.Player.Player;
+import karol.multiplayertest.Core.Updatable;
+import karol.multiplayertest.Core.Vector2;
 
 import java.util.List;
 

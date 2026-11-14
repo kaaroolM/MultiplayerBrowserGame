@@ -1,6 +1,6 @@
 package karol.multiplayertest.GameHandling;
 
-import karol.multiplayertest.Vector2;
+import karol.multiplayertest.Core.Vector2;
 
 public final class OutOfBoundsChecker {
 

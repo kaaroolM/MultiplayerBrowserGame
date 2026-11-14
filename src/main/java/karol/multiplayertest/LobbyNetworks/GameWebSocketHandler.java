@@ -1,6 +1,6 @@
 package karol.multiplayertest.LobbyNetworks;
 
-import karol.multiplayertest.Player;
+import karol.multiplayertest.Player.Player;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;

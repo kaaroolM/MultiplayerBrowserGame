@@ -1,8 +1,8 @@
 package karol.multiplayertest.Modifiers;
 
 import karol.multiplayertest.GameHandling.Bullet;
-import karol.multiplayertest.Player;
-import karol.multiplayertest.PlayerStats;
+import karol.multiplayertest.Player.Player;
+import karol.multiplayertest.Player.PlayerStats;
 import org.jspecify.annotations.NonNull;
 
 public class PlayerStatModifier implements PlayerModifier{

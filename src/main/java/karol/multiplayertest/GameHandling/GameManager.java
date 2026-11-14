@@ -1,7 +1,11 @@
 package karol.multiplayertest.GameHandling;
 
 
-import karol.multiplayertest.*;
+
+import karol.multiplayertest.Core.Updatable;
+import karol.multiplayertest.Player.Player;
+import karol.multiplayertest.Player.PlayerHandler;
+import karol.multiplayertest.Upgrade.Upgrade;
 import karol.multiplayertest.LobbyNetworks.Lobby;
 import karol.multiplayertest.LobbyNetworks.Message;
 import karol.multiplayertest.LobbyNetworks.MessageType;

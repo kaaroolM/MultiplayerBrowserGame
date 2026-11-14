@@ -1,7 +1,7 @@
 package karol.multiplayertest.Modifiers;
 
 import karol.multiplayertest.GameHandling.Bullet;
-import karol.multiplayertest.Player;
+import karol.multiplayertest.Player.Player;
 
 public class BounceModifier implements BulletModifier{
     @Override

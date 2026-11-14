@@ -1,6 +1,8 @@
 package karol.multiplayertest.LobbyNetworks;
 
-import karol.multiplayertest.*;
+
+import karol.multiplayertest.Player.PlayerHandler;
+import karol.multiplayertest.Util.MessageHelper;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
