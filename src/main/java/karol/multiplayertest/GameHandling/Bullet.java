@@ -49,9 +49,17 @@ public class Bullet implements Updatable {
         position.x += direction.normalise().x * bulletStats.getSpeed() * deltaTime;
         position.y += direction.normalise().y * bulletStats.getSpeed() * deltaTime;
 
-        if (age >= bulletStats.getLifetime()) active = false;
+        if (age >= bulletStats.getLifetime()) {
+            active = false;
+            if (!OutOfBoundsChecker.isOutOfBounds(position)) onExpire();
+        }
     }
 
+    private void onExpire(){
+        for (BulletModifier modifier : bulletStats.getModifiers()) {
+            modifier.onExpire(this);
+        }
+    }
     public void onHit(Player player){
         for (BulletModifier modifier : bulletStats.getModifiers()){
             modifier.onHit(this, player);
@@ -119,9 +127,6 @@ public class Bullet implements Updatable {
         }
 
         if (!active) {
-            for (BulletModifier modifier : bulletStats.getModifiers()) {
-                modifier.onExpire(this);
-            }
             bulletPool.deactivateBullet(this);
         } else if (OutOfBoundsChecker.isOutOfBounds(position)) {
             bulletPool.deactivateBullet(this);

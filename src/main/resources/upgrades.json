@@ -200,7 +200,7 @@
       {
         "type": "BULLET_MOVEMENT",
         "movement": "SplitOnExpire",
-        "count": 5
+        "count": 3
       }
     ]
   }

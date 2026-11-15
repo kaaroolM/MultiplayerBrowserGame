@@ -65,7 +65,6 @@ public class GameManager {
             return;
         }
 
-        //Prone to ConcurrentModificationException atm
         for (Updatable updatable : updatables) {
             updatable.update(deltaTime);
         }

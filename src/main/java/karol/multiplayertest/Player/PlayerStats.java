@@ -23,7 +23,7 @@ public class PlayerStats {
     private final List<PlayerModifier> playerModifiers = new ArrayList<>();
 
     public PlayerStats() {
-        this(800, 3500, 2.4, 25, 100, 100, 0.2, 0.07, 4);
+        this(800, 3500, 2.4, 25, 100, 100, 0.2, 0.1, 4);
     }
 
     public PlayerStats(

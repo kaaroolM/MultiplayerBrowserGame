@@ -24,10 +24,11 @@ public class SplitOnExpireModifier implements BulletModifier {
             BulletModifier childModifier = modifier.copy();
             if (childModifier instanceof SplitOnExpireModifier splitModifier) {
                 // Keep this modifier on the children, but prevent recursive splitting.
-                //splitModifier.canSplit = false;
+                splitModifier.canSplit = false;
             }
             childModifiers.add(childModifier);
         }
+        childModifiers.add(new BulletStatModifier(0.7,0.5,0.5, 0.4));
 
         Vector2 direction = bullet.getDirection();
         for (int i = 0; i < count; i++) {
