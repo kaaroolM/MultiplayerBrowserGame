@@ -37,5 +37,6 @@ BULLET MOVEMENT TYPES:
     Sine -> Frequency, Magnitude (double)
     Chaotic -> Time_Period (double)
     Orbit -> Frequency (double, radians per second; default 1.5)
+    SplitOnExpire -> Count (integer; default 5). Expired bullets spawn this many fragments with the same modifiers; fragments do not split again.
     Rocket -> Acceleration, Update_Delay (double)
     Ricochet

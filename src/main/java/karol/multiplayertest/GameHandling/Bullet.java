@@ -58,6 +58,10 @@ public class Bullet implements Updatable {
         }
     }
 
+    public void spawnChildBullet(Vector2 childDirection, List<BulletModifier> modifiers) {
+        bulletPool.requestBullet(position, childDirection, owner, modifiers);
+    }
+
     public void setPosition(Vector2 position){
         this.position = position.copy();
     }
@@ -114,7 +118,12 @@ public class Bullet implements Updatable {
             }
         }
 
-        if (!active || OutOfBoundsChecker.isOutOfBounds(position)) {
+        if (!active) {
+            for (BulletModifier modifier : bulletStats.getModifiers()) {
+                modifier.onExpire(this);
+            }
+            bulletPool.deactivateBullet(this);
+        } else if (OutOfBoundsChecker.isOutOfBounds(position)) {
             bulletPool.deactivateBullet(this);
         }
     }

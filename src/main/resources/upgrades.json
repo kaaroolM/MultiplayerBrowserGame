@@ -191,5 +191,17 @@
         "value": 1.5
       }
     ]
+  },
+  "BOMB": {
+    "name": "Bomb",
+    "icon": "/images/BombUpgrade.svg",
+    "description": "When a bullet expires, it bursts into five bullets with the same upgrades. The fragments do not split again.",
+    "modifiers": [
+      {
+        "type": "BULLET_MOVEMENT",
+        "movement": "SplitOnExpire",
+        "count": 5
+      }
+    ]
   }
 }

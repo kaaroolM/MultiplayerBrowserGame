@@ -31,6 +31,9 @@ public class BulletMovementFactory {
             modifier.setFrequency(jsonNode.has("frequency") ? jsonNode.get("frequency").asDouble() : 1.5);
             return modifier;
         });
+        movementMap.put("splitonexpire", jsonNode -> new SplitOnExpireModifier(
+                jsonNode.has("count") ? jsonNode.get("count").asInt() : 5
+        ));
         movementMap.put("rocket", jsonNode -> {
             RocketModifier modifier = new RocketModifier();
             modifier.setAcceleration(jsonNode.has("acceleration") ? jsonNode.get("acceleration").asDouble() : 1.01);
