@@ -7,6 +7,7 @@ import karol.multiplayertest.Player.Player;
 import karol.multiplayertest.Core.Updatable;
 import karol.multiplayertest.Core.Vector2;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Bullet implements Updatable {
@@ -50,13 +51,15 @@ public class Bullet implements Updatable {
         position.y += direction.normalise().y * bulletStats.getSpeed() * deltaTime;
 
         if (age >= bulletStats.getLifetime()) {
-            active = false;
             if (!OutOfBoundsChecker.isOutOfBounds(position)) onExpire();
+            active = false;
         }
     }
 
-    private void onExpire(){
-        for (BulletModifier modifier : bulletStats.getModifiers()) {
+    private void onExpire() {
+        //needs to create a copy because
+        //original gets modified due to children bullets recycling their parents (for creating bullets on death)
+        for (BulletModifier modifier : new ArrayList<>(bulletStats.getModifiers())) {
             modifier.onExpire(this);
         }
     }

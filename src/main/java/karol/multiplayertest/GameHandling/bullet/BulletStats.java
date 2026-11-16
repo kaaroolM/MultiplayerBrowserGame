@@ -86,10 +86,6 @@ public class BulletStats {
         return Collections.unmodifiableList(modifiers);
     }
 
-    public void addModifier(BulletModifier modifier) {
-        modifiers.add(modifier.copy());
-    }
-
     public void addModifiers(List<BulletModifier> modifiers) {
         for (BulletModifier modifier : modifiers) {
             this.modifiers.add(modifier.copy());

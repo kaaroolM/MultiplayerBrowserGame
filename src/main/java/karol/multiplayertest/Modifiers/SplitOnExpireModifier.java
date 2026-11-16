@@ -19,12 +19,14 @@ public class SplitOnExpireModifier implements BulletModifier {
     public void onExpire(Bullet bullet) {
         if (!canSplit) return;
 
+
         List<BulletModifier> childModifiers = new ArrayList<>();
         for (BulletModifier modifier : bullet.getBulletStats().getModifiers()) {
             BulletModifier childModifier = modifier.copy();
             if (childModifier instanceof SplitOnExpireModifier splitModifier) {
                 // Keep this modifier on the children, but prevent recursive splitting.
-                splitModifier.canSplit = false;
+                continue;
+                //splitModifier.canSplit = false;
             }
             childModifiers.add(childModifier);
         }
@@ -33,8 +35,11 @@ public class SplitOnExpireModifier implements BulletModifier {
         Vector2 direction = bullet.getDirection();
         for (int i = 0; i < count; i++) {
             double angle = Math.PI * 2 * i / count;
-            bullet.spawnChildBullet(direction.rotated(angle), childModifiers);
+
+            //This causes modification error :(
+            bullet.spawnChildBullet(direction.rotated(angle), new ArrayList<>(childModifiers));
         }
+
     }
 
     @Override
