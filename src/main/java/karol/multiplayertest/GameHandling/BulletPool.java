@@ -52,6 +52,8 @@ public class BulletPool {
 
     public void clearBullets(){
         for (Bullet bullet : activeBullets){
+            bullet.setActive(false);
+            bullet.resetAge();
             availableBullets.push(bullet);
         }
         activeBullets.clear();

@@ -30,7 +30,7 @@ public class SplitOnExpireModifier implements BulletModifier {
             }
             childModifiers.add(childModifier);
         }
-        childModifiers.add(new BulletStatModifier(0.7,0.5,0.5, 0.4));
+        childModifiers.add(new BulletStatModifier(0.7,0.6,0.5, 0.4));
 
         Vector2 direction = bullet.getDirection();
         for (int i = 0; i < count; i++) {

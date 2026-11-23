@@ -99,6 +99,7 @@ public class GameManager {
             session.sendMessage(new TextMessage(json));
         }
         } finally {
+            //Add all updatables to be added
             while (!UpdatablesToAdd.empty()) {
                 updatables.add(UpdatablesToAdd.pop());
             }

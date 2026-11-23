@@ -45,15 +45,11 @@ public class Bullet implements Updatable {
         }
     }
     public void move(double deltaTime){
-        age += deltaTime;
+
 
         position.x += direction.normalise().x * bulletStats.getSpeed() * deltaTime;
         position.y += direction.normalise().y * bulletStats.getSpeed() * deltaTime;
 
-        if (age >= bulletStats.getLifetime()) {
-            if (!OutOfBoundsChecker.isOutOfBounds(position)) onExpire();
-            active = false;
-        }
     }
 
     private void onExpire() {
@@ -121,12 +117,20 @@ public class Bullet implements Updatable {
 
     @Override
     public void update(double deltaTime) {
+        if (!active) return;
+        age += deltaTime;
+
         move(deltaTime);
 
         if (age >= updateDelay) {
             for (BulletModifier modifier : bulletStats.getModifiers()) {
                 modifier.onUpdate(this, deltaTime);
             }
+        }
+
+        if (age >= bulletStats.getLifetime()) {
+            if (!OutOfBoundsChecker.isOutOfBounds(position)) onExpire();
+            active = false;
         }
 
         if (!active) {
@@ -139,5 +143,13 @@ public class Bullet implements Updatable {
     public Bullet clearModifiers(){
         bulletStats.clearModifiers();
         return this;
+    }
+
+    public void setActive(boolean state){
+        this.active = state;
+    }
+
+    public void resetAge(){
+        age = 0;
     }
 }
