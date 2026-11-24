@@ -3,12 +3,15 @@ package karol.multiplayertest.GameHandling;
 
 
 import karol.multiplayertest.Core.Updatable;
+import karol.multiplayertest.GameHandling.bullet.Bullet;
+import karol.multiplayertest.GameHandling.bullet.BulletPool;
 import karol.multiplayertest.Player.Player;
 import karol.multiplayertest.Player.PlayerHandler;
 import karol.multiplayertest.Upgrade.Upgrade;
 import karol.multiplayertest.LobbyNetworks.Lobby;
 import karol.multiplayertest.LobbyNetworks.Message;
 import karol.multiplayertest.LobbyNetworks.MessageType;
+import karol.multiplayertest.Util.MessageHelper;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
 import tools.jackson.databind.ObjectMapper;
@@ -34,13 +37,11 @@ public class GameManager {
     private final Lobby lobby;
     private final BulletPool bulletPool;
 
-    //Object mapper used for JSON.
-    private final ObjectMapper objectMapper = new ObjectMapper();
     private final GameState gameState = new GameState(new ArrayList<>(), new ArrayList<>());
 
     private boolean isUpdating = true;
 
-    private List<Updatable> updatables = new ArrayList<>();
+    private final List<Updatable> updatables = new ArrayList<>();
     private final Stack<Updatable> UpdatablesToAdd = new Stack<>();
 
     private final ScheduledExecutorService scheduler =
@@ -92,11 +93,9 @@ public class GameManager {
         for (String playerID : lobby.getPlayerIDs()){
             WebSocketSession session = lobby.getPlayerHandler().getSession(playerID);
             if (!session.isOpen()) continue;
-            String json = objectMapper.writeValueAsString(
-                    new Message<GameState>(MessageType.GAMESTATE, gameState)
-            );
 
-            session.sendMessage(new TextMessage(json));
+            Message<GameState> message = new Message<GameState>(MessageType.GAMESTATE, gameState);
+            session.sendMessage(MessageHelper.convertToTextMessage(message));
         }
         } finally {
             //Add all updatables to be added
@@ -111,11 +110,10 @@ public class GameManager {
 
             WebSocketSession session = lobby.getPlayerHandler().getSession(playerID);
 
-            String json = objectMapper.writeValueAsString(
-                    new Message<>(MessageType.UPGRADE_SELECTION,
-                            roundManager.getPlayerUpgrades(playerID))
-            );
-            session.sendMessage(new TextMessage(json));
+            Message<List<Upgrade>> message = new Message<>(MessageType.UPGRADE_SELECTION,
+                    roundManager.getPlayerUpgrades(playerID));
+
+            session.sendMessage(MessageHelper.convertToTextMessage(message));
         }
     }
     private double lastTime = 0;
