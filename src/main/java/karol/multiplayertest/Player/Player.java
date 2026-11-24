@@ -5,7 +5,7 @@ import karol.multiplayertest.Core.Updatable;
 import karol.multiplayertest.Core.Vector2;
 import karol.multiplayertest.Upgrade.Upgrade;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import karol.multiplayertest.GameHandling.BulletPool;
+import karol.multiplayertest.GameHandling.bullet.BulletPool;
 import karol.multiplayertest.GameHandling.GameManager;
 import karol.multiplayertest.Modifiers.BulletModifier;
 

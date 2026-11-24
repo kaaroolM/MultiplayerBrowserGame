@@ -1,6 +1,6 @@
 package karol.multiplayertest.Modifiers;
 
-import karol.multiplayertest.GameHandling.Bullet;
+import karol.multiplayertest.GameHandling.bullet.Bullet;
 
 public class OrbitModifier implements BulletModifier {
     // Gentle turning rate in radians per second.

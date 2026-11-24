@@ -1,5 +1,6 @@
 package karol.multiplayertest.GameHandling;
 
+import karol.multiplayertest.GameHandling.bullet.BulletPool;
 import karol.multiplayertest.Player.Player;
 import karol.multiplayertest.Player.PlayerHandler;
 import karol.multiplayertest.Upgrade.Upgrade;

@@ -1,5 +1,6 @@
 package karol.multiplayertest.GameHandling;
 
+import karol.multiplayertest.GameHandling.bullet.Bullet;
 import karol.multiplayertest.Player.Player;
 
 import java.util.List;

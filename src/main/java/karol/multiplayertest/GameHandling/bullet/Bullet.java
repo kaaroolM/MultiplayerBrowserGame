@@ -1,7 +1,7 @@
-package karol.multiplayertest.GameHandling;
+package karol.multiplayertest.GameHandling.bullet;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import karol.multiplayertest.GameHandling.bullet.BulletStats;
+import karol.multiplayertest.GameHandling.OutOfBoundsChecker;
 import karol.multiplayertest.Modifiers.BulletModifier;
 import karol.multiplayertest.Player.Player;
 import karol.multiplayertest.Core.Updatable;

@@ -1,6 +1,6 @@
 package karol.multiplayertest.Modifiers;
 
-import karol.multiplayertest.GameHandling.Bullet;
+import karol.multiplayertest.GameHandling.bullet.Bullet;
 
 public class RocketModifier implements BulletModifier {
     private double updateDelay;

@@ -1,7 +1,7 @@
 package karol.multiplayertest.Modifiers;
 
 import karol.multiplayertest.Core.Vector2;
-import karol.multiplayertest.GameHandling.Bullet;
+import karol.multiplayertest.GameHandling.bullet.Bullet;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,5 +1,6 @@
-package karol.multiplayertest.GameHandling;
+package karol.multiplayertest.GameHandling.bullet;
 
+import karol.multiplayertest.GameHandling.GameManager;
 import karol.multiplayertest.Modifiers.BulletModifier;
 import karol.multiplayertest.Core.Vector2;
 

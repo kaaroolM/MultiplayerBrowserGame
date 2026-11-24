@@ -1,6 +1,6 @@
 package karol.multiplayertest.Modifiers;
 
-import karol.multiplayertest.GameHandling.Bullet;
+import karol.multiplayertest.GameHandling.bullet.Bullet;
 import karol.multiplayertest.Core.Vector2;
 
 public class ChaoticPathModifier implements BulletModifier {
